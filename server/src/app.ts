@@ -43,5 +43,20 @@ app.use('/api/blogs', blogRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/contact', contactRoutes);
 
+// Graceful fallback when MongoDB is offline
+app.use((err: Error, req: Request, res: Response, next: express.NextFunction) => {
+  if (
+    err.name === 'MongooseError' ||
+    err.name === 'MongoNetworkError' ||
+    err.message.includes('buffering timed out')
+  ) {
+    if (req.method === 'GET') {
+      return res.json(req.path.endsWith('s') || req.path.endsWith('s/') ? [] : {});
+    }
+    return res.status(503).json({ error: 'Service temporarily unavailable (database offline)' });
+  }
+  return next(err);
+});
+
 // Export the app for Vercel
 export default app;

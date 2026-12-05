@@ -61,6 +61,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { FirebaseAuthProvider } from "@/src/components/auth/FirebaseAuthProvider";
+import { ErrorBoundary } from "@/src/components/auth/ErrorBoundary";
+import { ThemeProvider } from "@/src/components/layout/ThemeProvider";
+import SiteHeader from "@/src/components/layout/SiteHeader";
 
 const sans = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
@@ -73,9 +77,8 @@ const serif = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Portfolio & Blog",
-  description: "A digital space showcasing high-end engineering, full-stack projects, and deep-dive technical articles.",
-  // Yahan Google Verification add ho gaya:
+  title: "Premium Portfolio & Entertainment Magazine",
+  description: "Full-stack engineering portfolio and dark cinematic entertainment magazine with reviews, box office analysis, and drama trackers.",
   verification: {
     google: "e7Bzvj6difCXNpUdLwp0ctE4nnzJYPaBCWTPy-o2b-o",
   },
@@ -87,30 +90,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${sans.variable} ${serif.variable} font-sans bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 antialiased min-h-screen flex flex-col`}>
-        
-        <header className="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-zinc-950/70 border-b border-zinc-200 dark:border-zinc-800 transition-colors">
-          <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <span className="font-serif text-xl font-bold tracking-tight">Portfolio</span>
-            <nav className="flex gap-6 text-sm font-medium">
-              <a href="/" className="hover:text-blue-500 transition">Home</a>
-              <a href="/projects" className="hover:text-blue-500 transition">Projects</a>
-              <a href="/blogs" className="hover:text-blue-500 transition">Blog</a>
-              <a href="/contact" className="hover:text-blue-500 transition">Contact</a>
-            </nav>
-          </div>
-        </header>
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+      <body className={`${sans.variable} ${serif.variable} font-sans bg-white text-zinc-950 dark:bg-[#0A0A0A] dark:text-zinc-50 antialiased min-h-screen flex flex-col transition-colors duration-200`}>
+        <ThemeProvider>
+          <FirebaseAuthProvider>
+            <SiteHeader />
 
-        <main className="flex-grow max-w-6xl w-full mx-auto px-6 py-12">
-          {children}
-        </main>
+            <main className="flex-grow max-w-6xl w-full mx-auto px-6 py-12">
+              <ErrorBoundary>{children}</ErrorBoundary>
+            </main>
 
-        <footer className="border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12 bg-white dark:bg-zinc-950 text-center text-xs text-zinc-500">
-          <div className="max-w-6xl mx-auto px-6">
-            © {new Date().getFullYear()} Premium Portfolio. Built with Next.js & Node.js
-          </div>
-        </footer>
+            <footer className="border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12 bg-white dark:bg-[#0A0A0A] text-center text-xs text-zinc-500 transition-colors">
+              <div className="max-w-6xl mx-auto px-6">
+                © {new Date().getFullYear()} Premium Portfolio &amp; Cinema Desk
+              </div>
+            </footer>
+          </FirebaseAuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

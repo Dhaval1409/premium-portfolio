@@ -184,6 +184,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { submitContactMessageToFirestore } from '@/src/lib/firestoreData';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -197,14 +199,12 @@ export default function ContactPage() {
     setStatus('sending');
 
     try {
-      // 🚨 FIXED: Hardcoded live backend URL to bypass fetchAPI/Vercel cache issues
-      const res = await fetch('https://premium-portfolio-kohl.vercel.app/api/contact', {
+      await submitContactMessageToFirestore({ name, email, subject, message });
+      fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, subject, message }),
-      });
-
-      if (!res.ok) throw new Error('Transmission failed');
+      }).catch(() => {});
 
       setStatus('success');
       setName('');
@@ -240,20 +240,20 @@ export default function ContactPage() {
           <div className="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/10">
             <div className="space-y-6 lg:space-y-10">
               <nav>
-                <a 
+                <Link 
                   href="/" 
                   className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
                 >
                   ← Back to Index
-                </a>
+                </Link>
               </nav>
 
               <div className="space-y-3">
                 <div className="text-[9px] tracking-[0.3em] uppercase text-zinc-400 dark:text-zinc-500 font-bold">
-                  // Contact Channel
+                  {'// Contact Channel'}
                 </div>
                 <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-[0.95] tracking-tight text-zinc-900 dark:text-zinc-50">
-                  Let's
+                  Let&apos;s
                   <br />
                   <span className="text-zinc-500 dark:text-zinc-400">Connect.</span>
                 </h1>
@@ -262,11 +262,11 @@ export default function ContactPage() {
 
             <div className="grid grid-cols-2 gap-4 pt-6 border-t border-zinc-200/60 dark:border-zinc-800/60 text-[10px] tracking-widest text-zinc-400 mt-6 lg:mt-0">
               <div>
-                <span className="text-zinc-950 dark:text-zinc-50 block font-bold text-[9px] mb-0.5">// FOCUS</span>
+                <span className="text-zinc-950 dark:text-zinc-50 block font-bold text-[9px] mb-0.5">{'// FOCUS'}</span>
                 <span className="uppercase text-[9px] text-zinc-400 dark:text-zinc-500">MERN • NEXTJS</span>
               </div>
               <div>
-                <span className="text-zinc-950 dark:text-zinc-50 block font-bold text-[9px] mb-0.5">// LOCATION</span>
+                <span className="text-zinc-950 dark:text-zinc-50 block font-bold text-[9px] mb-0.5">{'// LOCATION'}</span>
                 <span className="uppercase text-[9px] text-zinc-400 dark:text-zinc-500">GUJARAT, IN</span>
               </div>
             </div>

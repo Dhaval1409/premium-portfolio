@@ -1,900 +1,1283 @@
-// 'use client';
-
-// import React, { useState, useEffect } from 'react';
-// import { useRouter } from 'next/navigation';
-// import { Project } from '@/src/types';
-
-// // 🚨 Guaranteed live backend connection bypassing the old fetchAPI utility
-// const BACKEND_URL = 'https://premium-portfolio-kohl.vercel.app/api';
-
-// const safeFetch = async (endpoint: string, options: RequestInit = {}) => {
-//   const url = `${BACKEND_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
-//   const res = await fetch(url, options);
-  
-//   if (!res.ok) {
-//     const err = await res.text();
-//     throw new Error(err || `API Error: ${res.status}`);
-//   }
-  
-//   const text = await res.text();
-//   return text ? JSON.parse(text) : {};
-// };
-
-// export default function AdminDashboard() {
-//   const router = useRouter();
-//   const [activeTab, setActiveTab] = useState<'projects' | 'blogs' | 'messages'>('projects');
-//   const [projects, setProjects] = useState<Project[]>([]);
-//   const [blogs, setBlogs] = useState<any[]>([]);
-//   const [messages, setMessages] = useState<any[]>([]);
-//   const [loading, setLoading] = useState(true);
-//   const [token, setToken] = useState<string | null>(null);
-//   const [expandedMessage, setExpandedMessage] = useState<string | null>(null);
-
-//   // Unified Form States
-//   const [isEditing, setIsEditing] = useState(false);
-//   const [editId, setEditId] = useState<string | null>(null);
-//   const [title, setTitle] = useState('');
-//   const [slug, setSlug] = useState('');
-//   const [description, setDescription] = useState('');
-//   const [content, setContent] = useState('');
-//   const [tags, setTags] = useState('');
-  
-//   // Custom Media / Parameters Form States
-//   const [category, setCategory] = useState<string>('tech');
-//   const [customImage, setCustomImage] = useState('');
-//   const [githubUrl, setGithubUrl] = useState('');
-
-//   useEffect(() => {
-//     const savedToken = localStorage.getItem('adminToken');
-//     if (!savedToken) {
-//       router.push('/admin/login');
-//     } else {
-//       setToken(savedToken);
-//     }
-//   }, [router]);
-
-//   const loadData = async () => {
-//     setLoading(true);
-//     try {
-//       const projectsData = await safeFetch('/projects');
-//       const blogsData = await safeFetch('/blogs');
-//       setProjects(Array.isArray(projectsData) ? projectsData : (projectsData.data || []));
-//       setBlogs(Array.isArray(blogsData) ? blogsData : (blogsData.data || []));
-//     } catch (err) {
-//       console.error('Error syncing backend database blocks:', err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   const loadMessages = async () => {
-//     setLoading(true);
-//     try {
-//       const data = await safeFetch('/contact', {
-//         headers: { Authorization: `Bearer ${token}` },
-//       });
-//       setMessages(Array.isArray(data) ? data : (data.data || []));
-//     } catch (err) {
-//       console.error('Error fetching contact messages:', err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     if (token) loadData();
-//   }, [token]);
-
-//   useEffect(() => {
-//     if (token && activeTab === 'messages') loadMessages();
-//   }, [token, activeTab]);
-
-//   const handleDelete = async (id: string) => {
-//     if (!confirm('Drop this record permanently from cluster?')) return;
-//     try {
-//       const endpoint =
-//         activeTab === 'projects'
-//           ? `/projects/id/${id}`
-//           : activeTab === 'blogs'
-//           ? `/blogs/id/${id}`
-//           : `/contact/id/${id}`;
-
-//       await safeFetch(endpoint, {
-//         method: 'DELETE',
-//         headers: { Authorization: `Bearer ${token}` },
-//       });
-
-//       if (activeTab === 'messages') {
-//         loadMessages();
-//       } else {
-//         loadData();
-//       }
-//     } catch (err) {
-//       alert('Delete configuration failed.');
-//     }
-//   };
-
-//   const startEdit = (item: any) => {
-//     setIsEditing(true);
-//     setEditId(item._id);
-//     setTitle(item.title || '');
-//     setSlug(item.slug || '');
-//     setDescription(item.description || item.summary || '');
-//     setContent(item.content || '');
-//     setTags(Array.isArray(item.tags) ? item.tags.join(', ') : '');
-    
-//     if (activeTab === 'projects') {
-//       setCategory(item.category || 'Development');
-//       setCustomImage(item.projectImage || item.thumbnail || '');
-//       setGithubUrl(item.githubLink || item.githubUrl || '');
-//     } else {
-//       setCategory(item.category || 'tech');
-//       setCustomImage(item.coverImage || '');
-//       setGithubUrl('');
-//     }
-//   };
-
-//   const clearForm = () => {
-//     setIsEditing(false);
-//     setEditId(null);
-//     setTitle('');
-//     setSlug('');
-//     setDescription('');
-//     setContent('');
-//     setTags('');
-//     setCustomImage('');
-//     setGithubUrl('');
-//     setCategory(activeTab === 'projects' ? 'Development' : 'tech');
-//   };
-
-//   useEffect(() => {
-//     setCategory(activeTab === 'projects' ? 'Development' : 'tech');
-//   }, [activeTab]);
-
-//   const handleSubmit = async (e: React.FormEvent) => {
-//     e.preventDefault();
-    
-//     const cleanTags = tags.split(',').map(t => t.trim()).filter(Boolean);
-
-//     const payload = activeTab === 'projects' 
-//       ? { 
-//           title, 
-//           slug, 
-//           description, 
-//           content, 
-//           thumbnail: customImage || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c', 
-//           githubUrl: githubUrl, 
-//           tags: cleanTags,
-//           featured: true
-//         }
-//       : { 
-//           title, 
-//           slug, 
-//           summary: description, 
-//           content, 
-//           category, 
-//           coverImage: customImage || 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c', 
-//           tags: cleanTags, 
-//           status: 'published', 
-//           readTime: `${Math.max(1, Math.ceil(content.split(/\s+/).length / 200))} min read` 
-//         };
-
-//     try {
-//       const endpoint = activeTab === 'projects' 
-//         ? (isEditing ? `/projects/id/${editId}` : '/projects') 
-//         : (isEditing ? `/blogs/id/${editId}` : '/blogs');
-
-//       await safeFetch(endpoint, {
-//         method: isEditing ? 'PUT' : 'POST',
-//         headers: { 
-//           Authorization: `Bearer ${token}`,
-//           'Content-Type': 'application/json'
-//         },
-//         body: JSON.stringify(payload),
-//       });
-      
-//       clearForm();
-//       loadData();
-//     } catch (err: any) {
-//       console.error('--- MUTATION FAILURE OBJECT ROUTE BREAKDOWN ---');
-//       console.error('Error Details:', err);
-//       alert(`Security mutation write error: ${err.message}`);
-//     }
-//   };
-
-//   const formatDate = (dateStr: string) => {
-//     const date = new Date(dateStr);
-//     return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-//   };
-
-//   if (!token) return <div className="p-20 text-center font-mono text-zinc-500">Verifying security signature...</div>;
-
-//   return (
-//     <div className="max-w-7xl mx-auto py-10 px-4 space-y-10">
-//       <header className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-zinc-200 dark:border-zinc-800 pb-5 gap-4">
-//         <div>
-//           <h1 className="font-serif text-3xl font-bold text-zinc-950 dark:text-zinc-50">Control Panel</h1>
-//           <p className="text-sm text-zinc-500">Deploy high-traffic portfolio matrix blocks seamlessly.</p>
-//         </div>
-//         <div className="flex items-center gap-4">
-//           <div className="flex bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl">
-//             <button 
-//               type="button"
-//               onClick={() => { setActiveTab('projects'); }} 
-//               className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${activeTab === 'projects' ? 'bg-white dark:bg-zinc-800 text-blue-500 shadow-xs' : 'text-zinc-400'}`}
-//             >
-//               PROJECTS
-//             </button>
-//             <button 
-//               type="button"
-//               onClick={() => { setActiveTab('blogs'); }} 
-//               className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${activeTab === 'blogs' ? 'bg-white dark:bg-zinc-800 text-blue-500 shadow-xs' : 'text-zinc-400'}`}
-//             >
-//               EDITORIAL LOGS
-//             </button>
-//             <button 
-//               type="button"
-//               onClick={() => { setActiveTab('messages'); }} 
-//               className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${activeTab === 'messages' ? 'bg-white dark:bg-zinc-800 text-emerald-500 shadow-xs' : 'text-zinc-400'}`}
-//             >
-//               MESSAGES
-//               {messages.length > 0 && (
-//                 <span className="ml-1.5 px-1.5 py-0.5 bg-emerald-500 text-white rounded-full text-[9px]">
-//                   {messages.length}
-//                 </span>
-//               )}
-//             </button>
-//           </div>
-//           <button 
-//             type="button"
-//             onClick={() => { localStorage.removeItem('adminToken'); router.push('/admin/login'); }} 
-//             className="px-3 py-2 text-xs font-mono border border-zinc-200 dark:border-zinc-800 text-red-500 rounded-xl hover:bg-red-500/5"
-//           >
-//             LOGOUT
-//           </button>
-//         </div>
-//       </header>
-
-//       {/* MESSAGES TAB */}
-//       {activeTab === 'messages' ? (
-//         <div className="border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-950/20">
-//           <div className="bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800 px-4 py-3 flex items-center justify-between">
-//             <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Inbox — Contact Transmissions</span>
-//             <span className="font-mono text-xs text-zinc-400">{messages.length} records</span>
-//           </div>
-
-//           {loading ? (
-//             <div className="p-8 text-center font-mono text-zinc-400">Fetching message streams...</div>
-//           ) : messages.length === 0 ? (
-//             <div className="p-8 text-center font-mono text-zinc-400">No messages in the inbox yet.</div>
-//           ) : (
-//             <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
-//               {messages.map((msg: any) => (
-//                 <div key={msg._id} className="p-4 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/10 transition-colors">
-//                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-//                     <div className="flex-1 space-y-1">
-//                       <div className="flex flex-wrap items-center gap-2">
-//                         <span className="font-semibold text-zinc-900 dark:text-zinc-50 text-sm">{msg.name}</span>
-//                         <span className="text-xs font-mono text-zinc-400">&lt;{msg.email}&gt;</span>
-//                       </div>
-//                       <div className="text-xs font-mono text-blue-500 uppercase tracking-wider">{msg.subject}</div>
-//                       <div
-//                         className={`text-sm text-zinc-600 dark:text-zinc-400 mt-1 ${
-//                           expandedMessage === msg._id ? '' : 'line-clamp-2'
-//                         }`}
-//                       >
-//                         {msg.message}
-//                       </div>
-//                       {msg.message && msg.message.length > 120 && (
-//                         <button
-//                           type="button"
-//                           onClick={() => setExpandedMessage(expandedMessage === msg._id ? null : msg._id)}
-//                           className="text-[10px] font-mono text-blue-400 hover:text-blue-500 mt-1"
-//                         >
-//                           {expandedMessage === msg._id ? '▲ Collapse' : '▼ Read full message'}
-//                         </button>
-//                       )}
-//                     </div>
-//                     <div className="flex flex-col items-end gap-2 shrink-0">
-//                       <span className="text-[10px] font-mono text-zinc-400 whitespace-nowrap">
-//                         {formatDate(msg.createdAt)}
-//                       </span>
-//                       <div className="flex gap-3">
-//                         <a
-//                           href={`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}`}
-//                           className="text-xs text-emerald-500 hover:underline font-mono"
-//                         >
-//                           Reply
-//                         </a>
-//                         <button
-//                           type="button"
-//                           onClick={() => handleDelete(msg._id)}
-//                           className="text-xs text-red-500 hover:underline font-mono"
-//                         >
-//                           Drop
-//                         </button>
-//                       </div>
-//                     </div>
-//                   </div>
-//                 </div>
-//               ))}
-//             </div>
-//           )}
-//         </div>
-//       ) : (
-//         /* PROJECTS / BLOGS TAB — unchanged layout */
-//         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-//           <form onSubmit={handleSubmit} className="bg-zinc-50 dark:bg-zinc-900/40 p-6 border border-zinc-200 dark:border-zinc-800 rounded-2xl space-y-4 h-fit">
-//             <h2 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest">
-//               {isEditing ? '⚡ Update Entry' : '＋ Add Entry'} ({activeTab})
-//             </h2>
-            
-//             <div>
-//               <label className="block text-xs font-mono text-zinc-400 mb-1">Title</label>
-//               <input type="text" value={title} onChange={e => setTitle(e.target.value)} required className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//             </div>
-
-//             <div>
-//               <label className="block text-xs font-mono text-zinc-400 mb-1">Slug URL Link Path</label>
-//               <input type="text" value={slug} onChange={e => setSlug(e.target.value)} required placeholder="e.g. sheshield-ai" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//             </div>
-
-//             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-//               <div>
-//                 <label className="block text-xs font-mono text-zinc-400 mb-1">Category Classification</label>
-//                 {activeTab === 'blogs' ? (
-//                   <select value={category} onChange={e => setCategory(e.target.value)} className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500">
-//                     <option value="tech">💻 Tech Trends</option>
-//                     <option value="drama">🎬 Drama & Cast</option>
-//                     <option value="movies">🍿 Upcoming Movies</option>
-//                     <option value="study">📚 Study Guides</option>
-//                   </select>
-//                 ) : (
-//                   <input type="text" value={category} onChange={e => setCategory(e.target.value)} placeholder="Full-Stack, IoT, AI" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//                 )}
-//               </div>
-
-//               <div>
-//                 <label className="block text-xs font-mono text-zinc-400 mb-1">Showcase Image URL</label>
-//                 <input type="text" value={customImage} onChange={e => setCustomImage(e.target.value)} placeholder="https://images.unsplash.com/..." className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//               </div>
-//             </div>
-
-//             {activeTab === 'projects' && (
-//               <div>
-//                 <label className="block text-xs font-mono text-zinc-400 mb-1">GitHub Repository Link</label>
-//                 <input type="url" value={githubUrl} onChange={e => setGithubUrl(e.target.value)} required placeholder="https://github.com/username/repo" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//               </div>
-//             )}
-
-//             <div>
-//               <label className="block text-xs font-mono text-zinc-400 mb-1">Brief Description / Summary</label>
-//               <textarea value={description} onChange={e => setDescription(e.target.value)} required rows={2} className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//             </div>
-
-//             <div>
-//               <label className="block text-xs font-mono text-zinc-400 mb-1">Core Technical Breakdown (Markdown Body)</label>
-//               <textarea value={content} onChange={e => setContent(e.target.value)} required rows={5} className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500 font-mono" />
-//             </div>
-
-//             <div>
-//               <label className="block text-xs font-mono text-zinc-400 mb-1">Keywords / Stack Tools (comma separated)</label>
-//               <input type="text" value={tags} onChange={e => setTags(e.target.value)} placeholder="React, Next.js, MongoDB" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-//             </div>
-
-//             <div className="flex gap-2 pt-2">
-//               <button type="submit" className="flex-1 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm font-semibold transition">Save Record</button>
-//               {(isEditing || title || slug || description) && (
-//                 <button type="button" onClick={clearForm} className="px-4 py-2.5 bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg text-sm transition">Clear</button>
-//               )}
-//             </div>
-//           </form>
-
-//           <div className="lg:col-span-2 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-950/20">
-//             <table className="w-full text-left text-sm border-collapse">
-//               <thead>
-//                 <tr className="bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-400">
-//                   <th className="p-4">Title Info Mapping</th>
-//                   <th className="p-4">Category</th>
-//                   <th className="p-4 text-right">Actions</th>
-//                 </tr>
-//               </thead>
-//               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
-//                 {loading ? (
-//                   <tr>
-//                     <td colSpan={3} className="p-8 text-center font-mono text-zinc-400">Fetching collection streams...</td>
-//                   </tr>
-//                 ) : (activeTab === 'projects' ? projects : blogs).length === 0 ? (
-//                   <tr>
-//                     <td colSpan={3} className="p-8 text-center font-mono text-zinc-400">No collection indexes found in this database slot.</td>
-//                   </tr>
-//                 ) : (
-//                   (activeTab === 'projects' ? projects : blogs).map((item: any) => (
-//                     <tr key={item._id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/10 transition-colors">
-//                       <td className="p-4">
-//                         <div className="font-semibold text-zinc-900 dark:text-zinc-50">{item.title}</div>
-//                         <div className="text-xs font-mono text-zinc-400">/{item.slug}</div>
-//                       </td>
-//                       <td className="p-4">
-//                         <span className="text-xs px-2 py-1 bg-blue-500/10 text-blue-500 rounded-lg uppercase font-mono tracking-wider">
-//                           {item.category || 'General'}
-//                         </span>
-//                       </td>
-//                       <td className="p-4 text-right">
-//                         <div className="inline-flex gap-3">
-//                           <button onClick={() => startEdit(item)} className="text-xs text-blue-500 hover:underline">Edit</button>
-//                           <button onClick={() => handleDelete(item._id)} className="text-xs text-red-500 hover:underline">Drop</button>
-//                         </div>
-//                       </td>
-//                     </tr>
-//                   ))
-//                 )}
-//               </tbody>
-//             </table>
-//           </div>
-//         </div>
-//       )}
-//     </div>
-//   );
-// }
-
-
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Project } from '@/src/types';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
+import { BlogPost, ContactMessage, Project } from '@/src/types';
+import { useFirebaseAuth } from '@/src/components/auth/FirebaseAuthProvider';
+import { PRIMARY_ADMIN_EMAIL } from '@/src/lib/firebase';
+import {
+  BlogChatMessage,
+  fetchAllBlogsForAdmin,
+  deleteBlogFromFirestore,
+  saveBlogToFirestore,
+  seedFlagshipBlogsToFirestore,
+  fetchAllProjectsForAdmin,
+  saveProjectToFirestore,
+  deleteProjectFromFirestore,
+  fetchMessagesForAdmin,
+  deleteMessageFromFirestore,
+  fetchAllBlogChatsForAdmin,
+  deleteBlogChatMessage,
+} from '@/src/lib/firestoreData';
+import CinematicImage from '@/src/components/blog/CinematicImage';
 
-// 🚨 Guaranteed live backend connection bypassing the old fetchAPI utility
-const BACKEND_URL = 'https://premium-portfolio-kohl.vercel.app/api';
+type AdminTab = 'blogs' | 'projects' | 'chats' | 'messages' | 'access';
 
-const safeFetch = async (endpoint: string, options: RequestInit = {}) => {
-  const url = `${BACKEND_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
-  const res = await fetch(url, options);
-  
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(err || `API Error: ${res.status}`);
-  }
-  
-  const text = await res.text();
-  return text ? JSON.parse(text) : {};
-};
+const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-export default function AdminDashboard() {
-  const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'projects' | 'blogs' | 'messages'>('projects');
+function slugifyText(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .slice(0, 80);
+}
+
+export default function AdminDashboardPage() {
+  const {
+    user,
+    authReady,
+    checkingAdmin,
+    isAdmin,
+    allowedEmails,
+    authError,
+    signInWithGoogle,
+    signOutAdmin,
+    saveAllowedEmails,
+  } = useFirebaseAuth();
+
+  const [activeTab, setActiveTab] = useState<AdminTab>('blogs');
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
-  const [blogs, setBlogs] = useState<any[]>([]);
-  const [messages, setMessages] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [token, setToken] = useState<string | null>(null);
-  const [expandedMessage, setExpandedMessage] = useState<string | null>(null);
+  const [chats, setChats] = useState<BlogChatMessage[]>([]);
+  const [messages, setMessages] = useState<(ContactMessage & { status?: string })[]>([]);
+  const [loadingData, setLoadingData] = useState(false);
+  const [statusBanner, setStatusBanner] = useState<string | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [seeding, setSeeding] = useState(false);
 
-  // Unified Form States
-  const [isEditing, setIsEditing] = useState(false);
-  const [editId, setEditId] = useState<string | null>(null);
-  const [title, setTitle] = useState('');
-  const [slug, setSlug] = useState('');
-  const [description, setDescription] = useState('');
-  const [content, setContent] = useState('');
-  const [tags, setTags] = useState('');
-  const [relatedSlugs, setRelatedSlugs] = useState(''); // NEW STATE FOR SEO LINKS
-  
-  // Custom Media / Parameters Form States
-  const [category, setCategory] = useState<string>('tech');
-  const [customImage, setCustomImage] = useState('');
-  const [githubUrl, setGithubUrl] = useState('');
+  // Project create/edit form state
+  const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [projectTitle, setProjectTitle] = useState('');
+  const [projectSlug, setProjectSlug] = useState('');
+  const [projectSlugTouched, setProjectSlugTouched] = useState(false);
+  const [projectCategory, setProjectCategory] = useState('Full-Stack');
+  const [projectThumbnail, setProjectThumbnail] = useState('/images/hero-cinema.jpg');
+  const [projectGithub, setProjectGithub] = useState('');
+  const [projectLive, setProjectLive] = useState('');
+  const [projectDesc, setProjectDesc] = useState('');
+  const [projectContent, setProjectContent] = useState('');
+  const [projectTags, setProjectTags] = useState('');
+  const [projectFeatured, setProjectFeatured] = useState(true);
+  const [uploadingProjectImage, setUploadingProjectImage] = useState(false);
+  const [savingProject, setSavingProject] = useState(false);
+  const projectFileRef = useRef<HTMLInputElement | null>(null);
+
+  // Admin Gmail allowlist management
+  const [newAdminGmail, setNewAdminGmail] = useState('');
+  const [savingEmails, setSavingEmails] = useState(false);
+
+  // Expanded inbox message
+  const [expandedMessageId, setExpandedMessageId] = useState<string | null>(null);
 
   useEffect(() => {
-    const savedToken = localStorage.getItem('adminToken');
-    if (!savedToken) {
-      router.push('/admin/login');
-    } else {
-      setToken(savedToken);
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (
+      tabParam === 'blogs' ||
+      tabParam === 'projects' ||
+      tabParam === 'chats' ||
+      tabParam === 'messages' ||
+      tabParam === 'access'
+    ) {
+      const id = window.requestAnimationFrame(() => setActiveTab(tabParam));
+      return () => window.cancelAnimationFrame(id);
     }
-  }, [router]);
+  }, []);
 
-  const loadData = async () => {
-    setLoading(true);
+  const loadDashboardData = useCallback(async () => {
+    if (!isAdmin) return;
+    setLoadingData(true);
+    setErrorBanner(null);
     try {
-      const projectsData = await safeFetch('/projects');
-      const blogsData = await safeFetch('/blogs');
-      setProjects(Array.isArray(projectsData) ? projectsData : (projectsData.data || []));
-      setBlogs(Array.isArray(blogsData) ? blogsData : (blogsData.data || []));
-    } catch (err) {
-      console.error('Error syncing backend database blocks:', err);
+      const [blogsList, projectsList, messagesList, chatsList] = await Promise.all([
+        fetchAllBlogsForAdmin(),
+        fetchAllProjectsForAdmin(),
+        fetchMessagesForAdmin(),
+        fetchAllBlogChatsForAdmin(),
+      ]);
+      setBlogs(blogsList);
+      setProjects(projectsList);
+      setMessages(messagesList);
+      setChats(chatsList);
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to load dashboard data.');
     } finally {
-      setLoading(false);
+      setLoadingData(false);
     }
-  };
-
-  const loadMessages = async () => {
-    setLoading(true);
-    try {
-      const data = await safeFetch('/contact', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      setMessages(Array.isArray(data) ? data : (data.data || []));
-    } catch (err) {
-      console.error('Error fetching contact messages:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [isAdmin]);
 
   useEffect(() => {
-    if (token) loadData();
-  }, [token]);
-
-  useEffect(() => {
-    if (token && activeTab === 'messages') loadMessages();
-  }, [token, activeTab]);
-
-  const handleDelete = async (id: string) => {
-    if (!confirm('Drop this record permanently from cluster?')) return;
-    try {
-      const endpoint =
-        activeTab === 'projects'
-          ? `/projects/id/${id}`
-          : activeTab === 'blogs'
-          ? `/blogs/id/${id}`
-          : `/contact/id/${id}`;
-
-      await safeFetch(endpoint, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (activeTab === 'messages') {
-        loadMessages();
-      } else {
-        loadData();
-      }
-    } catch (err) {
-      alert('Delete configuration failed.');
-    }
-  };
-
-  const startEdit = (item: any) => {
-    setIsEditing(true);
-    setEditId(item._id);
-    setTitle(item.title || '');
-    setSlug(item.slug || '');
-    setDescription(item.description || item.summary || '');
-    setContent(item.content || '');
-    setTags(Array.isArray(item.tags) ? item.tags.join(', ') : '');
-    
-    // Load existing related slugs for editing
-    setRelatedSlugs(Array.isArray(item.relatedSlugs) ? item.relatedSlugs.join(', ') : '');
-    
-    if (activeTab === 'projects') {
-      setCategory(item.category || 'Development');
-      setCustomImage(item.projectImage || item.thumbnail || '');
-      setGithubUrl(item.githubLink || item.githubUrl || '');
-    } else {
-      setCategory(item.category || 'tech');
-      setCustomImage(item.coverImage || '');
-      setGithubUrl('');
-    }
-  };
-
-  const clearForm = () => {
-    setIsEditing(false);
-    setEditId(null);
-    setTitle('');
-    setSlug('');
-    setDescription('');
-    setContent('');
-    setTags('');
-    setRelatedSlugs(''); // Clear related slugs
-    setCustomImage('');
-    setGithubUrl('');
-    setCategory(activeTab === 'projects' ? 'Development' : 'tech');
-  };
-
-  useEffect(() => {
-    setCategory(activeTab === 'projects' ? 'Development' : 'tech');
-  }, [activeTab]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    const cleanTags = tags.split(',').map(t => t.trim()).filter(Boolean);
-    const cleanRelatedSlugs = relatedSlugs.split(',').map(s => s.trim()).filter(Boolean);
-
-    const payload = activeTab === 'projects' 
-      ? { 
-          title, 
-          slug, 
-          description, 
-          content, 
-          thumbnail: customImage || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c', 
-          githubUrl: githubUrl, 
-          tags: cleanTags,
-          featured: true
+    if (!authReady || checkingAdmin || !isAdmin) return;
+    let active = true;
+    Promise.all([
+      fetchAllBlogsForAdmin(),
+      fetchAllProjectsForAdmin(),
+      fetchMessagesForAdmin(),
+      fetchAllBlogChatsForAdmin(),
+    ])
+      .then(([blogsList, projectsList, messagesList, chatsList]) => {
+        if (!active) return;
+        setBlogs(blogsList);
+        setProjects(projectsList);
+        setMessages(messagesList);
+        setChats(chatsList);
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setErrorBanner(
+            err instanceof Error ? err.message : 'Failed to load dashboard data.'
+          );
         }
-      : { 
-          title, 
-          slug, 
-          summary: description, 
-          content, 
-          category, 
-          coverImage: customImage || 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c', 
-          tags: cleanTags, 
-          relatedSlugs: cleanRelatedSlugs, // Attach related slugs payload
-          status: 'published', 
-          readTime: `${Math.max(1, Math.ceil(content.split(/\s+/).length / 200))} min read` 
-        };
-
-    try {
-      const endpoint = activeTab === 'projects' 
-        ? (isEditing ? `/projects/id/${editId}` : '/projects') 
-        : (isEditing ? `/blogs/id/${editId}` : '/blogs');
-
-      await safeFetch(endpoint, {
-        method: isEditing ? 'PUT' : 'POST',
-        headers: { 
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload),
       });
-      
-      clearForm();
-      loadData();
-    } catch (err: any) {
-      console.error('--- MUTATION FAILURE OBJECT ROUTE BREAKDOWN ---');
-      console.error('Error Details:', err);
-      alert(`Security mutation write error: ${err.message}`);
+    return () => {
+      active = false;
+    };
+  }, [authReady, checkingAdmin, isAdmin]);
+
+  const resetProjectForm = () => {
+    setEditingProjectId(null);
+    setProjectTitle('');
+    setProjectSlug('');
+    setProjectSlugTouched(false);
+    setProjectCategory('Full-Stack');
+    setProjectThumbnail('/images/hero-cinema.jpg');
+    setProjectGithub('');
+    setProjectLive('');
+    setProjectDesc('');
+    setProjectContent('');
+    setProjectTags('');
+    setProjectFeatured(true);
+  };
+
+  const handleProjectImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingProjectImage(true);
+    setErrorBanner(null);
+    try {
+      const fd = new FormData();
+      fd.append('files', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Image upload failed.');
+      if (data.urls?.[0]) {
+        setProjectThumbnail(data.urls[0]);
+        setStatusBanner('Project cover image uploaded.');
+      }
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Could not upload project image.');
+    } finally {
+      setUploadingProjectImage(false);
+      if (projectFileRef.current) projectFileRef.current.value = '';
     }
   };
 
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const handleSeedFlagship = async () => {
+    if (!user) return;
+    setSeeding(true);
+    setErrorBanner(null);
+    setStatusBanner(null);
+    try {
+      const added = await seedFlagshipBlogsToFirestore(user);
+      await loadDashboardData();
+      setStatusBanner(
+        added > 0
+          ? `Synced ${added} flagship magazine articles into Firestore.`
+          : 'All flagship magazine articles are already synced in Firestore.'
+      );
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to sync flagship articles.');
+    } finally {
+      setSeeding(false);
+    }
   };
 
-  if (!token) return <div className="p-20 text-center font-mono text-zinc-500">Verifying security signature...</div>;
+  const handleToggleBlogStatus = async (blog: BlogPost) => {
+    if (!user) return;
+    setErrorBanner(null);
+    const nextStatus = blog.status === 'published' ? 'draft' : 'published';
+    try {
+      await saveBlogToFirestore({ ...blog, status: nextStatus }, user, blog._id);
+      setStatusBanner(`Updated "${blog.title}" to ${nextStatus}.`);
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Could not update article status.');
+    }
+  };
+
+  const handleToggleFeatured = async (blog: BlogPost) => {
+    if (!user) return;
+    setErrorBanner(null);
+    try {
+      await saveBlogToFirestore({ ...blog, featured: !blog.featured }, user, blog._id);
+      setStatusBanner(
+        !blog.featured
+          ? `"${blog.title}" is now marked as Lead Feature.`
+          : `Removed Lead Feature highlight from "${blog.title}".`
+      );
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Could not update feature flag.');
+    }
+  };
+
+  const handleDeleteBlog = async (blogId: string) => {
+    setErrorBanner(null);
+    try {
+      await deleteBlogFromFirestore(blogId);
+      setConfirmDeleteId(null);
+      setStatusBanner('Article deleted from Firestore.');
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to delete article.');
+    }
+  };
+
+  const handleSaveProject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    setSavingProject(true);
+    setErrorBanner(null);
+    setStatusBanner(null);
+    try {
+      const tags = projectTags
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const savedSlug = await saveProjectToFirestore(
+        {
+          title: projectTitle,
+          slug: projectSlug || slugifyText(projectTitle),
+          description: projectDesc,
+          content: projectContent,
+          thumbnail: projectThumbnail || '/images/hero-cinema.jpg',
+          category: projectCategory,
+          githubUrl: projectGithub || undefined,
+          liveUrl: projectLive || undefined,
+          tags,
+          featured: projectFeatured,
+        },
+        user,
+        editingProjectId || undefined
+      );
+      resetProjectForm();
+      setStatusBanner(
+        editingProjectId
+          ? `Project updated and live at /projects/${savedSlug}.`
+          : `Project published and live at /projects/${savedSlug}.`
+      );
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to save project.');
+    } finally {
+      setSavingProject(false);
+    }
+  };
+
+  const startEditProject = (item: Project) => {
+    setEditingProjectId(item._id);
+    setProjectTitle(item.title);
+    setProjectSlug(item.slug);
+    setProjectSlugTouched(true);
+    setProjectCategory(item.category || 'Full-Stack');
+    setProjectThumbnail(item.thumbnail || '/images/hero-cinema.jpg');
+    setProjectGithub(item.githubUrl || '');
+    setProjectLive(item.liveUrl || '');
+    setProjectDesc(item.description);
+    setProjectContent(item.content);
+    setProjectTags((item.tags || []).join(', '));
+    setProjectFeatured(Boolean(item.featured));
+  };
+
+  const handleDeleteProject = async (projectId: string) => {
+    setErrorBanner(null);
+    try {
+      await deleteProjectFromFirestore(projectId);
+      setConfirmDeleteId(null);
+      if (editingProjectId === projectId) resetProjectForm();
+      setStatusBanner('Project removed from Firestore.');
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to delete project.');
+    }
+  };
+
+  const handleDeleteChat = async (chatId: string) => {
+    setErrorBanner(null);
+    try {
+      await deleteBlogChatMessage(chatId);
+      setStatusBanner('Reader chat message removed.');
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to delete chat message.');
+    }
+  };
+
+  const handleDeleteMessage = async (messageId: string) => {
+    setErrorBanner(null);
+    try {
+      await deleteMessageFromFirestore(messageId);
+      setConfirmDeleteId(null);
+      setStatusBanner('Message deleted from inbox.');
+      await loadDashboardData();
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to delete message.');
+    }
+  };
+
+  const handleAddAdminGmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = newAdminGmail.trim().toLowerCase();
+    setErrorBanner(null);
+    setStatusBanner(null);
+
+    if (!EMAIL_PATTERN.test(cleaned)) {
+      setErrorBanner('Please enter a valid Gmail or Google email address.');
+      return;
+    }
+    if (allowedEmails.includes(cleaned)) {
+      setErrorBanner(`${cleaned} is already on the authorized list.`);
+      return;
+    }
+    if (allowedEmails.length >= 10) {
+      setErrorBanner('Maximum of 10 authorized Gmail addresses allowed.');
+      return;
+    }
+
+    setSavingEmails(true);
+    try {
+      await saveAllowedEmails([...allowedEmails, cleaned]);
+      setNewAdminGmail('');
+      setStatusBanner(`Added ${cleaned} to authorized admin Gmails.`);
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to save authorized Gmail.');
+    } finally {
+      setSavingEmails(false);
+    }
+  };
+
+  const handleRemoveAdminGmail = async (emailToRemove: string) => {
+    if (emailToRemove === PRIMARY_ADMIN_EMAIL) return;
+    setSavingEmails(true);
+    setErrorBanner(null);
+    setStatusBanner(null);
+    try {
+      await saveAllowedEmails(allowedEmails.filter((e) => e !== emailToRemove));
+      setStatusBanner(`Removed ${emailToRemove} from authorized admin Gmails.`);
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to update admin Gmail list.');
+    } finally {
+      setSavingEmails(false);
+    }
+  };
+
+  const formatDate = (dateStr?: string) => {
+    if (!dateStr) return '—';
+    const date = new Date(dateStr);
+    if (Number.isNaN(date.getTime())) return dateStr;
+    return date.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  };
+
+  if (!authReady || checkingAdmin) {
+    return (
+      <div className="min-h-[75vh] flex items-center justify-center text-xs uppercase tracking-[0.22em] text-zinc-500">
+        Verifying Session…
+      </div>
+    );
+  }
+
+  // Quiet gate for unauthenticated or non-admin visitors (never leaks admin email)
+  if (!user || !isAdmin) {
+    return (
+      <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md bg-white dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-8 sm:p-10 space-y-6">
+          <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-5">
+            <div className="text-xs uppercase tracking-[0.22em] text-[#DC2626] font-semibold">
+              {user ? 'Reader Account' : 'Sign In Required'}
+            </div>
+            <h1 className="font-serif text-3xl font-bold text-zinc-950 dark:text-white">
+              {user ? 'Explore the Magazine' : 'Sign in with Google'}
+            </h1>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {user
+                ? 'This workspace is reserved for site editors. You are signed in as a reader and can join live discussions on any article.'
+                : 'Sign in with your Google account to continue.'}
+            </p>
+          </div>
+
+          {authError && (
+            <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/30 px-4 py-3 text-xs text-red-700 dark:text-red-200">
+              {authError}
+            </div>
+          )}
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            {user ? (
+              <>
+                <Link
+                  href="/blogs"
+                  className="flex-1 py-3 px-4 bg-[#DC2626] hover:bg-red-700 text-white text-xs uppercase tracking-[0.16em] font-semibold text-center transition-colors"
+                >
+                  Go to Blog &amp; Chat
+                </Link>
+                <button
+                  type="button"
+                  onClick={signOutAdmin}
+                  className="py-3 px-4 border border-zinc-300 dark:border-white/15 hover:border-zinc-950 dark:hover:border-white text-zinc-700 dark:text-zinc-300 text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={signInWithGoogle}
+                className="flex-1 py-3.5 px-5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 text-xs uppercase tracking-[0.18em] font-semibold transition-opacity cursor-pointer"
+              >
+                Continue with Google
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const publishedCount = blogs.filter((b) => b.status === 'published').length;
+  const draftCount = blogs.filter((b) => b.status === 'draft').length;
 
   return (
-    <div className="max-w-7xl mx-auto py-10 px-4 space-y-10">
-      <header className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-zinc-200 dark:border-zinc-800 pb-5 gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-bold text-zinc-950 dark:text-zinc-50">Control Panel</h1>
-          <p className="text-sm text-zinc-500">Deploy high-traffic portfolio matrix blocks seamlessly.</p>
-        </div>
-        <div className="flex items-center gap-4">
-          <div className="flex bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl">
-            <button 
-              type="button"
-              onClick={() => { setActiveTab('projects'); }} 
-              className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${activeTab === 'projects' ? 'bg-white dark:bg-zinc-800 text-blue-500 shadow-xs' : 'text-zinc-400'}`}
-            >
-              PROJECTS
-            </button>
-            <button 
-              type="button"
-              onClick={() => { setActiveTab('blogs'); }} 
-              className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${activeTab === 'blogs' ? 'bg-white dark:bg-zinc-800 text-blue-500 shadow-xs' : 'text-zinc-400'}`}
-            >
-              EDITORIAL LOGS
-            </button>
-            <button 
-              type="button"
-              onClick={() => { setActiveTab('messages'); }} 
-              className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${activeTab === 'messages' ? 'bg-white dark:bg-zinc-800 text-emerald-500 shadow-xs' : 'text-zinc-400'}`}
-            >
-              MESSAGES
-              {messages.length > 0 && (
-                <span className="ml-1.5 px-1.5 py-0.5 bg-emerald-500 text-white rounded-full text-[9px]">
-                  {messages.length}
-                </span>
-              )}
-            </button>
+    <div className="max-w-6xl mx-auto py-4 space-y-10">
+      {/* Top Admin Header */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-zinc-200 dark:border-white/10 pb-8">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+            <span className="text-[#DC2626] font-semibold">Verified Admin Session</span>
+            <span>·</span>
+            <span className="font-mono text-zinc-700 dark:text-zinc-200 lowercase tracking-normal">
+              {user.email}
+            </span>
           </div>
-          <button 
-            type="button"
-            onClick={() => { localStorage.removeItem('adminToken'); router.push('/admin/login'); }} 
-            className="px-3 py-2 text-xs font-mono border border-zinc-200 dark:border-zinc-800 text-red-500 rounded-xl hover:bg-red-500/5"
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-zinc-950 dark:text-white tracking-tight">
+            Admin Dashboard
+          </h1>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+            Create and edit portfolio projects with GitHub links, publish multi-image magazine stories, moderate reader chat discussions, and manage authorized Gmail accounts.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/blogs/create"
+            className="px-5 py-3 bg-[#DC2626] hover:bg-red-700 text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            LOGOUT
+            + Create Post
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('projects');
+              resetProjectForm();
+            }}
+            className="px-4 py-3 border border-zinc-300 dark:border-white/15 hover:border-[#DC2626] text-zinc-900 dark:text-zinc-100 text-xs uppercase tracking-[0.16em] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            + Create Project
+          </button>
+          <button
+            type="button"
+            onClick={signOutAdmin}
+            className="px-4 py-3 border border-red-500/30 hover:border-red-500 text-red-600 dark:text-red-300 text-xs uppercase tracking-[0.16em] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Sign Out
           </button>
         </div>
       </header>
 
-      {/* MESSAGES TAB */}
-      {activeTab === 'messages' ? (
-        <div className="border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-950/20">
-          <div className="bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800 px-4 py-3 flex items-center justify-between">
-            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Inbox — Contact Transmissions</span>
-            <span className="font-mono text-xs text-zinc-400">{messages.length} records</span>
+      {/* KPI Overview Strip */}
+      <section className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-5 space-y-1">
+          <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Articles
+          </div>
+          <div className="font-serif text-3xl font-bold text-zinc-950 dark:text-white tabular-nums">
+            {blogs.length}
+          </div>
+          <div className="text-xs text-zinc-500 tabular-nums">
+            {publishedCount} live · {draftCount} drafts
+          </div>
+        </div>
+
+        <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-5 space-y-1">
+          <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Projects
+          </div>
+          <div className="font-serif text-3xl font-bold text-zinc-950 dark:text-white tabular-nums">
+            {projects.length}
+          </div>
+          <div className="text-xs text-zinc-500">GitHub &amp; demos</div>
+        </div>
+
+        <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-5 space-y-1">
+          <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Reader Chat
+          </div>
+          <div className="font-serif text-3xl font-bold text-zinc-950 dark:text-white tabular-nums">
+            {chats.length}
+          </div>
+          <div className="text-xs text-zinc-500">Live blog thoughts</div>
+        </div>
+
+        <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-5 space-y-1">
+          <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Inbox
+          </div>
+          <div className="font-serif text-3xl font-bold text-zinc-950 dark:text-white tabular-nums">
+            {messages.length}
+          </div>
+          <div className="text-xs text-zinc-500">Contact forms</div>
+        </div>
+
+        <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-5 space-y-1 col-span-2 lg:col-span-1">
+          <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            Admin Gmails
+          </div>
+          <div className="font-serif text-3xl font-bold text-zinc-950 dark:text-white tabular-nums">
+            {allowedEmails.length}
+          </div>
+          <div className="text-xs text-zinc-500">Verified access</div>
+        </div>
+      </section>
+
+      {errorBanner && (
+        <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/30 px-4 py-3 text-sm text-red-700 dark:text-red-200 flex items-center justify-between gap-4">
+          <span className="break-words">{errorBanner}</span>
+          <button
+            type="button"
+            onClick={() => setErrorBanner(null)}
+            className="text-xs uppercase tracking-wider shrink-0 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {statusBanner && (
+        <div className="border border-emerald-500/35 bg-emerald-50 dark:bg-emerald-950/25 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200 flex items-center justify-between gap-4">
+          <span>{statusBanner}</span>
+          <button
+            type="button"
+            onClick={() => setStatusBanner(null)}
+            className="text-xs uppercase tracking-wider shrink-0 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Underline Navigation Tabs */}
+      <div className="flex items-center gap-6 overflow-x-auto border-b border-zinc-200 dark:border-white/10 pb-3">
+        {[
+          { id: 'blogs', label: `Blog Posts (${blogs.length})` },
+          { id: 'projects', label: `Projects (${projects.length})` },
+          { id: 'chats', label: `Reader Chat (${chats.length})` },
+          { id: 'messages', label: `Inbox (${messages.length})` },
+          { id: 'access', label: `Admin Gmails (${allowedEmails.length})` },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => {
+              setActiveTab(tab.id as AdminTab);
+              setConfirmDeleteId(null);
+            }}
+            className={`pb-2 text-xs uppercase tracking-[0.16em] font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeTab === tab.id
+                ? 'border-[#DC2626] text-zinc-950 dark:text-white'
+                : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* TAB 1: BLOG POSTS */}
+      {activeTab === 'blogs' && (
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-5">
+            <div>
+              <h2 className="font-serif text-xl font-bold text-zinc-950 dark:text-white">
+                Magazine Posts &amp; Drafts
+              </h2>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                Create multi-image reviews, cast announcements, and episode trackers directly in Firestore.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleSeedFlagship}
+                disabled={seeding}
+                className="px-4 py-2.5 border border-zinc-300 dark:border-white/15 hover:border-zinc-950 dark:hover:border-white text-xs uppercase tracking-[0.14em] font-semibold text-zinc-800 dark:text-zinc-200 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {seeding ? 'Syncing…' : 'Sync 6 Flagship Articles'}
+              </button>
+              <Link
+                href="/blogs/create"
+                className="px-4 py-2.5 bg-[#DC2626] hover:bg-red-700 text-white text-xs uppercase tracking-[0.14em] font-semibold whitespace-nowrap shrink-0"
+              >
+                + Create Post
+              </Link>
+            </div>
           </div>
 
-          {loading ? (
-            <div className="p-8 text-center font-mono text-zinc-400">Fetching message streams...</div>
-          ) : messages.length === 0 ? (
-            <div className="p-8 text-center font-mono text-zinc-400">No messages in the inbox yet.</div>
+          {loadingData ? (
+            <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-10 text-center text-xs uppercase tracking-[0.18em] text-zinc-500">
+              Loading articles…
+            </div>
+          ) : blogs.length === 0 ? (
+            <div className="bg-zinc-50 dark:bg-[#141416] border border-dashed border-zinc-300 dark:border-white/15 p-12 text-center space-y-4">
+              <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                No cloud articles saved in Firestore yet.
+              </p>
+              <Link
+                href="/blogs/create"
+                className="inline-block px-5 py-2.5 bg-[#DC2626] hover:bg-red-700 text-white text-xs uppercase tracking-[0.16em] font-semibold"
+              >
+                + Create First Post
+              </Link>
+            </div>
           ) : (
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-900">
-              {messages.map((msg: any) => (
-                <div key={msg._id} className="p-4 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/10 transition-colors">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-zinc-900 dark:text-zinc-50 text-sm">{msg.name}</span>
-                        <span className="text-xs font-mono text-zinc-400">&lt;{msg.email}&gt;</span>
+            <div className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] divide-y divide-zinc-200 dark:divide-white/10">
+              {blogs.map((blog) => (
+                <div
+                  key={blog._id}
+                  className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-5"
+                >
+                  <div className="flex items-start gap-4 min-w-0">
+                    <div className="w-24 h-16 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 overflow-hidden shrink-0">
+                      <CinematicImage
+                        src={blog.coverImage}
+                        alt={blog.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em]">
+                        <span className="text-[#DC2626] font-semibold">
+                          {blog.subCategory || blog.category}
+                        </span>
+                        <span className="text-zinc-400">·</span>
+                        <span
+                          className={
+                            blog.status === 'published'
+                              ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                              : 'text-amber-600 dark:text-amber-400 font-semibold'
+                          }
+                        >
+                          {blog.status}
+                        </span>
+                        {blog.featured && (
+                          <>
+                            <span className="text-zinc-400">·</span>
+                            <span className="font-semibold text-zinc-900 dark:text-white">
+                              Lead Feature
+                            </span>
+                          </>
+                        )}
+                        <span className="text-zinc-400">·</span>
+                        <span className="text-zinc-500 tabular-nums">
+                          {formatDate(blog.publishedAt)}
+                        </span>
                       </div>
-                      <div className="text-xs font-mono text-blue-500 uppercase tracking-wider">{msg.subject}</div>
-                      <div
-                        className={`text-sm text-zinc-600 dark:text-zinc-400 mt-1 ${
-                          expandedMessage === msg._id ? '' : 'line-clamp-2'
-                        }`}
+                      <h3 className="font-serif text-lg font-bold text-zinc-950 dark:text-white truncate">
+                        {blog.title}
+                      </h3>
+                      <div className="text-xs font-mono text-zinc-500 truncate">
+                        /blogs/{blog.slug}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <Link
+                      href={`/blogs/${blog.slug}`}
+                      className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 hover:border-zinc-950 dark:hover:border-white text-xs text-zinc-800 dark:text-zinc-200"
+                    >
+                      View
+                    </Link>
+                    <Link
+                      href={`/blogs/create?edit=${encodeURIComponent(blog.slug)}`}
+                      className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 hover:border-[#DC2626] text-xs font-semibold text-zinc-950 dark:text-white"
+                    >
+                      Edit
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleBlogStatus(blog)}
+                      className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                    >
+                      {blog.status === 'published' ? 'Unpublish' : 'Publish'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleFeatured(blog)}
+                      className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                    >
+                      {blog.featured ? 'Unfeature' : 'Feature'}
+                    </button>
+                    {confirmDeleteId === blog._id ? (
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBlog(blog._id)}
+                          className="px-3 py-1.5 bg-[#DC2626] text-white text-xs font-semibold cursor-pointer"
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(null)}
+                          className="px-2 py-1.5 text-xs text-zinc-500 cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(blog._id)}
+                        className="px-3 py-1.5 border border-red-500/30 hover:border-red-500 text-xs text-red-600 dark:text-red-400 cursor-pointer"
                       >
-                        {msg.message}
-                      </div>
-                      {msg.message && msg.message.length > 120 && (
-                        <button
-                          type="button"
-                          onClick={() => setExpandedMessage(expandedMessage === msg._id ? null : msg._id)}
-                          className="text-[10px] font-mono text-blue-400 hover:text-blue-500 mt-1"
-                        >
-                          {expandedMessage === msg._id ? '▲ Collapse' : '▼ Read full message'}
-                        </button>
-                      )}
-                    </div>
-                    <div className="flex flex-col items-end gap-2 shrink-0">
-                      <span className="text-[10px] font-mono text-zinc-400 whitespace-nowrap">
-                        {formatDate(msg.createdAt)}
-                      </span>
-                      <div className="flex gap-3">
-                        <a
-                          href={`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}`}
-                          className="text-xs text-emerald-500 hover:underline font-mono"
-                        >
-                          Reply
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(msg._id)}
-                          className="text-xs text-red-500 hover:underline font-mono"
-                        >
-                          Drop
-                        </button>
-                      </div>
-                    </div>
+                        Delete
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
             </div>
           )}
-        </div>
-      ) : (
-        /* PROJECTS / BLOGS TAB — unchanged layout */
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          <form onSubmit={handleSubmit} className="bg-zinc-50 dark:bg-zinc-900/40 p-6 border border-zinc-200 dark:border-zinc-800 rounded-2xl space-y-4 h-fit">
-            <h2 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest">
-              {isEditing ? '⚡ Update Entry' : '＋ Add Entry'} ({activeTab})
-            </h2>
-            
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Title</label>
-              <input type="text" value={title} onChange={e => setTitle(e.target.value)} required className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-            </div>
+        </section>
+      )}
 
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Slug URL Link Path</label>
-              <input type="text" value={slug} onChange={e => setSlug(e.target.value)} required placeholder="e.g. sheshield-ai" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* TAB 2: PROJECTS (CREATE & EDIT WITH GITHUB + COVER UPLOAD) */}
+      {activeTab === 'projects' && (
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <form
+            onSubmit={handleSaveProject}
+            className="lg:col-span-5 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 space-y-4 h-fit"
+          >
+            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/10 pb-3">
               <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">Category Classification</label>
-                {activeTab === 'blogs' ? (
-                  <select value={category} onChange={e => setCategory(e.target.value)} className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500">
-                    <option value="tech">💻 Tech Trends</option>
-                    <option value="drama">🎬 Drama & Cast</option>
-                    <option value="movies">🍿 Upcoming Movies</option>
-                    <option value="study">📚 Study Guides</option>
-                  </select>
-                ) : (
-                  <input type="text" value={category} onChange={e => setCategory(e.target.value)} placeholder="Full-Stack, IoT, AI" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-                )}
+                <div className="text-xs uppercase tracking-[0.18em] text-[#DC2626] font-semibold">
+                  {editingProjectId ? 'Edit Existing Project' : 'Create New Project'}
+                </div>
+                <h2 className="font-serif text-xl font-bold text-zinc-950 dark:text-white mt-0.5">
+                  Project &amp; GitHub Details
+                </h2>
               </div>
-
-              <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">Showcase Image URL</label>
-                <input type="text" value={customImage} onChange={e => setCustomImage(e.target.value)} placeholder="https://images.unsplash.com/..." className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-              </div>
-            </div>
-
-            {activeTab === 'projects' && (
-              <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">GitHub Repository Link</label>
-                <input type="url" value={githubUrl} onChange={e => setGithubUrl(e.target.value)} required placeholder="https://github.com/username/repo" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Brief Description / Summary</label>
-              <textarea value={description} onChange={e => setDescription(e.target.value)} required rows={2} className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
+              {editingProjectId && (
+                <button
+                  type="button"
+                  onClick={resetProjectForm}
+                  className="text-xs uppercase tracking-wider text-zinc-500 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
+                >
+                  + New
+                </button>
+              )}
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Core Technical Breakdown (Markdown Body)</label>
-              <textarea value={content} onChange={e => setContent(e.target.value)} required rows={5} className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500 font-mono" />
+              <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                Project Title *
+              </label>
+              <input
+                type="text"
+                value={projectTitle}
+                onChange={(e) => {
+                  setProjectTitle(e.target.value);
+                  if (!projectSlugTouched) {
+                    setProjectSlug(slugifyText(e.target.value));
+                  }
+                }}
+                required
+                placeholder="e.g. Cinema Editorial Platform"
+                className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+              />
             </div>
 
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Keywords / Stack Tools (comma separated)</label>
-              <input type="text" value={tags} onChange={e => setTags(e.target.value)} placeholder="React, Next.js, MongoDB" className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" />
-            </div>
-
-            {/* NEW SEO RELATED SLUGS INPUT - ONLY SHOWS FOR BLOGS */}
-            {activeTab === 'blogs' && (
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">Related Blog Slugs (SEO Links)</label>
-                <input 
-                  type="text" 
-                  value={relatedSlugs} 
-                  onChange={e => setRelatedSlugs(e.target.value)} 
-                  placeholder="e.g. spider-man-release, nextjs-guide" 
-                  className="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-50 outline-hidden focus:border-blue-500" 
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                  URL Slug
+                </label>
+                <input
+                  type="text"
+                  value={projectSlug}
+                  onChange={(e) => {
+                    setProjectSlugTouched(true);
+                    setProjectSlug(slugifyText(e.target.value));
+                  }}
+                  placeholder="auto-slug"
+                  className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
-            )}
+              <div>
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                  Category
+                </label>
+                <input
+                  type="text"
+                  value={projectCategory}
+                  onChange={(e) => setProjectCategory(e.target.value)}
+                  placeholder="Full-Stack / AI / Web"
+                  className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+                />
+              </div>
+            </div>
 
-            <div className="flex gap-2 pt-2">
-              <button type="submit" className="flex-1 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm font-semibold transition">Save Record</button>
-              {(isEditing || title || slug || description) && (
-                <button type="button" onClick={clearForm} className="px-4 py-2.5 bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg text-sm transition">Clear</button>
+            {/* Cover Image Upload + Preview */}
+            <div className="space-y-2">
+              <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                Cover Thumbnail
+              </label>
+              <div className="aspect-[16/9] bg-zinc-200 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/10 overflow-hidden">
+                <CinematicImage
+                  src={projectThumbnail}
+                  alt="Project cover preview"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <input
+                ref={projectFileRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                onChange={handleProjectImageUpload}
+                className="hidden"
+                id="project-cover-upload"
+              />
+              <label
+                htmlFor="project-cover-upload"
+                className="block w-full text-center py-2 border border-dashed border-zinc-400 dark:border-white/25 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-800 dark:text-zinc-200 cursor-pointer"
+              >
+                {uploadingProjectImage ? 'Uploading Image…' : 'Upload Project Screenshot'}
+              </label>
+              <input
+                type="text"
+                value={projectThumbnail}
+                onChange={(e) => setProjectThumbnail(e.target.value)}
+                placeholder="/images/hero-cinema.jpg or /api/uploads/..."
+                className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                  GitHub Repository URL
+                </label>
+                <input
+                  type="url"
+                  value={projectGithub}
+                  onChange={(e) => setProjectGithub(e.target.value)}
+                  placeholder="https://github.com/user/repo"
+                  className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                  Live Demo URL (optional)
+                </label>
+                <input
+                  type="url"
+                  value={projectLive}
+                  onChange={(e) => setProjectLive(e.target.value)}
+                  placeholder="https://your-demo.vercel.app"
+                  className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                Short Summary *
+              </label>
+              <textarea
+                value={projectDesc}
+                onChange={(e) => setProjectDesc(e.target.value)}
+                required
+                rows={2}
+                placeholder="One or two sentences summarizing what this project solves."
+                className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                Architecture &amp; Details *
+              </label>
+              <textarea
+                value={projectContent}
+                onChange={(e) => setProjectContent(e.target.value)}
+                required
+                rows={5}
+                placeholder="Explain features, tech choices, challenges solved, and links..."
+                className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+                Tech Stack Tags (comma-separated)
+              </label>
+              <input
+                type="text"
+                value={projectTags}
+                onChange={(e) => setProjectTags(e.target.value)}
+                placeholder="Next.js, TypeScript, Firebase, Tailwind CSS"
+                className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+              />
+            </div>
+
+            <label className="inline-flex items-center gap-2.5 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={projectFeatured}
+                onChange={(e) => setProjectFeatured(e.target.checked)}
+                className="accent-[#DC2626]"
+              />
+              Show in Featured Projects on the Home Page
+            </label>
+
+            <div className="flex gap-3 pt-2">
+              <button
+                type="submit"
+                disabled={savingProject}
+                className="flex-1 py-2.5 bg-[#DC2626] hover:bg-red-700 disabled:opacity-50 text-white text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer"
+              >
+                {savingProject
+                  ? 'Saving…'
+                  : editingProjectId
+                  ? 'Update Project'
+                  : 'Create Project'}
+              </button>
+              {editingProjectId && (
+                <button
+                  type="button"
+                  onClick={resetProjectForm}
+                  className="px-4 py-2.5 border border-zinc-300 dark:border-white/15 text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                >
+                  Cancel
+                </button>
               )}
             </div>
           </form>
 
-          <div className="lg:col-span-2 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-950/20">
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-400">
-                  <th className="p-4">Title Info Mapping</th>
-                  <th className="p-4">Category</th>
-                  <th className="p-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
-                {loading ? (
-                  <tr>
-                    <td colSpan={3} className="p-8 text-center font-mono text-zinc-400">Fetching collection streams...</td>
-                  </tr>
-                ) : (activeTab === 'projects' ? projects : blogs).length === 0 ? (
-                  <tr>
-                    <td colSpan={3} className="p-8 text-center font-mono text-zinc-400">No collection indexes found in this database slot.</td>
-                  </tr>
-                ) : (
-                  (activeTab === 'projects' ? projects : blogs).map((item: any) => (
-                    <tr key={item._id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/10 transition-colors">
-                      <td className="p-4">
-                        <div className="font-semibold text-zinc-900 dark:text-zinc-50">{item.title}</div>
-                        <div className="text-xs font-mono text-zinc-400">/{item.slug}</div>
-                      </td>
-                      <td className="p-4">
-                        <span className="text-xs px-2 py-1 bg-blue-500/10 text-blue-500 rounded-lg uppercase font-mono tracking-wider">
-                          {item.category || 'General'}
-                        </span>
-                      </td>
-                      <td className="p-4 text-right">
-                        <div className="inline-flex gap-3">
-                          <button onClick={() => startEdit(item)} className="text-xs text-blue-500 hover:underline">Edit</button>
-                          <button onClick={() => handleDelete(item._id)} className="text-xs text-red-500 hover:underline">Drop</button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+          <div className="lg:col-span-7 border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] divide-y divide-zinc-200 dark:divide-white/10 h-fit">
+            {projects.length === 0 ? (
+              <div className="p-12 text-center space-y-2">
+                <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                  Your Projects section is clean and empty.
+                </p>
+                <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+                  Use the Create New Project form on the left to upload your own GitHub repositories, screenshots, and live demo URLs.
+                </p>
+              </div>
+            ) : (
+              projects.map((proj) => (
+                <div
+                  key={proj._id}
+                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="flex items-start gap-4 min-w-0">
+                    <div className="w-20 h-14 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 overflow-hidden shrink-0">
+                      <CinematicImage
+                        src={proj.thumbnail}
+                        alt={proj.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-serif text-lg font-bold text-zinc-950 dark:text-white truncate">
+                        {proj.title}
+                      </div>
+                      <div className="text-xs font-mono text-zinc-500 truncate">
+                        /projects/{proj.slug} · {proj.category || 'Engineering'}
+                      </div>
+                      {proj.githubUrl && (
+                        <a
+                          href={proj.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-[#DC2626] hover:underline inline-block"
+                        >
+                          GitHub Repo ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <Link
+                      href={`/projects/${proj.slug}`}
+                      className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 text-xs text-zinc-800 dark:text-zinc-200"
+                    >
+                      View
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => startEditProject(proj)}
+                      className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 hover:border-[#DC2626] text-xs font-semibold text-zinc-950 dark:text-white cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                    {confirmDeleteId === proj._id ? (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteProject(proj._id)}
+                        className="px-3 py-1.5 bg-[#DC2626] text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Confirm
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(proj._id)}
+                        className="px-3 py-1.5 border border-red-500/30 text-xs text-red-600 dark:text-red-400 cursor-pointer"
+                      >
+                        Delete
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
           </div>
-        </div>
+        </section>
+      )}
+
+      {/* TAB 3: LIVE READER CHAT MODERATION */}
+      {activeTab === 'chats' && (
+        <section className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] divide-y divide-zinc-200 dark:divide-white/10">
+          {chats.length === 0 ? (
+            <div className="p-10 text-center text-xs text-zinc-500">
+              No reader discussion messages yet. When signed-in readers share their thoughts on any blog post, they appear here for moderation.
+            </div>
+          ) : (
+            chats.map((chat) => (
+              <div
+                key={chat.id}
+                className="p-5 flex flex-col sm:flex-row justify-between gap-4"
+              >
+                <div className="space-y-1.5 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-semibold text-zinc-950 dark:text-white">
+                      {chat.authorName}
+                    </span>
+                    <span className="text-zinc-400">·</span>
+                    <span className="uppercase tracking-[0.12em] text-[#DC2626] font-semibold">
+                      {chat.sentiment}
+                    </span>
+                    <span className="text-zinc-400">·</span>
+                    <Link
+                      href={`/blogs/${chat.blogSlug}`}
+                      className="text-zinc-500 hover:text-zinc-950 dark:hover:text-white underline"
+                    >
+                      {chat.blogTitle}
+                    </Link>
+                  </div>
+                  <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    {chat.text}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4 shrink-0">
+                  <span className="text-xs text-zinc-500 tabular-nums">
+                    {formatDate(chat.createdAt)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteChat(chat.id)}
+                    className="px-3 py-1.5 border border-red-500/30 hover:border-red-500 text-xs text-red-600 dark:text-red-400 cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </section>
+      )}
+
+      {/* TAB 4: CONTACT MESSAGES */}
+      {activeTab === 'messages' && (
+        <section className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] divide-y divide-zinc-200 dark:divide-white/10">
+          {messages.length === 0 ? (
+            <div className="p-10 text-center text-xs text-zinc-500">
+              No contact inquiries yet. Submissions from /contact appear here automatically.
+            </div>
+          ) : (
+            messages.map((msg) => (
+              <div key={msg._id} className="p-5 flex flex-col sm:flex-row justify-between gap-4">
+                <div className="space-y-1.5 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="font-semibold text-zinc-950 dark:text-white">
+                      {msg.name}
+                    </span>
+                    <span className="text-xs font-mono text-zinc-500">&lt;{msg.email}&gt;</span>
+                  </div>
+                  <div className="text-xs uppercase tracking-[0.14em] text-[#DC2626] font-semibold">
+                    {msg.subject}
+                  </div>
+                  <p
+                    className={`text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed ${
+                      expandedMessageId === msg._id ? '' : 'line-clamp-2'
+                    }`}
+                  >
+                    {msg.message}
+                  </p>
+                  {msg.message.length > 140 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedMessageId(expandedMessageId === msg._id ? null : msg._id)
+                      }
+                      className="text-xs text-zinc-500 hover:text-zinc-950 dark:hover:text-white underline cursor-pointer"
+                    >
+                      {expandedMessageId === msg._id ? 'Show less' : 'Read full message'}
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-col items-end gap-2 shrink-0">
+                  <span className="text-xs text-zinc-500 tabular-nums">
+                    {formatDate(msg.createdAt)}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}`}
+                      className="text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400"
+                    >
+                      Reply
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteMessage(msg._id)}
+                      className="text-xs uppercase tracking-wider text-red-600 dark:text-red-400 cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </section>
+      )}
+
+      {/* TAB 5: AUTHORIZED ADMIN GMAIL ACCESS */}
+      {activeTab === 'access' && (
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-7 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 sm:p-8 space-y-6">
+            <div className="border-b border-zinc-200 dark:border-white/10 pb-4">
+              <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
+                Gmail Role-Based Access
+              </div>
+              <h2 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white mt-1">
+                Authorized Admin Gmail Accounts
+              </h2>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                Normal Google users sign in as readers to chat on blog articles. Only verified Gmail accounts listed here unlock the Admin Dashboard, Create Post, and Project Management.
+              </p>
+            </div>
+
+            <div className="divide-y divide-zinc-200 dark:divide-white/10 border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0A0A0A]">
+              {allowedEmails.map((email) => {
+                const isPrimary = email === PRIMARY_ADMIN_EMAIL;
+                return (
+                  <div
+                    key={email}
+                    className="px-4 py-3.5 flex items-center justify-between gap-4"
+                  >
+                    <div className="space-y-0.5">
+                      <div className="font-mono text-sm text-zinc-950 dark:text-white">
+                        {email}
+                      </div>
+                      <div className="text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                        {isPrimary
+                          ? 'Primary Owner Gmail (Protected)'
+                          : 'Authorized Admin Gmail'}
+                      </div>
+                    </div>
+                    {!isPrimary && (
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveAdminGmail(email)}
+                        disabled={savingEmails}
+                        className="px-3 py-1.5 border border-red-500/30 hover:border-red-500 text-xs text-red-600 dark:text-red-400 cursor-pointer"
+                      >
+                        Revoke
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleAddAdminGmail}
+            className="lg:col-span-5 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 sm:p-8 space-y-5 h-fit"
+          >
+            <div className="border-b border-zinc-200 dark:border-white/10 pb-4">
+              <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
+                Add Another Gmail
+              </div>
+              <h3 className="font-serif text-xl font-bold text-zinc-950 dark:text-white mt-1">
+                Grant Admin Access
+              </h3>
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-[0.16em] text-zinc-500 mb-2">
+                Google / Gmail Address
+              </label>
+              <input
+                type="email"
+                value={newAdminGmail}
+                onChange={(e) => setNewAdminGmail(e.target.value)}
+                required
+                placeholder="your-other-email@gmail.com"
+                className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-3 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={savingEmails}
+              className="w-full py-3 bg-[#DC2626] hover:bg-red-700 disabled:opacity-50 text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+            >
+              {savingEmails ? 'Saving to Firestore…' : 'Authorize Gmail for Admin'}
+            </button>
+          </form>
+        </section>
       )}
     </div>
   );

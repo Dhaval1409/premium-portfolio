@@ -1,0 +1,432 @@
+{
+  "entities": {
+    "AdminAccessSettings": {
+      "title": "AdminAccessSettings",
+      "description": "Authorized Gmail allowlist and access configuration managed exclusively by verified admins.",
+      "type": "object",
+      "properties": {
+        "primaryEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+          "description": "Bootstrapped primary administrator Gmail address."
+        },
+        "allowedEmails": {
+          "type": "array",
+          "description": "Bounded list (max 10) of authorized administrator Gmail addresses."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who last updated the allowlist."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the settings document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the settings document was last modified."
+        }
+      },
+      "required": ["primaryEmail", "allowedEmails", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Entertainment magazine article, movie/drama review, box office report, or cast announcement.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240,
+          "description": "Article headline."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-safe unique article slug."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Editorial deck and summary."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 50000,
+          "description": "Full article markdown body."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["movies", "drama", "news", "rumours", "tech", "study"],
+          "maxLength": 32,
+          "description": "Primary editorial desk."
+        },
+        "subCategory": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional sub-category label."
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Local or uploaded cover banner URL."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list (max 15) of topic strings."
+        },
+        "relatedSlugs": {
+          "type": "array",
+          "description": "Bounded list (max 10) of related article slugs."
+        },
+        "galleryImages": {
+          "type": "array",
+          "description": "Bounded list (max 20) of article photo gallery objects."
+        },
+        "castMembers": {
+          "type": "array",
+          "description": "Bounded list (max 20) of cast announcement cards."
+        },
+        "reviewerComparisons": {
+          "type": "array",
+          "description": "Bounded list (max 15) of YouTube/critic comparison rows."
+        },
+        "episodes": {
+          "type": "array",
+          "description": "Bounded list (max 30) of episode-by-episode reviews."
+        },
+        "rumoursList": {
+          "type": "array",
+          "description": "Bounded list (max 15) of rumour verification entries."
+        },
+        "whereToWatch": {
+          "type": "array",
+          "description": "Bounded list (max 10) of theatrical and OTT availability entries."
+        },
+        "boxOffice": {
+          "type": "object",
+          "description": "Optional box office and advance booking snapshot."
+        },
+        "faqs": {
+          "type": "array",
+          "description": "Bounded list (max 12) of reader FAQ entries."
+        },
+        "pros": {
+          "type": "array",
+          "description": "Bounded list (max 10) of positive review points."
+        },
+        "cons": {
+          "type": "array",
+          "description": "Bounded list (max 10) of negative review points."
+        },
+        "rating": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional editorial rating label."
+        },
+        "releaseDate": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional release date label."
+        },
+        "director": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional director or creator credit."
+        },
+        "production": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional studio or network credit."
+        },
+        "trailerUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional official trailer URL."
+        },
+        "audienceReaction": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional audience sentiment summary."
+        },
+        "finalVerdict": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional closing editorial verdict."
+        },
+        "rumourStatus": {
+          "type": "string",
+          "enum": ["Confirmed", "Reported", "Unverified", "Debunked"],
+          "maxLength": 32,
+          "description": "Optional headline rumour verification status."
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Estimated read duration."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the article appears in the magazine lead slot."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"],
+          "maxLength": 20,
+          "description": "Publication visibility status."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the publishing admin."
+        },
+        "authorEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified Gmail of the publishing admin."
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO publication timestamp string for display."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "summary",
+        "content",
+        "category",
+        "coverImage",
+        "tags",
+        "readTime",
+        "featured",
+        "status",
+        "authorUid",
+        "authorEmail",
+        "publishedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Engineering portfolio project showcase managed by the admin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20000
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list (max 15) of technology tags."
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "description",
+        "content",
+        "thumbnail",
+        "tags",
+        "featured",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact form message with PII strictly restricted to verified admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read", "archived"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "BlogChatMessage": {
+      "title": "BlogChatMessage",
+      "description": "Public real-time reader discussion thought on a blog article (zero PII stored).",
+      "type": "object",
+      "properties": {
+        "blogSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "blogTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["reader", "editor"],
+          "maxLength": 16
+        },
+        "sentiment": {
+          "type": "string",
+          "enum": ["General", "Must Watch", "Worth a Watch", "Mixed", "Skip"],
+          "maxLength": 32
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "blogSlug",
+        "blogTitle",
+        "authorUid",
+        "authorName",
+        "authorRole",
+        "sentiment",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminAccessSettings" },
+      "description": "Admin access settings document (/settings/access) holding the bounded allowlist of authorized admin Gmail addresses."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Entertainment blog articles and reviews; published articles are readable publicly, all writes require verified admin Gmail."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Portfolio project showcase entries; published projects are readable publicly, all writes require verified admin Gmail."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact inquiries; public create with strict schema validation, read/update/delete strictly restricted to verified admin Gmail."
+    },
+    "/blogChats/{chatId}": {
+      "schema": { "$ref": "#/entities/BlogChatMessage" },
+      "description": "Real-time reader discussion messages per blog article; non-PII public read, verified signed-in user create, owner or admin delete."
+    }
+  }
+}
