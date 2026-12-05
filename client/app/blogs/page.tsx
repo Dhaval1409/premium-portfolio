@@ -373,7 +373,7 @@ export default function PublicBlogFeed() {
                     {blog.summary}
                   </p>
 
-                  <div className="pt-4 flex items-center justify-between text-xs text-zinc-500">
+                  <div className="pt-4 flex items-center justify-between gap-2 text-xs text-zinc-500">
                     <span className="tabular-nums">
                       {new Date(blog.publishedAt).toLocaleDateString('en-US', {
                         month: 'short',
@@ -381,12 +381,22 @@ export default function PublicBlogFeed() {
                         year: 'numeric',
                       })}
                     </span>
-                    <Link
-                      href={`/blogs/${blog.slug}`}
-                      className="text-zinc-200 group-hover:text-red-400 font-medium transition-colors"
-                    >
-                      Read Story →
-                    </Link>
+                    <div className="flex items-center gap-3">
+                      {authReady && !checkingAdmin && isAdmin && (
+                        <Link
+                          href={`/blogs/${blog.slug}?quickEdit=1`}
+                          className="text-red-400 hover:text-red-300 font-semibold transition-colors"
+                        >
+                          Quick Edit
+                        </Link>
+                      )}
+                      <Link
+                        href={`/blogs/${blog.slug}`}
+                        className="text-zinc-200 group-hover:text-red-400 font-medium transition-colors"
+                      >
+                        Read Story →
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}

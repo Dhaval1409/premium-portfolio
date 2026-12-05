@@ -259,10 +259,10 @@ function buildBlogPayload(input: SaveBlogInput, slug: string): Record<string, un
   const cons = clampStringList(input.cons, 10);
   if (cons.length > 0) payload.cons = cons;
 
-  if (Array.isArray(input.galleryImages) && input.galleryImages.length > 0) {
+  if (Array.isArray(input.galleryImages)) {
     payload.galleryImages = input.galleryImages.slice(0, 20);
   }
-  if (Array.isArray(input.castMembers) && input.castMembers.length > 0) {
+  if (Array.isArray(input.castMembers)) {
     payload.castMembers = input.castMembers.slice(0, 20);
   }
   if (Array.isArray(input.reviewerComparisons) && input.reviewerComparisons.length > 0) {

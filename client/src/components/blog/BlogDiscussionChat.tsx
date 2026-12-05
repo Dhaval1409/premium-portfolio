@@ -40,7 +40,8 @@ export default function BlogDiscussionChat({
   blogSlug: string;
   blogTitle: string;
 }) {
-  const { user, isAdmin, signInWithGoogle } = useFirebaseAuth();
+  const { user, isAdmin, authError, signInWithGoogle, clearAuthError } =
+    useFirebaseAuth();
   const [messages, setMessages] = useState<BlogChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [sentiment, setSentiment] = useState<ChatSentiment>('General');
@@ -102,6 +103,7 @@ export default function BlogDiscussionChat({
   const handleSignIn = async () => {
     setSigningIn(true);
     setError(null);
+    clearAuthError();
     try {
       await signInWithGoogle();
     } finally {
@@ -136,9 +138,9 @@ export default function BlogDiscussionChat({
         </div>
       </div>
 
-      {error && (
+      {(error || authError) && (
         <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/30 px-4 py-3 text-xs text-red-700 dark:text-red-200">
-          {error}
+          {error || authError}
         </div>
       )}
 

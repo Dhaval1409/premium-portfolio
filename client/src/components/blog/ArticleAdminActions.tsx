@@ -4,7 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import { useFirebaseAuth } from '@/src/components/auth/FirebaseAuthProvider';
 
-export default function ArticleAdminActions({ slug }: { slug: string }) {
+export default function ArticleAdminActions({
+  slug,
+  onQuickEdit,
+}: {
+  slug: string;
+  onQuickEdit?: () => void;
+}) {
   const { authReady, checkingAdmin, isAdmin } = useFirebaseAuth();
 
   if (!authReady || checkingAdmin || !isAdmin) {
@@ -12,18 +18,27 @@ export default function ArticleAdminActions({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-3">
+      {onQuickEdit && (
+        <button
+          type="button"
+          onClick={onQuickEdit}
+          className="px-3 py-1.5 bg-[#DC2626] hover:bg-red-700 text-white text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer"
+        >
+          Quick Edit
+        </button>
+      )}
       <Link
         href={`/blogs/create?edit=${encodeURIComponent(slug)}`}
-        className="text-zinc-300 hover:text-white transition-colors"
+        className="px-2.5 py-1.5 border border-zinc-700 hover:border-white text-zinc-200 hover:text-white text-[11px] uppercase tracking-[0.12em] font-medium transition-colors"
       >
-        Edit Article
+        Full Editor
       </Link>
       <Link
         href="/blogs/create"
-        className="text-[#DC2626] hover:text-red-400 font-semibold transition-colors"
+        className="text-zinc-400 hover:text-white font-medium transition-colors"
       >
-        + Create Post
+        + New Post
       </Link>
     </div>
   );

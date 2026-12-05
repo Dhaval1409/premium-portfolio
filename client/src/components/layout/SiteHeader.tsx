@@ -8,8 +8,16 @@ import { useTheme } from '@/src/components/layout/ThemeProvider';
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const { user, isAdmin, authReady, checkingAdmin, signInWithGoogle, signOutAdmin } =
-    useFirebaseAuth();
+  const {
+    user,
+    isAdmin,
+    authReady,
+    checkingAdmin,
+    authError,
+    signInWithGoogle,
+    signOutAdmin,
+    clearAuthError,
+  } = useFirebaseAuth();
   const { theme, toggleTheme } = useTheme();
   const [signingIn, setSigningIn] = useState(false);
 
@@ -24,6 +32,7 @@ export default function SiteHeader() {
 
   const handleSignIn = async () => {
     setSigningIn(true);
+    clearAuthError();
     try {
       await signInWithGoogle();
     } finally {
@@ -146,6 +155,21 @@ export default function SiteHeader() {
           )}
         </div>
       </div>
+
+      {authError && (
+        <div className="border-t border-red-500/30 bg-red-50 dark:bg-red-950/90 text-red-800 dark:text-red-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-xs">
+            <span className="leading-relaxed">{authError}</span>
+            <button
+              type="button"
+              onClick={clearAuthError}
+              className="shrink-0 px-2 py-1 border border-red-400/50 hover:border-red-500 text-[11px] uppercase tracking-wider font-semibold cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

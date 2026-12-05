@@ -21,6 +21,7 @@ import {
   fetchBlogBySlugFromFirestore,
   saveBlogToFirestore,
 } from '@/src/lib/firestoreData';
+import { TRENDING_BLOG_POSTS } from '@/src/lib/trendingBlogs';
 
 const COVER_PRESETS = [
   { label: 'Cinema Editorial', url: '/images/hero-cinema.jpg' },
@@ -126,9 +127,11 @@ export default function CreateBlogStudioPage() {
     if (!editSlug) return;
 
     let active = true;
-    fetchBlogBySlugFromFirestore(editSlug).then((existing) => {
+    fetchBlogBySlugFromFirestore(editSlug).then((firestorePost) => {
+      const existing =
+        firestorePost || TRENDING_BLOG_POSTS.find((b) => b.slug === editSlug) || null;
       if (!active || !existing) return;
-      setEditingDocId(existing._id);
+      setEditingDocId(existing.slug);
       setTitle(existing.title || '');
       setSlug(existing.slug || '');
       setSlugTouched(true);

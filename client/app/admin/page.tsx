@@ -726,10 +726,16 @@ export default function AdminDashboardPage() {
                       View
                     </Link>
                     <Link
+                      href={`/blogs/${blog.slug}?quickEdit=1`}
+                      className="px-3 py-1.5 bg-[#DC2626] hover:bg-red-700 text-white text-xs font-semibold"
+                    >
+                      Quick Edit
+                    </Link>
+                    <Link
                       href={`/blogs/create?edit=${encodeURIComponent(blog.slug)}`}
                       className="px-3 py-1.5 border border-zinc-300 dark:border-white/15 hover:border-[#DC2626] text-xs font-semibold text-zinc-950 dark:text-white"
                     >
-                      Edit
+                      Full Edit
                     </Link>
                     <button
                       type="button"

@@ -1,23 +1,73 @@
 import { MetadataRoute } from 'next';
 import { listBlogs } from '@/src/lib/store';
+import {
+  fetchPublishedBlogSlugsFromFirestoreServer,
+  fetchPublishedProjectSlugsFromFirestoreServer,
+  getSiteUrl,
+} from '@/src/lib/firestorePublicServer';
+
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://premium-portfolio-d9z7.vercel.app';
-  const blogs = listBlogs();
+  const baseUrl = getSiteUrl();
+  const staticBlogs = listBlogs();
 
-  const blogEntries = blogs.map((blog) => ({
-    url: `${baseUrl}/blogs/${blog.slug}`,
-    lastModified: new Date(blog.updatedAt || blog.publishedAt || new Date()),
-    changeFrequency: 'weekly' as const,
+  const [firestoreBlogs, firestoreProjects] = await Promise.all([
+    fetchPublishedBlogSlugsFromFirestoreServer(),
+    fetchPublishedProjectSlugsFromFirestoreServer(),
+  ]);
+
+  // Merge built-in flagship blogs + every newly published Firestore blog (deduped by slug)
+  const blogMap = new Map<string, Date>();
+  for (const blog of staticBlogs) {
+    blogMap.set(blog.slug, new Date(blog.updatedAt || blog.publishedAt || new Date()));
+  }
+  for (const fb of firestoreBlogs) {
+    blogMap.set(fb.slug, new Date(fb.lastModified || new Date()));
+  }
+
+  const blogEntries: MetadataRoute.Sitemap = Array.from(blogMap.entries()).map(
+    ([slug, lastModified]) => ({
+      url: `${baseUrl}/blogs/${slug}`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    })
+  );
+
+  const projectEntries: MetadataRoute.Sitemap = firestoreProjects.map((proj) => ({
+    url: `${baseUrl}/projects/${proj.slug}`,
+    lastModified: new Date(proj.lastModified || new Date()),
+    changeFrequency: 'monthly',
     priority: 0.8,
   }));
 
-  const staticRoutes = ['', '/projects', '/blogs', '/contact'].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1.0 : 0.8,
-  }));
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/blogs`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/projects`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ];
 
-  return [...staticRoutes, ...blogEntries];
+  return [...staticRoutes, ...blogEntries, ...projectEntries];
 }

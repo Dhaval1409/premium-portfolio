@@ -130,13 +130,48 @@ export function FirebaseAuthProvider({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code || '')
+          : '';
       const message = err instanceof Error ? err.message : 'Google Sign-In failed.';
-      if (message.includes('popup-closed-by-user')) {
+      const host =
+        typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+
+      if (code === 'auth/unauthorized-domain' || message.includes('unauthorized-domain')) {
+        setAuthError(
+          `Sign-in is blocked on "${host}". Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
+        );
+      } else if (
+        code === 'auth/popup-closed-by-user' ||
+        message.includes('popup-closed-by-user')
+      ) {
         setAuthError('Google sign-in window was closed before completing login.');
-      } else if (message.includes('popup-blocked')) {
-        setAuthError('Popup was blocked by your browser. Please allow popups for this site and try again.');
+      } else if (code === 'auth/popup-blocked' || message.includes('popup-blocked')) {
+        setAuthError(
+          'Sign-in popup was blocked by your browser. Please allow popups for this site (or open the app in a new tab) and try again.'
+        );
+      } else if (
+        code === 'auth/cancelled-popup-request' ||
+        message.includes('cancelled-popup-request')
+      ) {
+        setAuthError('Another sign-in popup was already open. Please try again.');
+      } else if (
+        code === 'auth/network-request-failed' ||
+        message.includes('network-request-failed')
+      ) {
+        setAuthError(
+          'Network error while connecting to Google Sign-In. Please check your internet connection and try again.'
+        );
+      } else if (
+        code === 'auth/operation-not-allowed' ||
+        message.includes('operation-not-allowed')
+      ) {
+        setAuthError(
+          'Google Sign-In is not enabled in Firebase Authentication settings.'
+        );
       } else {
-        setAuthError(message);
+        setAuthError(code ? `${message} (${code})` : message);
       }
     }
   }, []);

@@ -297,10 +297,10 @@ service cloud.firestore {
       allow delete: if isVerifiedUser() && isValidId(messageId) && isAdmin();
     }
 
-    // Live Blog Reader Discussion Chat (Zero PII; public read; verified Google user post; owner or admin delete)
+    // Live Blog Reader Discussion Chat (Zero PII; bounded public read; verified Google user post; owner or admin delete)
     match /blogChats/{chatId} {
-      allow get: if isValidId(chatId) && existing().blogSlug is string;
-      allow list: if existing().blogSlug is string;
+      allow get: if isValidId(chatId);
+      allow list: if isAdmin() || (request.query.limit != null && request.query.limit <= 60);
       allow create: if isVerifiedUser() &&
         isValidId(chatId) &&
         isValidBlogChat(incoming()) &&
