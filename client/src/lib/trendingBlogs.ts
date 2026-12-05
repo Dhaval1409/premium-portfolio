@@ -14,6 +14,18 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
     linkedSlug: 'avengers-doomsday-advance-booking-collection-reaction',
   },
   {
+    id: 'rel-01b',
+    title: 'Spider-Man: Beyond the Spider-Verse',
+    format: 'Hollywood',
+    releaseDate: 'June 18, 2027',
+    month: 'June 2027',
+    directorOrCreator: 'Sony Pictures Animation',
+    cast: 'Shameik Moore, Hailee Steinfeld, Oscar Isaac, Brian Tyree Henry',
+    platform: 'Theatres / IMAX',
+    status: 'Confirmed',
+    linkedSlug: 'spider-man-beyond-the-spider-verse-teaser-release-date',
+  },
+  {
     id: 'rel-02',
     title: 'Dhurandhar: The Revenge (Dhurandhar 2)',
     format: 'Bollywood',
@@ -75,6 +87,507 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  {
+    _id: 'blog-scene-netflix-ott-review',
+    title:
+      'Scene (2026) Netflix OTT Review: Suriya, Naslen & Nazriya Steal the Show in Jithu Madhavan’s Madcap Crime Comedy!',
+    slug: 'scene-movie-review-ott-netflix-suriya-naslen-nazriya',
+    summary:
+      'Fresh off a ₹265+ crore Diwali theatrical run, Jithu Madhavan’s Tamil crime-comedy Scene is now streaming on Netflix (Tamil, Hindi dubbed, Telugu, Malayalam & Kannada). Read our full OTT review, Suriya–Naslen–Nazriya breakdown, Sushin Shyam score highlights, and audience verdict.',
+    category: 'movies',
+    subCategory: 'South Cinema & Netflix OTT Review',
+    coverImage: '/images/scene-banner.jpg',
+    galleryImages: [
+      {
+        url: '/images/scene-banner.jpg',
+        caption:
+          'Fig. 1 — Rain-soaked neon streets and the reopened "Perfume Killer" file set the chaotic mood of Jithu Madhavan’s Scene.',
+      },
+      {
+        url: '/images/eetha-banner.jpg',
+        caption:
+          'Fig. 2 — December 4, 2026 turned into a massive weekend for Indian cinema across both theatres (Eetha) and Netflix (Scene).',
+      },
+    ],
+    castMembers: [
+      {
+        name: 'Suriya',
+        characterName: 'DSP Inbaraj',
+        description:
+          'Steps away from brooding mass-action into an eccentric, visually impaired DSP chasing a quiet retirement—delivering razor-sharp comic timing and infectious screen energy.',
+      },
+      {
+        name: 'Naslen',
+        characterName: 'Eeswaran',
+        description:
+          'A scene-stealing surprise as a deceptively harmless young man hiding a wickedly dark talent for making bodies disappear.',
+      },
+      {
+        name: 'Nazriya Nazim',
+        characterName: 'Maya',
+        description:
+          'Lights up every frame with effortless charm, expressive comedic beats, and a warm, subtle subplot alongside Suriya.',
+      },
+      {
+        name: 'Lal & Anandaraj',
+        characterName: 'Unpredictable Investigation Crew',
+        description:
+          'Anchor Jithu Madhavan’s trademark gallery of gloriously eccentric supporting characters.',
+      },
+    ],
+    tags: [
+      'Scene movie review',
+      'Scene Netflix release',
+      'Suriya Scene OTT review',
+      'Jithu Madhavan Scene',
+      'Naslen villain role',
+      'Scene Tamil movie Hindi dubbed',
+    ],
+    relatedSlugs: [
+      'eetha-movie-review-shraddha-kapoor-cast-story-box-office',
+      'matrubhumi-movie-review-critics-audience-verdict',
+    ],
+    featured: false,
+    rating: '3.5 / 5',
+    releaseDate: 'Netflix OTT: Dec 4, 2026 · Theatrical: Nov 6, 2026 (2h 29m)',
+    director: 'Jithu Madhavan (Romancham, Aavesham)',
+    production: 'Music by Sushin Shyam · Streaming Worldwide on Netflix',
+    pros: [
+      'Suriya in a wonderfully refreshing, playful avatar—nailing deadpan comedy and chaotic cop energy without ever trying too hard.',
+      'Naslen’s wickedly quirky turn as Eeswaran paired with Nazriya Nazim’s effortless warmth gives the cast electric chemistry.',
+      'Jithu Madhavan’s signature dark humor and Sushin Shyam’s pulsating background score deliver the same infectious high as Aavesham.',
+    ],
+    cons: [
+      'The first half takes its time laying out character quirks before the main cat-and-mouse chase hits top gear after the interval.',
+      'Viewers looking for a grim, dead-serious procedural mystery should remember this is a character-first dark crime comedy.',
+    ],
+    audienceReaction:
+      'With a 92% Fresh audience score on Rotten Tomatoes and a wave of Hindi-dubbed and pan-Indian OTT viewers discovering it on Netflix since December 4, social timelines are flooded with clips of Suriya’s deadpan lines, Naslen’s darkly funny antagonist turn, and Sushin Shyam’s needle drops.',
+    finalVerdict:
+      'Scene proves that blending Malayalam cinema’s grounded, offbeat humor with Tamil star power is an absolute winner. Whether you missed its ₹265 crore theatrical run or want a second watch on Netflix to spot every Easter egg, it is one of the easiest weekend streams of 2026.',
+    boxOffice: {
+      advanceBooking: 'Record Diwali 2026 Tamil–Malayalam Crossover Buzz',
+      openingDay: 'Released Theatrically Nov 6, 2026 (Diwali Blockbuster)',
+      worldwideTotal: '₹265+ Crore Worldwide Theatrical Gross',
+      audienceScore: '92% Fresh (Rotten Tomatoes Audience Score)',
+      verdict: '3.5 / 5 · Easy Netflix Weekend Must-Watch',
+    },
+    reviewerComparisons: [
+      {
+        reviewerName: 'Our Desk',
+        channel: 'Netflix OTT Review',
+        opinion:
+          'A wildly entertaining cat-and-mouse crime comedy that lets Suriya cut loose, showcases Naslen’s brilliant dark-comic timing, and rides Sushin Shyam’s banger score all the way to the finale.',
+        verdict: 'Must Stream on Netflix',
+        rating: '3.5 / 5',
+      },
+      {
+        reviewerName: 'South Cinema & OTT Critics',
+        channel: 'Multi-Language Consensus',
+        opinion:
+          'Praised Jithu Madhavan’s seamless Tamil directorial debut, applauding how the eccentric ensemble and post-interval chaos turn a simple thriller setup into pure crowd-pleasing fun.',
+        verdict: '2026 Crowd Favorite',
+        rating: '3.5 / 5',
+      },
+      {
+        reviewerName: 'Netflix Hindi & Pan-India Viewers',
+        channel: 'Social & RT Audience Buzz',
+        opinion:
+          'Raved about the crisp Hindi dub, Suriya and Nazriya’s chemistry, and the endless rewatch value of the film’s hidden visual gags and Easter eggs.',
+        verdict: '92% Fresh',
+      },
+    ],
+    whereToWatch: [
+      {
+        platform: 'Netflix',
+        region: 'India & Global',
+        availability:
+          'Streaming Now (Released Dec 4, 2026 · Tamil, Hindi, Telugu, Malayalam & Kannada)',
+        lastVerified: 'Dec 05, 2026',
+      },
+      {
+        platform: 'Theatrical Run',
+        region: 'Worldwide',
+        availability: 'Completed Blockbuster Diwali Run (Released Nov 6, 2026 · ₹265+ Cr)',
+        lastVerified: 'Dec 05, 2026',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is Suriya’s Scene available in Hindi dubbed on Netflix?',
+        answer:
+          'Yes! Scene began streaming on Netflix on December 4, 2026, with audio tracks in Tamil, Hindi, Telugu, Malayalam, and Kannada.',
+      },
+      {
+        question: 'Who plays the villain in Scene (2026)?',
+        answer:
+          'Malayalam star Naslen surprises audiences in a darkly comedic antagonistic role as Eeswaran, matching wits with Suriya’s eccentric DSP Inbaraj.',
+      },
+      {
+        question: 'How much did Scene collect at the worldwide box office?',
+        answer:
+          'Following its November 6, 2026 Diwali theatrical release, Scene grossed over ₹265 crore worldwide before premiering on Netflix.',
+      },
+    ],
+    content: `After dominating the box office during its Diwali theatrical run—collecting over ₹265 crore worldwide—Jithu Madhavan’s Tamil crime-comedy Scene has officially arrived on Netflix (streaming from December 4, 2026 in Tamil, Hindi dubbed, Telugu, Malayalam, and Kannada). Marking the Tamil directorial debut of the filmmaker behind Romancham and Aavesham, Scene brings together an unexpected yet electric trio—Suriya, Nazriya Nazim, and Naslen—in a chaotic, darkly funny cat-and-mouse thriller.
+
+### Story & Plot Overview (Spoiler-Free)
+
+Suriya plays Inbaraj, an eccentric, visually impaired DSP who wants nothing more than to sail quietly into retirement. His peaceful countdown gets derailed overnight when a bizarre murder echoes the infamous "Perfume Killer" case he closed years earlier. Forced back into the field alongside a delightfully unpredictable crew featuring Lal and Anandaraj, Inbaraj finds himself locked in a twisted battle of wits with Eeswaran (Naslen)—a deceptively harmless young man with a dark knack for making bodies vanish without a trace.
+
+### What Works: Suriya, Naslen, Nazriya & Sushin Shyam’s Signature Vibe
+
+Suriya in a Refreshing Avatar: Stepping away from heavy mass-action templates, Suriya delivers effortless comic timing, sharp physical humor, and contagious charm—clearly having the time of his life on screen.
+
+Naslen & Nazriya’s Chemistry: Naslen pulls off one of the year’s most entertaining casting twists as a clever, quirky antagonist, while Nazriya Nazim (as Maya) lights up every frame with expressive warmth and an understated subplot alongside Suriya.
+
+Jithu Madhavan & Sushin Shyam’s Signature Energy: Just like Aavesham, the cocktail of sinister dark comedy, gloriously oddball side characters, and Sushin Shyam’s pulsating background score keeps the 2-hour-29-minute ride buzzing with personality.
+
+### What Could Have Been Better
+
+Slow-Burn First Half: The opening hour spends generous time establishing everyone’s quirks before the central cat-and-mouse chase shifts into full gear after the interval.
+
+Lighter on Pure Whodunit Mystery: Viewers tuning in for a grim, textbook police procedural should adjust expectations—Scene is a character-driven dark comedy first and a thriller second.
+
+### Netflix Audience Buzz & Final Verdict (3.5 / 5)
+
+Backed by a 92% Fresh audience score on Rotten Tomatoes and massive word-of-mouth following its December 4 Netflix premiere, viewers across India are already hailing Scene as one of the most re-watchable entertainers of 2026. Pairing Malayalam cinema’s offbeat, character-first wit with Tamil star power pays off handsomely. Have you streamed Scene on Netflix yet? Drop your favorite moment and rating in the live reader chat below!`,
+    status: 'published',
+    publishedAt: '2026-12-05T12:00:00.000Z',
+    readTime: '5 min read',
+  },
+  {
+    _id: 'blog-eetha-movie-review',
+    title:
+      'Eetha Movie Review & Box Office Update: Shraddha Kapoor Shines as Lavani Legend Vithabai Narayangaonkar',
+    slug: 'eetha-movie-review-shraddha-kapoor-cast-story-box-office',
+    summary:
+      'Directed by Laxman Utekar and scored by Ajay–Atul, Eetha (2026) brings legendary Marathi Tamasha and Lavani icon Vithabai Narayangaonkar to the big screen. Read our full review, Shraddha Kapoor performance breakdown, critics vs. audience verdict, and opening weekend buzz.',
+    category: 'movies',
+    subCategory: 'Bollywood Review & Box Office',
+    coverImage: '/images/eetha-banner.jpg',
+    galleryImages: [
+      {
+        url: '/images/eetha-banner.jpg',
+        caption:
+          'Fig. 1 — Traditional Maharashtrian Tamasha & Lavani stage spectacle anchored by Ajay–Atul’s thunderous dholki score.',
+      },
+      {
+        url: '/images/matrubhumi-banner.jpg',
+        caption:
+          'Fig. 2 — December 2026 Bollywood box office clash: Eetha goes head-to-head with Matrubhumi in multiplexes.',
+      },
+    ],
+    castMembers: [
+      {
+        name: 'Shraddha Kapoor',
+        characterName: 'Vithabai Bhau Mang Narayangaonkar',
+        description:
+          'Trained extensively in traditional Lavani and Gavlan dance forms, anchoring the film with commanding stage presence—especially in "Ji Ji Re Ji" and the climax.',
+      },
+      {
+        name: 'Randeep Hooda',
+        characterName: 'Pivotal Supporting Role',
+        description:
+          'Brings grounded dramatic intensity and quiet emotional heft to Vithabai’s personal and artistic turning points.',
+      },
+      {
+        name: 'Mohammed Zeeshan Ayyub',
+        characterName: 'Key Ensemble Role',
+        description:
+          'Adds sharp nuance and lived-in authenticity to the backstage world of Maharashtra’s travelling folk theatre.',
+      },
+      {
+        name: 'Siddharth Jadhav & Nana Patekar',
+        characterName: 'Special Ensemble Appearances',
+        description:
+          'Elevate the cultural texture and dramatic gravity across key chapters of Vithabai’s journey.',
+      },
+    ],
+    tags: [
+      'Eetha movie review',
+      'Shraddha Kapoor Eetha',
+      'Vithabai Narayangaonkar biopic',
+      'Eetha box office collection',
+      'Laxman Utekar new movie',
+      'Ajay Atul Eetha songs',
+    ],
+    relatedSlugs: [
+      'matrubhumi-movie-review-critics-audience-verdict',
+      'dhurandhar-2-everything-you-need-to-know',
+    ],
+    featured: false,
+    rating: '3.5 / 5',
+    releaseDate: 'December 4, 2026 (2h 52m · UA 16+)',
+    director: 'Laxman Utekar',
+    production: 'Dinesh Vijan, Laxman Utekar, Karishma Sharma (Maddock Films & Kathputli Creations)',
+    pros: [
+      'Shraddha Kapoor’s fearless dedication to traditional Lavani and Gavlan dance forms—commanding both "Ji Ji Re Ji" and the high-voltage climax.',
+      'Ajay–Atul’s soulful folk score, elevated by Shreya Ghoshal’s vocals and Vaibhavi Merchant’s authentic choreography.',
+      'Strong, grounded supporting turns from Randeep Hooda, Mohammed Zeeshan Ayyub, Siddharth Jadhav, and Nana Patekar.',
+    ],
+    cons: [
+      'At 2 hours 52 minutes (172 minutes), the narrative feels noticeably stretched across portions of both halves.',
+      'Uneven screenplay pacing leaves a few dramatic transitions and secondary arcs feeling rushed despite the generous runtime.',
+    ],
+    audienceReaction:
+      'Maharashtra circuits and family multiplex audiences have responded warmly to Eetha’s celebration of folk theatre heritage, Ajay–Atul’s music, and Shraddha Kapoor’s climactic stage sequence. Alongside Matrubhumi in the same December window, word of mouth for Eetha’s musical highs is driving strong evening occupancy.',
+    finalVerdict:
+      'If you enjoy biographical dramas rooted in Indian culture, powerful folk music, and big-screen dance spectacles, Eetha is well worth experiencing in theaters—even if a tighter edit could have made it truly unforgettable.',
+    boxOffice: {
+      advanceBooking: 'Strong Maharashtra & Tier-1 Multiplex Traction',
+      openingDay: 'Healthy Friday Start (Dec 4, 2026 Clash with Matrubhumi)',
+      worldwideTotal: 'Weekend Growth Driven by Family & Music Word-of-Mouth',
+      audienceScore: 'Positive · Music & Climax Praised',
+      verdict: '3.5 / 5 · Worth Watching in Theatres',
+    },
+    reviewerComparisons: [
+      {
+        reviewerName: 'Our Desk',
+        channel: 'Editorial Review',
+        opinion:
+          'A heartfelt tribute to Vithabai Narayangaonkar powered by Shraddha Kapoor’s committed Lavani performance and Ajay–Atul’s electrifying folk score, held back slightly by its 172-minute runtime.',
+        verdict: 'Worth Watching',
+        rating: '3.5 / 5',
+      },
+      {
+        reviewerName: 'Bollywood Hungama',
+        channel: 'Trade & Critic Consensus',
+        opinion:
+          'Applauded the cultural pride, Maddock Films’ rich period mounting, and Shraddha Kapoor’s standout musical sequences while noting scope for sharper editing.',
+        verdict: 'Recommended',
+        rating: '3.5 / 5',
+      },
+      {
+        reviewerName: 'Pinkvilla & Times of India',
+        channel: 'Mainstream Press Summary',
+        opinion:
+          'Praised Ajay–Atul’s soundtrack, Vaibhavi Merchant’s choreography, and the supporting ensemble, concluding that the emotional highs outweigh occasional second-half drag.',
+        verdict: 'Solid Biopic',
+        rating: '3.5 / 5',
+      },
+    ],
+    whereToWatch: [
+      {
+        platform: 'Theatres Nationwide (India & Overseas)',
+        region: 'Global Release',
+        availability: 'Now Playing (Released Dec 4, 2026 · UA 16+)',
+        lastVerified: 'Dec 05, 2026',
+      },
+      {
+        platform: 'OTT Streaming Window',
+        region: 'India / Global',
+        availability: 'Expected 8 weeks post-theatrical run (TBA)',
+        lastVerified: 'Dec 05, 2026',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Who is Eetha based on?',
+        answer:
+          'Eetha is inspired by Yogiraj Bagul’s Marathi book Tamasha: Vithabaichya Ayushyacha and chronicles the real-life journey of legendary Marathi Tamasha and Lavani performer Vithabai Bhau Mang Narayangaonkar.',
+      },
+      {
+        question: 'What is the runtime and censor rating of Eetha (2026)?',
+        answer:
+          'Eetha has a runtime of 2 hours 52 minutes (172 minutes) and carries a UA 16+ censor certificate.',
+      },
+      {
+        question: 'Who composed the music for Eetha?',
+        answer:
+          'The soundtrack is composed by Ajay–Atul, featuring standout vocals by Shreya Ghoshal and choreography by Vaibhavi Merchant—including the viral Lavani number "Ji Ji Re Ji".',
+      },
+    ],
+    content: `Directed by Laxman Utekar (Chhaava, Zara Hatke Zara Bachke), Eetha has officially arrived in theaters on December 4, 2026. Starring Shraddha Kapoor in one of the most demanding roles of her career alongside Randeep Hooda, the biographical drama brings to life the extraordinary journey of legendary Marathi Tamasha and Lavani performer Vithabai Bhau Mang Narayangaonkar.
+
+### Story & Plot Overview
+
+Inspired by Yogiraj Bagul’s acclaimed Marathi book Tamasha: Vithabaichya Ayushyacha, Eetha chronicles the rise of Vithabai Narayangaonkar from humble rural beginnings to becoming an immortal icon of Maharashtra’s folk theatre. Produced by Dinesh Vijan, Laxman Utekar, and Karishma Sharma under Maddock Films and Kathputli Creations, the film explores Vithabai’s relentless passion for Lavani, the deeply personal sacrifices hidden behind dazzling stage lights, and her fierce resilience against societal hurdles.
+
+### What Works: Shraddha Kapoor, Ajay–Atul & Folk Theatre Craft
+
+Shraddha Kapoor’s Dedication: Having trained extensively in traditional Lavani and Gavlan dance forms, Shraddha commands the stage with genuine fire—especially during the high-voltage climax sequence and the standout musical number "Ji Ji Re Ji".
+
+Ajay–Atul’s Soulful Music: Paired with Shreya Ghoshal’s soaring vocals and Vaibhavi Merchant’s rooted choreography, the folk tracks give Eetha its unmistakable Maharashtrian heartbeat.
+
+Strong Supporting Cast: Randeep Hooda, Mohammed Zeeshan Ayyub, Siddharth Jadhav, and Nana Patekar bring lived-in gravitas and emotional weight whenever the narrative turns intimate.
+
+### What Could Have Been Better
+
+Pacing & Length: At 2 hours 52 minutes (172 minutes, UA 16+), the narrative feels stretched across stretches of both the first and second halves.
+
+Uneven Writing: While the musical centerpieces and climactic finale hit hard, several dramatic transitions and supporting arcs feel slightly rushed rather than deeply fleshed out.
+
+### Critics, Box Office Clash & Audience Verdict (3.5 / 5)
+
+Opening in the same busy December corridor as Matrubhumi (read our full Matrubhumi review linked below), Eetha has earned largely encouraging 3.5 / 5 scores across major trade analysts and outlets including Bollywood Hungama, Pinkvilla, and The Times of India. Critics and audiences alike have celebrated its tribute to Maharashtra’s cultural heritage and Shraddha Kapoor’s commanding screen presence, even as a few noted that a tighter edit would have elevated the pacing.
+
+### Final Verdict
+
+If you enjoy biographical dramas rooted in Indian culture, thunderous folk music, and big-screen dance spectacles, Eetha is worth watching in theaters. Have you caught Eetha yet—or are you planning a double-feature weekend with Matrubhumi? Drop your rating and honest thoughts in our live reader discussion below!`,
+    status: 'published',
+    publishedAt: '2026-12-05T11:15:00.000Z',
+    readTime: '5 min read',
+  },
+  {
+    _id: 'blog-beyond-the-spider-verse-teaser',
+    title:
+      'Spider-Man: Beyond the Spider-Verse Official Teaser Unveils 2027 Release Date and Prowler Twist!',
+    slug: 'spider-man-beyond-the-spider-verse-teaser-release-date',
+    summary:
+      'Location Found! Sony Pictures Animation has dropped the chilling "Location Found" teaser and official June 18, 2027 IMAX release date for Spider-Man: Beyond the Spider-Verse—here is the full Prowler Miles breakdown, teaser embed, synopsis, and release updates.',
+    category: 'movies',
+    subCategory: 'Hollywood Teaser & Breakdown',
+    coverImage: '/images/spider-verse-banner.jpg',
+    trailerUrl: 'https://youtu.be/jvnKh_znwuE',
+    galleryImages: [
+      {
+        url: '/images/spider-verse-banner.jpg',
+        caption:
+          'Fig. 1 — Alternate-universe collision: Miles Morales confronts his Earth-42 Prowler counterpart amidst dimensional glitch portals.',
+      },
+      {
+        url: '/images/doomsday-banner.jpg',
+        caption:
+          'Fig. 2 — Multiverse blockbusters dominate 2026–2027 theatrical IMAX calendars worldwide.',
+      },
+    ],
+    tags: [
+      'Spider-Man Beyond the Spider-Verse',
+      'Miles Morales Prowler',
+      'Sony Pictures Animation',
+      'Spider-Verse 2027',
+      'Movie Teaser Breakdown',
+    ],
+    relatedSlugs: [
+      'noobmaster69-returns-viral-trailer-breakdown',
+      'avengers-doomsday-advance-booking-collection-reaction',
+    ],
+    featured: false,
+    rating: 'Most Anticipated 2027',
+    releaseDate: 'June 18, 2027 (Theatres & IMAX)',
+    director: 'Sony Pictures Animation Creative Team',
+    production: 'Sony Pictures Animation · Columbia Pictures',
+    rumourStatus: 'Confirmed',
+    pros: [
+      'Confirms a locked June 18, 2027 theatrical and IMAX release window after years of fan anticipation.',
+      'The chilling "New York’s one and only... Prowler" voiceover instantly raises the psychological stakes for Miles.',
+      'Direct continuation of Across the Spider-Verse’s cliffhanger with Miguel O’Hara’s Spider Society still closing in.',
+    ],
+    cons: [
+      'At 27 seconds, the "Location Found" teaser intentionally keeps full action sequences under wraps until the main theatrical trailer rollout.',
+      'Fans still have to wait until summer 2027 to see the trilogy finale on the big screen.',
+    ],
+    audienceReaction:
+      'Within minutes of Sony unveiling the "Location Found" teaser and new posters, Spider-Verse trended worldwide across YouTube, X, and Instagram Reels. Fans are obsessed with the dark mirror dynamic between Miles and Earth-42 Prowler Miles, while IMAX enthusiasts are already marking June 18, 2027 on their calendars.',
+    finalVerdict:
+      'With boundary-pushing animation craft, deeply personal family stakes, and a tense face-off against an alternate-universe Prowler Miles, Spider-Man: Beyond the Spider-Verse is already shaping up to be the biggest animated theatrical event of 2027.',
+    reviewerComparisons: [
+      {
+        reviewerName: 'Our Desk',
+        channel: 'Editorial Teaser Breakdown',
+        opinion:
+          'A lean, spine-tingling 27-second tease that lets one unforgettable line—"I’m New York’s one and only... Prowler"—carry maximum multiverse dread.',
+        verdict: 'Peak Hype Confirmed',
+        rating: '9.5 / 10 Hype',
+      },
+      {
+        reviewerName: 'Animation & Comic Breakdown Channels',
+        channel: 'YouTube Teaser Reactions',
+        opinion:
+          'Praised the visual continuity from Earth-42’s moody purple-crimson palette and noted how the theatrical trailer tie-ins build massive word-of-mouth momentum.',
+        verdict: 'Must-Watch 2027 Event',
+        videoUrl: 'https://youtu.be/jvnKh_znwuE',
+      },
+      {
+        reviewerName: 'Box Office & IMAX Analysts',
+        channel: 'Global Release Tracking',
+        opinion:
+          'The prime mid-June 2027 IMAX corridor gives Sony’s trilogy finale massive global opening weekend potential well above Across the Spider-Verse.',
+        verdict: 'Blockbuster Launch Slot',
+      },
+    ],
+    rumoursList: [
+      {
+        claim: 'Spider-Man: Beyond the Spider-Verse is officially set for June 18, 2027 including IMAX.',
+        status: 'Confirmed',
+        sourceNote:
+          'Confirmed directly alongside Sony Pictures Animation’s "Location Found" teaser and official promotional poster rollout.',
+        verifiedAt: 'Dec 05, 2026',
+      },
+      {
+        claim: 'Full theatrical trailer rollouts are tied into major Spider-Man theatrical screening events.',
+        status: 'Confirmed',
+        sourceNote:
+          'Sony highlighted theatrical trailer tie-in momentum—including screenings connected to Spider-Man: Brand New Day re-release buzz.',
+        verifiedAt: 'Dec 05, 2026',
+      },
+      {
+        claim: 'Will Prowler Miles eventually team up with Earth-1610 Miles against the Spider Society?',
+        status: 'Unverified',
+        sourceNote:
+          'Official synopsis confirms a high-stakes confrontation first, leaving any potential alliance strictly a fan theory for now.',
+        verifiedAt: 'Dec 05, 2026',
+      },
+    ],
+    whereToWatch: [
+      {
+        platform: 'Theatres & IMAX Worldwide',
+        region: 'Global / India / US',
+        availability: 'Releasing June 18, 2027',
+        lastVerified: 'Dec 05, 2026',
+      },
+      {
+        platform: 'Netflix / Sony OTT Window',
+        region: 'Post-Theatrical',
+        availability: 'Expected after theatrical run',
+        lastVerified: 'Dec 05, 2026',
+      },
+    ],
+    faqs: [
+      {
+        question: 'When does Spider-Man: Beyond the Spider-Verse release in theaters?',
+        answer:
+          'Sony Pictures Animation has officially scheduled Spider-Man: Beyond the Spider-Verse for theatrical and IMAX release on June 18, 2027.',
+      },
+      {
+        question: 'What is the big twist in the "Location Found" teaser?',
+        answer:
+          'The 27-second teaser delivers the chilling voiceover "My name is Miles Morales, and I’m New York’s one and only... Prowler," spotlighting Miles’ confrontation with the alternate-universe Prowler version of himself.',
+      },
+      {
+        question: 'Where can I watch the official teaser clip?',
+        answer:
+          'You can play the embedded YouTube teaser right on this article page or watch it directly on YouTube at https://youtu.be/jvnKh_znwuE.',
+      },
+    ],
+    content: `The wait is finally coming to an end! Sony Pictures Animation has officially dropped the long-awaited "Location Found" teaser and confirmed the theatrical release date for Spider-Man: Beyond the Spider-Verse. Scheduled to hit cinemas worldwide on June 18, 2027—including premium IMAX format releases—the final chapter of Miles Morales’ groundbreaking animated trilogy is officially back in the global spotlight.
+
+### What Do We See in the "Location Found" Teaser?
+
+The crisp 27-second teaser and newly unveiled posters have sent shockwaves through the superhero fandom. Anchored by the chilling line—"My name is Miles Morales, and I'm New York's one and only... Prowler"—the footage leans straight into the tense alternate-universe standoff where Miles comes face-to-face with the Prowler version of himself from Earth-42, a world where he never became Spider-Man.
+
+### Key Plot & Official Synopsis Breakdown
+
+According to Sony’s official synopsis, the trilogy finale pulls together every emotional and multiversal thread from Across the Spider-Verse:
+
+Hunted by the Spider Society: Miles finds himself cornered by Miguel O'Hara’s forces across dimensions while trying to figure out which allies he can truly trust.
+
+The Prowler Confrontation: A high-stakes, deeply personal clash against his alternate-universe self—forcing Miles to confront what he might have become under different circumstances.
+
+Saving His Father: With his father’s life hanging in the balance, Miles must defy destiny and fight to rewrite a future that the Spider Society insists is already set in stone.
+
+### Trailer Rollout & Theatrical Hype
+
+Sony has also confirmed that expanded trailer rollouts and major theatrical tie-ins—including hype surrounding re-release screenings tied to Spider-Man: Brand New Day—are bringing massive excitement back to cinemas worldwide well ahead of the June 2027 premiere.
+
+### Conclusion
+
+With boundary-pushing animation milestones, sky-high emotional stakes, and the ultimate multiverse showdown, Spider-Man: Beyond the Spider-Verse is shaping up to be the biggest animated event of 2027. Watch the teaser above and share your wildest Earth-42 theories with other fans in our live reader discussion below!`,
+    status: 'published',
+    publishedAt: '2026-12-05T10:30:00.000Z',
+    readTime: '4 min read',
+  },
   {
     _id: 'blog-noobmaster69-returns',
     title: 'NoobMaster69 Returns: The Ultimate Marvel x Gaming Crossover Trailer Explained!',
