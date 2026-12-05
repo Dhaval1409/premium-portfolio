@@ -9,8 +9,20 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        userAgent: 'Mediapartners-Google',
+        allow: ['/'],
+      },
+      {
         userAgent: '*',
-        allow: ['/', '/blogs/', '/projects/', '/contact'],
+        allow: [
+          '/',
+          '/blogs/',
+          '/projects/',
+          '/about',
+          '/contact',
+          '/privacy-policy',
+          '/disclaimer',
+        ],
         disallow: ['/admin', '/admin/', '/blogs/create', '/api/'],
       },
     ],

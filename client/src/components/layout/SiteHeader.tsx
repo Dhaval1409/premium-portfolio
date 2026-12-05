@@ -59,11 +59,14 @@ export default function SiteHeader() {
           <Link href="/" className={navLinkClass('/')}>
             Home
           </Link>
+          <Link href="/blogs" className={navLinkClass('/blogs')}>
+            Blog
+          </Link>
           <Link href="/projects" className={navLinkClass('/projects')}>
             Projects
           </Link>
-          <Link href="/blogs" className={navLinkClass('/blogs')}>
-            Blog
+          <Link href="/about" className={navLinkClass('/about')}>
+            About
           </Link>
           <Link href="/contact" className={navLinkClass('/contact')}>
             Contact

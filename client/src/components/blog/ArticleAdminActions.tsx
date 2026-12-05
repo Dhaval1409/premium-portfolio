@@ -30,13 +30,13 @@ export default function ArticleAdminActions({
       )}
       <Link
         href={`/blogs/create?edit=${encodeURIComponent(slug)}`}
-        className="px-2.5 py-1.5 border border-zinc-700 hover:border-white text-zinc-200 hover:text-white text-[11px] uppercase tracking-[0.12em] font-medium transition-colors"
+        className="px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-950 dark:hover:border-white text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white text-[11px] uppercase tracking-[0.12em] font-medium transition-colors"
       >
         Full Editor
       </Link>
       <Link
         href="/blogs/create"
-        className="text-zinc-400 hover:text-white font-medium transition-colors"
+        className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-medium transition-colors"
       >
         + New Post
       </Link>

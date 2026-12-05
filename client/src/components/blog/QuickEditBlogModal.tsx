@@ -124,7 +124,6 @@ export default function QuickEditBlogModal({
       const words = content.trim().split(/\s+/).filter(Boolean).length;
       const computedReadTime = `${Math.max(1, Math.ceil(words / 200))} min read`;
 
-      // Preserve every untouched structured module on the existing blog post
       const payload: SaveBlogInput = {
         title: title.trim(),
         slug: blog.slug,
@@ -190,19 +189,19 @@ export default function QuickEditBlogModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Quick edit ${blog.title}`}
     >
-      <div className="w-full max-w-3xl max-h-[90vh] flex flex-col bg-[#121215] border border-zinc-700 text-zinc-100 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-3xl max-h-[90vh] flex flex-col bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4 shrink-0">
           <div>
             <div className="text-[11px] uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
               Quick Edit Individual Post
             </div>
-            <h2 className="font-serif text-xl font-bold text-white line-clamp-1">
+            <h2 className="font-serif text-xl font-bold text-zinc-950 dark:text-white line-clamp-1">
               {blog.title}
             </h2>
           </div>
@@ -210,14 +209,14 @@ export default function QuickEditBlogModal({
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href={`/blogs/create?edit=${encodeURIComponent(blog.slug)}`}
-              className="text-xs text-zinc-400 hover:text-white underline underline-offset-4"
+              className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white underline underline-offset-4"
             >
               Full Studio →
             </Link>
             <button
               type="button"
               onClick={onClose}
-              className="px-2.5 py-1 border border-zinc-700 hover:border-white text-xs text-zinc-300 hover:text-white cursor-pointer"
+              className="px-2.5 py-1 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-950 dark:hover:border-white text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
               Close
             </button>
@@ -225,14 +224,14 @@ export default function QuickEditBlogModal({
         </div>
 
         {/* Sub-Tabs */}
-        <div className="px-6 pt-3 border-b border-zinc-800 flex items-center gap-6 text-xs uppercase tracking-[0.16em] shrink-0">
+        <div className="px-6 pt-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-6 text-xs uppercase tracking-[0.16em] shrink-0">
           <button
             type="button"
             onClick={() => setTab('text')}
             className={`pb-3 border-b-2 font-semibold transition-colors cursor-pointer ${
               tab === 'text'
-                ? 'border-[#DC2626] text-white'
-                : 'border-transparent text-zinc-400 hover:text-white'
+                ? 'border-[#DC2626] text-zinc-950 dark:text-white'
+                : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Fix Text &amp; Details
@@ -242,8 +241,8 @@ export default function QuickEditBlogModal({
             onClick={() => setTab('images')}
             className={`pb-3 border-b-2 font-semibold transition-colors cursor-pointer ${
               tab === 'images'
-                ? 'border-[#DC2626] text-white'
-                : 'border-transparent text-zinc-400 hover:text-white'
+                ? 'border-[#DC2626] text-zinc-950 dark:text-white'
+                : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Edit Image Links ({1 + galleryImages.length + castMembers.length})
@@ -253,19 +252,19 @@ export default function QuickEditBlogModal({
         {/* Form Body */}
         <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 space-y-5">
           {error && (
-            <div className="border border-red-500/40 bg-red-950/40 px-4 py-3 text-xs text-red-200">
+            <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-xs text-red-700 dark:text-red-200">
               {error}
             </div>
           )}
 
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">
             Edit only the words or image links you want to fix. All other modules (box office, reviewers, episodes, rumours, where to watch, and FAQs) stay intact automatically.
           </p>
 
           {tab === 'text' ? (
             <div className="space-y-4">
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Headline / Title
                 </label>
                 <input
@@ -274,12 +273,12 @@ export default function QuickEditBlogModal({
                   onChange={(e) => setTitle(e.target.value)}
                   required
                   maxLength={240}
-                  className="w-full bg-[#0A0A0A] border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                  className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Summary / Deck
                 </label>
                 <textarea
@@ -288,12 +287,12 @@ export default function QuickEditBlogModal({
                   required
                   rows={2}
                   maxLength={1000}
-                  className="w-full bg-[#0A0A0A] border border-zinc-700 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-[#DC2626]"
+                  className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Article Body (use ### for subheadings)
                 </label>
                 <textarea
@@ -302,13 +301,13 @@ export default function QuickEditBlogModal({
                   required
                   rows={10}
                   maxLength={50000}
-                  className="w-full bg-[#0A0A0A] border border-zinc-700 px-3.5 py-2.5 text-sm text-zinc-100 leading-relaxed focus:outline-none focus:border-[#DC2626]"
+                  className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 leading-relaxed focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                     Rating
                   </label>
                   <input
@@ -317,11 +316,11 @@ export default function QuickEditBlogModal({
                     onChange={(e) => setRating(e.target.value)}
                     placeholder="e.g. 4.2 / 5"
                     maxLength={32}
-                    className="w-full bg-[#0A0A0A] border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                    className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                     Release Date
                   </label>
                   <input
@@ -330,11 +329,11 @@ export default function QuickEditBlogModal({
                     onChange={(e) => setReleaseDate(e.target.value)}
                     placeholder="e.g. Dec 18, 2026"
                     maxLength={80}
-                    className="w-full bg-[#0A0A0A] border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                    className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                     Visibility
                   </label>
                   <select
@@ -342,7 +341,7 @@ export default function QuickEditBlogModal({
                     onChange={(e) =>
                       setStatus(e.target.value === 'draft' ? 'draft' : 'published')
                     }
-                    className="w-full bg-[#0A0A0A] border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                    className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                   >
                     <option value="published">Published</option>
                     <option value="draft">Draft (Hidden)</option>
@@ -351,7 +350,7 @@ export default function QuickEditBlogModal({
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Final Verdict
                 </label>
                 <input
@@ -360,12 +359,12 @@ export default function QuickEditBlogModal({
                   onChange={(e) => setFinalVerdict(e.target.value)}
                   maxLength={2000}
                   placeholder="Optional one-line final verdict"
-                  className="w-full bg-[#0A0A0A] border border-zinc-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                  className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3.5 py-2 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Tags (comma-separated)
                 </label>
                 <input
@@ -373,19 +372,19 @@ export default function QuickEditBlogModal({
                   value={tagsText}
                   onChange={(e) => setTagsText(e.target.value)}
                   placeholder="Bollywood, Review, Box Office"
-                  className="w-full bg-[#0A0A0A] border border-zinc-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                  className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3.5 py-2 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
             </div>
           ) : (
             <div className="space-y-6">
               {/* Cover Image */}
-              <div className="space-y-3 p-4 bg-[#0A0A0A] border border-zinc-800">
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-300">
+              <div className="space-y-3 p-4 bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
                   Main Cover Image
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                  <div className="aspect-video bg-zinc-900 border border-zinc-800 overflow-hidden">
+                  <div className="aspect-video bg-zinc-200 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
                     <CinematicImage
                       src={coverImage}
                       alt={title || 'Cover preview'}
@@ -398,7 +397,7 @@ export default function QuickEditBlogModal({
                       value={coverImage}
                       onChange={(e) => setCoverImage(e.target.value)}
                       placeholder="https://... or /images/..."
-                      className="w-full bg-[#141416] border border-zinc-700 px-3 py-2 text-xs font-mono text-zinc-100 focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-xs font-mono text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#DC2626]"
                     />
                     <div className="flex items-center gap-3">
                       <input
@@ -410,7 +409,7 @@ export default function QuickEditBlogModal({
                       />
                       <label
                         htmlFor="quick-edit-cover-upload"
-                        className="px-3.5 py-1.5 border border-zinc-600 hover:border-[#DC2626] text-xs font-semibold text-zinc-200 cursor-pointer"
+                        className="px-3.5 py-1.5 border border-zinc-300 dark:border-zinc-600 hover:border-[#DC2626] text-xs font-semibold text-zinc-800 dark:text-zinc-200 cursor-pointer"
                       >
                         {uploadingCover ? 'Uploading…' : 'Upload New Cover'}
                       </label>
@@ -421,7 +420,7 @@ export default function QuickEditBlogModal({
 
               {/* Trailer URL */}
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Official Trailer Link (optional)
                 </label>
                 <input
@@ -429,20 +428,20 @@ export default function QuickEditBlogModal({
                   value={trailerUrl}
                   onChange={(e) => setTrailerUrl(e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="w-full bg-[#0A0A0A] border border-zinc-700 px-3.5 py-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                  className="w-full bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-300 dark:border-zinc-700 px-3.5 py-2 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                 />
               </div>
 
               {/* Gallery Image Links */}
-              <div className="space-y-3 p-4 bg-[#0A0A0A] border border-zinc-800">
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-300">
+              <div className="space-y-3 p-4 bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
                   Gallery Image Links ({galleryImages.length})
                 </div>
 
                 {galleryImages.map((img, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center border-b border-zinc-800/80 pb-3"
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center border-b border-zinc-200 dark:border-zinc-800/80 pb-3"
                   >
                     <input
                       type="text"
@@ -454,7 +453,7 @@ export default function QuickEditBlogModal({
                         );
                       }}
                       placeholder="Image URL"
-                      className="sm:col-span-6 bg-[#141416] border border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                      className="sm:col-span-6 bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                     />
                     <input
                       type="text"
@@ -468,14 +467,14 @@ export default function QuickEditBlogModal({
                         );
                       }}
                       placeholder="Caption (optional)"
-                      className="sm:col-span-4 bg-[#141416] border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                      className="sm:col-span-4 bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                     />
                     <button
                       type="button"
                       onClick={() =>
                         setGalleryImages((prev) => prev.filter((_, i) => i !== idx))
                       }
-                      className="sm:col-span-2 py-1.5 border border-red-500/40 text-red-400 hover:bg-red-950/40 text-xs cursor-pointer"
+                      className="sm:col-span-2 py-1.5 border border-red-500/40 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs cursor-pointer"
                     >
                       Remove
                     </button>
@@ -488,19 +487,19 @@ export default function QuickEditBlogModal({
                     value={newGalleryUrl}
                     onChange={(e) => setNewGalleryUrl(e.target.value)}
                     placeholder="Add new image URL..."
-                    className="sm:col-span-6 bg-[#141416] border border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                    className="sm:col-span-6 bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                   />
                   <input
                     type="text"
                     value={newGalleryCaption}
                     onChange={(e) => setNewGalleryCaption(e.target.value)}
                     placeholder="Caption..."
-                    className="sm:col-span-4 bg-[#141416] border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                    className="sm:col-span-4 bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                   />
                   <button
                     type="button"
                     onClick={handleAddGalleryLink}
-                    className="sm:col-span-2 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white cursor-pointer"
+                    className="sm:col-span-2 py-1.5 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white cursor-pointer"
                   >
                     + Add
                   </button>
@@ -509,8 +508,8 @@ export default function QuickEditBlogModal({
 
               {/* Cast Member Image Links */}
               {castMembers.length > 0 && (
-                <div className="space-y-3 p-4 bg-[#0A0A0A] border border-zinc-800">
-                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-300">
+                <div className="space-y-3 p-4 bg-zinc-50 dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800">
+                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
                     Cast Member Image Links ({castMembers.length})
                   </div>
                   {castMembers.map((member, idx) => (
@@ -518,7 +517,7 @@ export default function QuickEditBlogModal({
                       key={`${member.name}-${idx}`}
                       className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
                     >
-                      <div className="sm:col-span-4 text-xs font-medium text-zinc-200 truncate">
+                      <div className="sm:col-span-4 text-xs font-medium text-zinc-800 dark:text-zinc-200 truncate">
                         {member.name}
                       </div>
                       <input
@@ -533,7 +532,7 @@ export default function QuickEditBlogModal({
                           );
                         }}
                         placeholder="Actor portrait URL..."
-                        className="sm:col-span-8 bg-[#141416] border border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                        className="sm:col-span-8 bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                   ))}
@@ -543,11 +542,11 @@ export default function QuickEditBlogModal({
           )}
 
           {/* Footer Buttons */}
-          <div className="pt-4 border-t border-zinc-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 border border-zinc-700 hover:border-white text-xs uppercase tracking-[0.16em] text-zinc-300 cursor-pointer"
+              className="px-4 py-2.5 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-950 dark:hover:border-white text-xs uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
               Cancel
             </button>

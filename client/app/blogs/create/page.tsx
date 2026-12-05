@@ -583,7 +583,7 @@ export default function CreateBlogStudioPage() {
 
   if (!authReady || checkingAdmin) {
     return (
-      <div className="-mx-6 -my-12 px-6 py-24 bg-[#0A0A0A] text-zinc-400 min-h-[80vh] flex items-center justify-center">
+      <div className="py-24 bg-white dark:bg-[#0A0A0A] text-zinc-600 dark:text-zinc-400 min-h-[80vh] flex items-center justify-center">
         <div className="text-xs uppercase tracking-[0.22em]">
           Verifying Admin Gmail Session…
         </div>
@@ -593,16 +593,16 @@ export default function CreateBlogStudioPage() {
 
   if (!user || !isAdmin) {
     return (
-      <div className="-mx-6 -my-12 px-6 py-16 bg-[#0A0A0A] text-[#F5F5F4] min-h-[82vh] flex items-center justify-center">
-        <div className="w-full max-w-lg bg-[#141416] border border-white/10 p-8 sm:p-10 space-y-6">
-          <div className="space-y-2 border-b border-white/10 pb-5">
+      <div className="py-16 bg-white dark:bg-[#0A0A0A] text-zinc-950 dark:text-[#F5F5F4] min-h-[82vh] flex items-center justify-center">
+        <div className="w-full max-w-lg bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-8 sm:p-10 space-y-6">
+          <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-5">
             <div className="text-xs uppercase tracking-[0.22em] text-[#DC2626] font-semibold">
               Editorial Studio · Admin Only
             </div>
-            <h1 className="font-serif text-3xl font-bold text-white">
+            <h1 className="font-serif text-3xl font-bold text-zinc-950 dark:text-white">
               {user ? 'Editor Access Required' : 'Sign in to Continue'}
             </h1>
-            <p className="text-sm text-zinc-400 leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {user
                 ? 'This studio is reserved for site editors. You are signed in as a reader and can join live discussions on any article.'
                 : 'Sign in with Google to continue.'}
@@ -628,7 +628,7 @@ export default function CreateBlogStudioPage() {
             </button>
             <Link
               href="/blogs"
-              className="py-3.5 px-5 border border-white/15 hover:border-white text-zinc-300 text-xs uppercase tracking-[0.16em] font-semibold text-center"
+              className="py-3.5 px-5 border border-zinc-300 dark:border-white/15 hover:border-white text-zinc-700 dark:text-zinc-300 text-xs uppercase tracking-[0.16em] font-semibold text-center"
             >
               Back to Magazine
             </Link>
@@ -639,17 +639,17 @@ export default function CreateBlogStudioPage() {
   }
 
   return (
-    <div className="-mx-6 -my-12 px-6 py-10 min-h-screen bg-[#0A0A0A] text-[#F5F5F4]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0A0A] text-zinc-950 dark:text-[#F5F5F4]">
       <div className="max-w-6xl mx-auto space-y-10">
         {/* Top Studio Bar */}
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-white/10 pb-8">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.22em] text-zinc-400">
-              <Link href="/admin" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.22em] text-zinc-600 dark:text-zinc-400">
+              <Link href="/admin" className="hover:text-zinc-950 dark:text-white transition-colors whitespace-nowrap shrink-0">
                 ← Admin Dashboard
               </Link>
               <span>·</span>
-              <Link href="/blogs" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
+              <Link href="/blogs" className="hover:text-zinc-950 dark:text-white transition-colors whitespace-nowrap shrink-0">
                 Magazine Desk
               </Link>
               <span>·</span>
@@ -657,11 +657,11 @@ export default function CreateBlogStudioPage() {
                 {editingDocId ? 'Editing Article' : 'Editorial Studio'}
               </span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white">
               {editingDocId ? 'Edit Story & Media Desk' : 'Create Story & Media Desk'}
             </h1>
-            <p className="text-sm text-zinc-400 max-w-2xl">
-              Signed in as <span className="font-mono text-zinc-200">{user.email}</span>. Stories save directly to Firestore with multi-image cast and gallery uploads.
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+              Signed in as <span className="font-mono text-zinc-800 dark:text-zinc-200">{user.email}</span>. Stories save directly to Firestore with multi-image cast and gallery uploads.
             </p>
           </div>
 
@@ -670,19 +670,19 @@ export default function CreateBlogStudioPage() {
               value={postStatus}
               onChange={(e) => setPostStatus(e.target.value as 'published' | 'draft')}
               aria-label="Article publication status"
-              className="bg-[#141416] border border-white/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em] text-white focus:outline-none focus:border-[#DC2626]"
+              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-300 dark:border-white/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em] text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
             >
               <option value="published">Status: Published</option>
               <option value="draft">Status: Draft</option>
             </select>
-            <div className="inline-flex border border-white/15 bg-[#141416] p-1">
+            <div className="inline-flex border border-zinc-300 dark:border-white/15 bg-zinc-50 dark:bg-[#141416] p-1">
               <button
                 type="button"
                 onClick={() => setMode('editor')}
                 className={`px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   mode === 'editor'
                     ? 'bg-white text-zinc-950'
-                    : 'text-zinc-400 hover:text-white'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:text-white'
                 }`}
               >
                 Editor
@@ -693,7 +693,7 @@ export default function CreateBlogStudioPage() {
                 className={`px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   mode === 'preview'
                     ? 'bg-white text-zinc-950'
-                    : 'text-zinc-400 hover:text-white'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:text-white'
                 }`}
               >
                 Live Preview
@@ -717,7 +717,7 @@ export default function CreateBlogStudioPage() {
             <button
               type="button"
               onClick={() => setErrorMessage(null)}
-              className="text-xs uppercase tracking-wider text-red-300 hover:text-white shrink-0"
+              className="text-xs uppercase tracking-wider text-red-300 hover:text-zinc-950 dark:text-white shrink-0"
             >
               Dismiss
             </button>
@@ -730,7 +730,7 @@ export default function CreateBlogStudioPage() {
             <button
               type="button"
               onClick={() => setStatusMessage(null)}
-              className="text-xs uppercase tracking-wider text-emerald-300 hover:text-white shrink-0"
+              className="text-xs uppercase tracking-wider text-emerald-300 hover:text-zinc-950 dark:text-white shrink-0"
             >
               Dismiss
             </button>
@@ -740,8 +740,8 @@ export default function CreateBlogStudioPage() {
         {mode === 'preview' ? (
           /* LIVE EDITORIAL PREVIEW */
           <article className="space-y-10 pb-12">
-            <div className="space-y-4 border-b border-white/10 pb-8">
-              <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-zinc-400">
+            <div className="space-y-4 border-b border-zinc-200 dark:border-white/10 pb-8">
+              <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400">
                 <span className="text-[#DC2626] font-semibold">{subCategory || category}</span>
                 {releaseDate && (
                   <>
@@ -752,19 +752,19 @@ export default function CreateBlogStudioPage() {
                 {rating && (
                   <>
                     <span>·</span>
-                    <span className="text-white font-semibold tabular-nums">Rating {rating}</span>
+                    <span className="text-zinc-950 dark:text-white font-semibold tabular-nums">Rating {rating}</span>
                   </>
                 )}
               </div>
-              <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+              <h2 className="font-serif text-4xl sm:text-5xl font-bold text-zinc-950 dark:text-white leading-tight">
                 {title || 'Untitled Entertainment Story'}
               </h2>
-              <p className="text-lg text-zinc-300 max-w-3xl leading-relaxed">
+              <p className="text-lg text-zinc-700 dark:text-zinc-300 max-w-3xl leading-relaxed">
                 {summary || 'Add your summary deck in the editor to preview how it opens the article.'}
               </p>
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141416] border border-white/10">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10">
               <CinematicImage
                 src={coverImage}
                 alt={title || 'Cover banner preview'}
@@ -773,12 +773,12 @@ export default function CreateBlogStudioPage() {
             </div>
 
             {previewBlocks.length > 0 && (
-              <div className="max-w-3xl space-y-5 text-zinc-200 leading-8 text-base">
+              <div className="max-w-3xl space-y-5 text-zinc-800 dark:text-zinc-200 leading-8 text-base">
                 {previewBlocks.map((block, index) =>
                   block.startsWith('### ') ? (
                     <h3
                       key={index}
-                      className="font-serif text-2xl font-bold text-white pt-4 border-t border-white/10"
+                      className="font-serif text-2xl font-bold text-zinc-950 dark:text-white pt-4 border-t border-zinc-200 dark:border-white/10"
                     >
                       {block.replace(/^###\s+/, '')}
                     </h3>
@@ -790,15 +790,15 @@ export default function CreateBlogStudioPage() {
             )}
 
             {castMembers.length > 0 && (
-              <section className="space-y-5 pt-6 border-t border-white/10">
-                <h3 className="font-serif text-2xl font-bold text-white">
+              <section className="space-y-5 pt-6 border-t border-zinc-200 dark:border-white/10">
+                <h3 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white">
                   Cast Announcement ({castMembers.length})
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {castMembers.map((member, index) => (
                     <div
                       key={index}
-                      className="bg-[#141416] border border-white/10 overflow-hidden"
+                      className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 overflow-hidden"
                     >
                       <div className="aspect-[4/3] bg-zinc-900 overflow-hidden">
                         <CinematicImage
@@ -808,7 +808,7 @@ export default function CreateBlogStudioPage() {
                         />
                       </div>
                       <div className="p-4 space-y-1">
-                        <div className="font-serif text-lg font-bold text-white">
+                        <div className="font-serif text-lg font-bold text-zinc-950 dark:text-white">
                           {member.name || 'Actor Name'}
                         </div>
                         {member.characterName && (
@@ -817,7 +817,7 @@ export default function CreateBlogStudioPage() {
                           </div>
                         )}
                         {member.description && (
-                          <p className="text-sm text-zinc-400 pt-1">{member.description}</p>
+                          <p className="text-sm text-zinc-600 dark:text-zinc-400 pt-1">{member.description}</p>
                         )}
                       </div>
                     </div>
@@ -827,13 +827,13 @@ export default function CreateBlogStudioPage() {
             )}
 
             {galleryImages.length > 0 && (
-              <section className="space-y-5 pt-6 border-t border-white/10">
-                <h3 className="font-serif text-2xl font-bold text-white">
+              <section className="space-y-5 pt-6 border-t border-zinc-200 dark:border-white/10">
+                <h3 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white">
                   Photo Gallery ({galleryImages.length} frames)
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {galleryImages.map((frame, index) => (
-                    <figure key={index} className="bg-[#141416] border border-white/10 overflow-hidden">
+                    <figure key={index} className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 overflow-hidden">
                       <div className="aspect-[16/10] bg-zinc-900 overflow-hidden">
                         <CinematicImage
                           src={frame.url}
@@ -842,7 +842,7 @@ export default function CreateBlogStudioPage() {
                         />
                       </div>
                       {frame.caption && (
-                        <figcaption className="px-3 py-2 text-xs text-zinc-400">
+                        <figcaption className="px-3 py-2 text-xs text-zinc-600 dark:text-zinc-400">
                           {frame.caption}
                         </figcaption>
                       )}
@@ -853,11 +853,11 @@ export default function CreateBlogStudioPage() {
             )}
 
             {reviewerComparisons.length > 0 && (
-              <section className="space-y-4 pt-6 border-t border-white/10">
-                <h3 className="font-serif text-2xl font-bold text-white">Reviewer Comparison</h3>
-                <div className="overflow-x-auto border border-white/10">
+              <section className="space-y-4 pt-6 border-t border-zinc-200 dark:border-white/10">
+                <h3 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white">Reviewer Comparison</h3>
+                <div className="overflow-x-auto border border-zinc-200 dark:border-white/10">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#141416] text-xs uppercase tracking-wider text-zinc-400">
+                    <thead className="bg-zinc-50 dark:bg-[#141416] text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                       <tr>
                         <th className="p-4">Reviewer</th>
                         <th className="p-4">Key Takeaway</th>
@@ -867,8 +867,8 @@ export default function CreateBlogStudioPage() {
                     <tbody className="divide-y divide-white/10">
                       {reviewerComparisons.map((item, idx) => (
                         <tr key={idx}>
-                          <td className="p-4 font-semibold text-white">{item.reviewerName}</td>
-                          <td className="p-4 text-zinc-300">{item.opinion}</td>
+                          <td className="p-4 font-semibold text-zinc-950 dark:text-white">{item.reviewerName}</td>
+                          <td className="p-4 text-zinc-700 dark:text-zinc-300">{item.opinion}</td>
                           <td className="p-4 text-[#DC2626] font-semibold">{item.verdict}</td>
                         </tr>
                       ))}
@@ -883,19 +883,19 @@ export default function CreateBlogStudioPage() {
           <form onSubmit={handlePublish} className="space-y-12 pb-16">
             {/* 1. Core Story Metadata & Cover Banner */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-7 space-y-6 bg-[#141416] border border-white/10 p-6 sm:p-8">
-                <div className="border-b border-white/10 pb-4">
+              <div className="lg:col-span-7 space-y-6 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 sm:p-8">
+                <div className="border-b border-zinc-200 dark:border-white/10 pb-4">
                   <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
                     01 · Story Details
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-white mt-1">
+                  <h2 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white mt-1">
                     Headline, Classification &amp; Narrative
                   </h2>
                 </div>
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                    <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                       Article Headline *
                     </label>
                     <input
@@ -904,13 +904,13 @@ export default function CreateBlogStudioPage() {
                       onChange={(e) => handleTitleChange(e.target.value)}
                       required
                       placeholder="e.g. Matrubhumi Movie Review: Critic Comparison, Audience Pulse & Final Verdict"
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-3 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         URL Slug
                       </label>
                       <input
@@ -921,18 +921,18 @@ export default function CreateBlogStudioPage() {
                           setSlug(slugify(e.target.value));
                         }}
                         placeholder="auto-generated-from-title"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-2.5 text-sm font-mono text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Primary Desk
                       </label>
                       <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value as BlogCategory)}
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                       >
                         <option value="movies">Movies &amp; Box Office</option>
                         <option value="drama">K-Drama / C-Drama / J-Drama</option>
@@ -946,7 +946,7 @@ export default function CreateBlogStudioPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Sub-Category
                       </label>
                       <input
@@ -954,11 +954,11 @@ export default function CreateBlogStudioPage() {
                         value={subCategory}
                         onChange={(e) => setSubCategory(e.target.value)}
                         placeholder="Bollywood Review / K-Drama"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Editorial Rating
                       </label>
                       <input
@@ -966,11 +966,11 @@ export default function CreateBlogStudioPage() {
                         value={rating}
                         onChange={(e) => setRating(e.target.value)}
                         placeholder="4.2 / 5"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Release Date
                       </label>
                       <input
@@ -978,14 +978,14 @@ export default function CreateBlogStudioPage() {
                         value={releaseDate}
                         onChange={(e) => setReleaseDate(e.target.value)}
                         placeholder="18 December 2026"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Director / Creator
                       </label>
                       <input
@@ -993,11 +993,11 @@ export default function CreateBlogStudioPage() {
                         value={director}
                         onChange={(e) => setDirector(e.target.value)}
                         placeholder="Director name"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Studio / Production
                       </label>
                       <input
@@ -1005,11 +1005,11 @@ export default function CreateBlogStudioPage() {
                         value={production}
                         onChange={(e) => setProduction(e.target.value)}
                         placeholder="Production house / Network"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Official Trailer URL
                       </label>
                       <input
@@ -1017,13 +1017,13 @@ export default function CreateBlogStudioPage() {
                         value={trailerUrl}
                         onChange={(e) => setTrailerUrl(e.target.value)}
                         placeholder="https://youtube.com/..."
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                    <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                       Summary Deck *
                     </label>
                     <textarea
@@ -1032,12 +1032,12 @@ export default function CreateBlogStudioPage() {
                       required
                       rows={3}
                       placeholder="Concise two-sentence lead explaining the review angle, cast update, or box office headline."
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-3 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                    <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                       Article Body * (use ### for subheadings, blank line between paragraphs)
                     </label>
                     <textarea
@@ -1046,13 +1046,13 @@ export default function CreateBlogStudioPage() {
                       required
                       rows={9}
                       placeholder={'Write your opening analysis...\n\n### Story & Direction\nBreak down pacing, performances, and visual craft...'}
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626] leading-relaxed"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-3 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626] leading-relaxed"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Topics / Tags (comma-separated)
                       </label>
                       <input
@@ -1060,11 +1060,11 @@ export default function CreateBlogStudioPage() {
                         value={tagsText}
                         onChange={(e) => setTagsText(e.target.value)}
                         placeholder="Bollywood, Movie Review, Box Office"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">
+                      <label className="block text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 mb-2">
                         Related Article Slugs (comma-separated)
                       </label>
                       <input
@@ -1072,7 +1072,7 @@ export default function CreateBlogStudioPage() {
                         value={relatedSlugsText}
                         onChange={(e) => setRelatedSlugsText(e.target.value)}
                         placeholder="matrubhumi-movie-review-critics-audience-verdict"
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-2.5 text-sm font-mono text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                   </div>
@@ -1084,7 +1084,7 @@ export default function CreateBlogStudioPage() {
                       onChange={(e) => setFeatured(e.target.checked)}
                       className="h-4 w-4 accent-[#DC2626]"
                     />
-                    <span className="text-xs uppercase tracking-[0.16em] text-zinc-300">
+                    <span className="text-xs uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
                       Feature this story as the Lead Headline on /blogs
                     </span>
                   </label>
@@ -1093,17 +1093,17 @@ export default function CreateBlogStudioPage() {
 
               {/* Right Column: Cover Upload + Verdict Snapshot */}
               <div className="lg:col-span-5 space-y-6">
-                <div className="bg-[#141416] border border-white/10 p-6 space-y-5">
-                  <div className="border-b border-white/10 pb-3">
+                <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 space-y-5">
+                  <div className="border-b border-zinc-200 dark:border-white/10 pb-3">
                     <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
                       02 · Cover Banner
                     </div>
-                    <h2 className="font-serif text-xl font-bold text-white mt-1">
+                    <h2 className="font-serif text-xl font-bold text-zinc-950 dark:text-white mt-1">
                       Hero Poster or Key Visual
                     </h2>
                   </div>
 
-                  <div className="aspect-[16/9] bg-[#0A0A0A] border border-white/10 overflow-hidden">
+                  <div className="aspect-[16/9] bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 overflow-hidden">
                     <CinematicImage
                       src={coverImage}
                       alt="Cover banner preview"
@@ -1122,7 +1122,7 @@ export default function CreateBlogStudioPage() {
                     />
                     <label
                       htmlFor="cover-upload-input"
-                      className="flex items-center justify-center gap-2 w-full py-3 border border-dashed border-white/25 hover:border-[#DC2626] bg-[#0A0A0A] text-xs uppercase tracking-[0.18em] font-semibold text-white cursor-pointer transition-colors"
+                      className="flex items-center justify-center gap-2 w-full py-3 border border-dashed border-zinc-300 dark:border-white/25 hover:border-[#DC2626] bg-white dark:bg-[#0A0A0A] text-xs uppercase tracking-[0.18em] font-semibold text-zinc-950 dark:text-white cursor-pointer transition-colors"
                     >
                       {uploadingCover ? 'Uploading Cover…' : 'Upload Cover Image from Device'}
                     </label>
@@ -1132,7 +1132,7 @@ export default function CreateBlogStudioPage() {
                       value={coverImage}
                       onChange={(e) => setCoverImage(e.target.value)}
                       placeholder="/images/hero-cinema.jpg or /api/uploads/..."
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2 text-xs font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                     />
 
                     <div>
@@ -1148,7 +1148,7 @@ export default function CreateBlogStudioPage() {
                             className={`px-2.5 py-2 text-[11px] border text-left transition-colors ${
                               coverImage === preset.url
                                 ? 'border-[#DC2626] bg-[#DC2626]/15 text-white'
-                                : 'border-white/10 bg-[#0A0A0A] text-zinc-400 hover:text-white'
+                                : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0A0A0A] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:text-white'
                             }`}
                           >
                             {preset.label}
@@ -1159,19 +1159,19 @@ export default function CreateBlogStudioPage() {
                   </div>
                 </div>
 
-                <div className="bg-[#141416] border border-white/10 p-6 space-y-4">
-                  <div className="border-b border-white/10 pb-3">
+                <div className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 space-y-4">
+                  <div className="border-b border-zinc-200 dark:border-white/10 pb-3">
                     <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
                       03 · Verdict &amp; Audience Pulse
                     </div>
-                    <h2 className="font-serif text-xl font-bold text-white mt-1">
+                    <h2 className="font-serif text-xl font-bold text-zinc-950 dark:text-white mt-1">
                       Pros, Cons &amp; Final Take
                     </h2>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                      <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                         What Worked (1 per line)
                       </label>
                       <textarea
@@ -1179,11 +1179,11 @@ export default function CreateBlogStudioPage() {
                         onChange={(e) => setProsText(e.target.value)}
                         rows={4}
                         placeholder={'Strong lead chemistry\nTight second-half pacing'}
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                      <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                         What Didn&apos;t (1 per line)
                       </label>
                       <textarea
@@ -1191,13 +1191,13 @@ export default function CreateBlogStudioPage() {
                         onChange={(e) => setConsText(e.target.value)}
                         rows={4}
                         placeholder={'Predictable side subplot\nUnderwritten antagonist'}
-                        className="w-full bg-[#0A0A0A] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                        className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Audience Reaction Summary
                     </label>
                     <textarea
@@ -1205,12 +1205,12 @@ export default function CreateBlogStudioPage() {
                       onChange={(e) => setAudienceReaction(e.target.value)}
                       rows={2}
                       placeholder="Summarize first-day-first-show reactions, social sentiment, or fandom discussion."
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Final Verdict
                     </label>
                     <textarea
@@ -1218,7 +1218,7 @@ export default function CreateBlogStudioPage() {
                       onChange={(e) => setFinalVerdict(e.target.value)}
                       rows={2}
                       placeholder="Your clear closing recommendation: theatre watch, OTT wait, or skip."
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-2 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
                 </div>
@@ -1226,16 +1226,16 @@ export default function CreateBlogStudioPage() {
             </section>
 
             {/* 2. Multi-Image Cast Announcement Studio */}
-            <section className="bg-[#141416] border border-white/10 p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+            <section className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-white/10 pb-5">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
                     04 · Multi-Image Cast Announcements
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-white mt-1">
+                  <h2 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white mt-1">
                     Cast Portraits &amp; Character Cards
                   </h2>
-                  <p className="text-sm text-zinc-400 mt-1">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     Select multiple actor photos at once — each uploaded image automatically generates an editable cast announcement card.
                   </p>
                 </div>
@@ -1258,7 +1258,7 @@ export default function CreateBlogStudioPage() {
                   <button
                     type="button"
                     onClick={addCastMember}
-                    className="px-4 py-2.5 border border-white/20 hover:border-white text-xs uppercase tracking-[0.16em] font-semibold text-zinc-200 transition-colors whitespace-nowrap shrink-0"
+                    className="px-4 py-2.5 border border-zinc-300 dark:border-white/20 hover:border-white text-xs uppercase tracking-[0.16em] font-semibold text-zinc-800 dark:text-zinc-200 transition-colors whitespace-nowrap shrink-0"
                   >
                     + Add Cast Row
                   </button>
@@ -1266,8 +1266,8 @@ export default function CreateBlogStudioPage() {
               </div>
 
               {castMembers.length === 0 ? (
-                <div className="border border-dashed border-white/15 bg-[#0A0A0A] p-8 text-center space-y-2">
-                  <p className="text-sm text-zinc-300">
+                <div className="border border-dashed border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0A0A0A] p-8 text-center space-y-2">
+                  <p className="text-sm text-zinc-700 dark:text-zinc-300">
                     No cast portraits uploaded yet.
                   </p>
                   <p className="text-xs text-zinc-500">
@@ -1279,7 +1279,7 @@ export default function CreateBlogStudioPage() {
                   {castMembers.map((member, index) => (
                     <div
                       key={index}
-                      className="bg-[#0A0A0A] border border-white/10 overflow-hidden flex flex-col"
+                      className="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 overflow-hidden flex flex-col"
                     >
                       <div className="relative aspect-[4/3] bg-zinc-900 overflow-hidden">
                         <CinematicImage
@@ -1288,7 +1288,7 @@ export default function CreateBlogStudioPage() {
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute top-2 right-2 flex items-center gap-2">
-                          <label className="px-2.5 py-1 bg-black/80 border border-white/20 text-[11px] uppercase tracking-wider text-white cursor-pointer hover:border-[#DC2626]">
+                          <label className="px-2.5 py-1 bg-black/80 border border-zinc-300 dark:border-white/20 text-[11px] uppercase tracking-wider text-white cursor-pointer hover:border-[#DC2626]">
                             Replace
                             <input
                               type="file"
@@ -1312,21 +1312,21 @@ export default function CreateBlogStudioPage() {
                           value={member.name}
                           onChange={(e) => updateCastMember(index, 'name', e.target.value)}
                           placeholder="Actor Name"
-                          className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                          className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                         />
                         <input
                           type="text"
                           value={member.characterName}
                           onChange={(e) => updateCastMember(index, 'characterName', e.target.value)}
                           placeholder="Character / Role Name"
-                          className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                          className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                         />
                         <textarea
                           value={member.description}
                           onChange={(e) => updateCastMember(index, 'description', e.target.value)}
                           rows={2}
                           placeholder="Short character note or casting update..."
-                          className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                          className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                         />
                       </div>
                     </div>
@@ -1336,16 +1336,16 @@ export default function CreateBlogStudioPage() {
             </section>
 
             {/* 3. Multi-Image Photo Gallery Studio */}
-            <section className="bg-[#141416] border border-white/10 p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+            <section className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-white/10 pb-5">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
                     05 · Multi-Image Article Gallery
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-white mt-1">
+                  <h2 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white mt-1">
                     Stills, Posters &amp; Behind-the-Scenes Frames
                   </h2>
-                  <p className="text-sm text-zinc-400 mt-1">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     Upload multiple images together (JPG, PNG, WebP, AVIF up to 8 MB each) with editable captions for the article lightbox.
                   </p>
                 </div>
@@ -1375,19 +1375,19 @@ export default function CreateBlogStudioPage() {
                   value={manualGalleryUrl}
                   onChange={(e) => setManualGalleryUrl(e.target.value)}
                   placeholder="Or paste an existing image path (e.g. /images/doomsday-banner.jpg)"
-                  className="flex-1 bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                  className="flex-1 bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-4 py-2.5 text-xs font-mono text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                 />
                 <button
                   type="button"
                   onClick={addManualGalleryImage}
-                  className="px-4 py-2.5 border border-white/20 hover:border-white text-xs uppercase tracking-[0.16em] font-semibold text-zinc-200 transition-colors whitespace-nowrap shrink-0"
+                  className="px-4 py-2.5 border border-zinc-300 dark:border-white/20 hover:border-white text-xs uppercase tracking-[0.16em] font-semibold text-zinc-800 dark:text-zinc-200 transition-colors whitespace-nowrap shrink-0"
                 >
                   Add Image URL
                 </button>
               </div>
 
               {galleryImages.length === 0 ? (
-                <div className="border border-dashed border-white/15 bg-[#0A0A0A] p-8 text-center text-xs text-zinc-500">
+                <div className="border border-dashed border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0A0A0A] p-8 text-center text-xs text-zinc-500">
                   No gallery frames added yet. Multi-selected uploads appear here immediately with editable captions.
                 </div>
               ) : (
@@ -1395,7 +1395,7 @@ export default function CreateBlogStudioPage() {
                   {galleryImages.map((frame, index) => (
                     <div
                       key={index}
-                      className="bg-[#0A0A0A] border border-white/10 overflow-hidden"
+                      className="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 overflow-hidden"
                     >
                       <div className="relative aspect-[16/10] bg-zinc-900 overflow-hidden">
                         <CinematicImage
@@ -1417,7 +1417,7 @@ export default function CreateBlogStudioPage() {
                           value={frame.caption || ''}
                           onChange={(e) => updateGalleryCaption(index, e.target.value)}
                           placeholder="Frame caption..."
-                          className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
+                          className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#DC2626]"
                         />
                       </div>
                     </div>
@@ -1427,17 +1427,17 @@ export default function CreateBlogStudioPage() {
             </section>
 
             {/* 4. Interactive Editorial Modules */}
-            <section className="bg-[#141416] border border-white/10 p-6 sm:p-8 space-y-6">
-              <div className="border-b border-white/10 pb-4">
+            <section className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 p-6 sm:p-8 space-y-6">
+              <div className="border-b border-zinc-200 dark:border-white/10 pb-4">
                 <div className="text-xs uppercase tracking-[0.2em] text-[#DC2626] font-semibold">
                   06 · Structured Entertainment Modules
                 </div>
-                <h2 className="font-serif text-2xl font-bold text-white mt-1">
+                <h2 className="font-serif text-2xl font-bold text-zinc-950 dark:text-white mt-1">
                   Reviewer Comparison, Box Office, Episodes, Rumours &amp; Where to Watch
                 </h2>
               </div>
 
-              <div className="flex items-center gap-6 overflow-x-auto border-b border-white/10 pb-3">
+              <div className="flex items-center gap-6 overflow-x-auto border-b border-zinc-200 dark:border-white/10 pb-3">
                 {[
                   { key: 'reviewers', label: `Reviewer Comparison (${reviewerComparisons.length})` },
                   { key: 'boxOffice', label: 'Box Office & Bookings' },
@@ -1452,8 +1452,8 @@ export default function CreateBlogStudioPage() {
                     onClick={() => setActiveModule(tab.key as ModuleTab)}
                     className={`pb-2 text-xs uppercase tracking-[0.16em] font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                       activeModule === tab.key
-                        ? 'border-[#DC2626] text-white'
-                        : 'border-transparent text-zinc-400 hover:text-white'
+                        ? 'border-[#DC2626] text-zinc-950 dark:text-white'
+                        : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:text-white'
                     }`}
                   >
                     {tab.label}
@@ -1465,54 +1465,54 @@ export default function CreateBlogStudioPage() {
               {activeModule === 'reviewers' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
                       Summarize popular YouTube critics in your own words, credit their channel, and link to their original video.
                     </p>
                     <button
                       type="button"
                       onClick={addReviewerRow}
-                      className="px-4 py-2 border border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-white whitespace-nowrap shrink-0"
+                      className="px-4 py-2 border border-zinc-300 dark:border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
                     >
                       + Add Reviewer
                     </button>
                   </div>
 
                   {reviewerComparisons.length === 0 ? (
-                    <div className="bg-[#0A0A0A] border border-dashed border-white/15 p-6 text-center text-xs text-zinc-500">
+                    <div className="bg-white dark:bg-[#0A0A0A] border border-dashed border-zinc-300 dark:border-white/15 p-6 text-center text-xs text-zinc-500">
                       No reviewer comparisons added yet.
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {reviewerComparisons.map((row, idx) => (
-                        <div key={idx} className="bg-[#0A0A0A] border border-white/10 p-4 space-y-3">
+                        <div key={idx} className="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 p-4 space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <input
                               type="text"
                               value={row.reviewerName}
                               onChange={(e) => updateReviewerRow(idx, 'reviewerName', e.target.value)}
                               placeholder="Reviewer Name"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={row.channel || ''}
                               onChange={(e) => updateReviewerRow(idx, 'channel', e.target.value)}
                               placeholder="YouTube Channel / Outlet"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={row.verdict}
                               onChange={(e) => updateReviewerRow(idx, 'verdict', e.target.value)}
                               placeholder="Verdict (e.g. Worth Watching)"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={row.rating || ''}
                               onChange={(e) => updateReviewerRow(idx, 'rating', e.target.value)}
                               placeholder="Rating (e.g. 4/5)"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                           </div>
                           <textarea
@@ -1520,7 +1520,7 @@ export default function CreateBlogStudioPage() {
                             onChange={(e) => updateReviewerRow(idx, 'opinion', e.target.value)}
                             rows={2}
                             placeholder="Paraphrased summary of the critic's positive & negative takeaways..."
-                            className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                            className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                           />
                           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                             <input
@@ -1528,7 +1528,7 @@ export default function CreateBlogStudioPage() {
                               value={row.videoUrl || ''}
                               onChange={(e) => updateReviewerRow(idx, 'videoUrl', e.target.value)}
                               placeholder="Original YouTube review link (https://youtube.com/...)"
-                              className="flex-1 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                              className="flex-1 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                             />
                             <button
                               type="button"
@@ -1549,7 +1549,7 @@ export default function CreateBlogStudioPage() {
               {activeModule === 'boxOffice' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Advance Booking
                     </label>
                     <input
@@ -1557,11 +1557,11 @@ export default function CreateBlogStudioPage() {
                       value={boxOffice.advanceBooking || ''}
                       onChange={(e) => setBoxOffice({ ...boxOffice, advanceBooking: e.target.value })}
                       placeholder="e.g. ₹42 Cr India / $115M Global"
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Opening Day
                     </label>
                     <input
@@ -1569,11 +1569,11 @@ export default function CreateBlogStudioPage() {
                       value={boxOffice.openingDay || ''}
                       onChange={(e) => setBoxOffice({ ...boxOffice, openingDay: e.target.value })}
                       placeholder="e.g. ₹28.5 Cr Net"
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Worldwide Total
                     </label>
                     <input
@@ -1581,11 +1581,11 @@ export default function CreateBlogStudioPage() {
                       value={boxOffice.worldwideTotal || ''}
                       onChange={(e) => setBoxOffice({ ...boxOffice, worldwideTotal: e.target.value })}
                       placeholder="e.g. ₹185 Cr (Week 1)"
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Audience Score
                     </label>
                     <input
@@ -1593,11 +1593,11 @@ export default function CreateBlogStudioPage() {
                       value={boxOffice.audienceScore || ''}
                       onChange={(e) => setBoxOffice({ ...boxOffice, audienceScore: e.target.value })}
                       placeholder="e.g. 89% Positive"
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
+                    <label className="block text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400 mb-1.5">
                       Trade Verdict
                     </label>
                     <input
@@ -1605,7 +1605,7 @@ export default function CreateBlogStudioPage() {
                       value={boxOffice.verdict || ''}
                       onChange={(e) => setBoxOffice({ ...boxOffice, verdict: e.target.value })}
                       placeholder="e.g. Super Hit / Record Pre-Sales"
-                      className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#DC2626]"
+                      className="w-full bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                     />
                   </div>
                 </div>
@@ -1615,26 +1615,26 @@ export default function CreateBlogStudioPage() {
               {activeModule === 'episodes' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
                       Add episode-by-episode reviews for K-Dramas, C-Dramas, J-Dramas, or OTT series with optional spoiler protection.
                     </p>
                     <button
                       type="button"
                       onClick={addEpisodeRow}
-                      className="px-4 py-2 border border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-white whitespace-nowrap shrink-0"
+                      className="px-4 py-2 border border-zinc-300 dark:border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
                     >
                       + Add Episode
                     </button>
                   </div>
 
                   {episodes.length === 0 ? (
-                    <div className="bg-[#0A0A0A] border border-dashed border-white/15 p-6 text-center text-xs text-zinc-500">
+                    <div className="bg-white dark:bg-[#0A0A0A] border border-dashed border-zinc-300 dark:border-white/15 p-6 text-center text-xs text-zinc-500">
                       No episodes tracked yet.
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {episodes.map((ep, idx) => (
-                        <div key={idx} className="bg-[#0A0A0A] border border-white/10 p-4 space-y-3">
+                        <div key={idx} className="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 p-4 space-y-3">
                           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                             <input
                               type="number"
@@ -1644,28 +1644,28 @@ export default function CreateBlogStudioPage() {
                                 updateEpisodeRow(idx, 'episodeNumber', Number(e.target.value) || 1)
                               }
                               placeholder="Ep #"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={ep.title}
                               onChange={(e) => updateEpisodeRow(idx, 'title', e.target.value)}
                               placeholder="Episode Title"
-                              className="sm:col-span-2 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                              className="sm:col-span-2 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={ep.airDate || ''}
                               onChange={(e) => updateEpisodeRow(idx, 'airDate', e.target.value)}
                               placeholder="Air Date"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={ep.rating || ''}
                               onChange={(e) => updateEpisodeRow(idx, 'rating', e.target.value)}
                               placeholder="8.6 / 10"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs tabular-nums text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs tabular-nums text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                           </div>
 
@@ -1674,7 +1674,7 @@ export default function CreateBlogStudioPage() {
                             onChange={(e) => updateEpisodeRow(idx, 'summary', e.target.value)}
                             rows={2}
                             placeholder="Episode recap and review commentary..."
-                            className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                            className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                           />
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1683,19 +1683,19 @@ export default function CreateBlogStudioPage() {
                               value={ep.whatWorked || ''}
                               onChange={(e) => updateEpisodeRow(idx, 'whatWorked', e.target.value)}
                               placeholder="What worked in this episode"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                             />
                             <input
                               type="text"
                               value={ep.whatDidntWork || ''}
                               onChange={(e) => updateEpisodeRow(idx, 'whatDidntWork', e.target.value)}
                               placeholder="What felt weak or rushed"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                             />
                           </div>
 
                           <div className="flex items-center justify-between pt-1">
-                            <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                            <label className="inline-flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={Boolean(ep.spoilerWarning)}
@@ -1726,13 +1726,13 @@ export default function CreateBlogStudioPage() {
                 <div className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <label className="text-xs uppercase tracking-[0.14em] text-zinc-400">
+                      <label className="text-xs uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400">
                         Headline Rumour Status:
                       </label>
                       <select
                         value={rumourStatus}
                         onChange={(e) => setRumourStatus(e.target.value as RumourStatus | '')}
-                        className="bg-[#0A0A0A] border border-white/15 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                        className="bg-white dark:bg-[#0A0A0A] border border-zinc-300 dark:border-white/15 px-3 py-1.5 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                       >
                         <option value="">None (Standard Story)</option>
                         <option value="Confirmed">Confirmed</option>
@@ -1744,34 +1744,34 @@ export default function CreateBlogStudioPage() {
                     <button
                       type="button"
                       onClick={addRumourRow}
-                      className="px-4 py-2 border border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-white whitespace-nowrap shrink-0"
+                      className="px-4 py-2 border border-zinc-300 dark:border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
                     >
                       + Add Verification Claim
                     </button>
                   </div>
 
                   {rumoursList.length === 0 ? (
-                    <div className="bg-[#0A0A0A] border border-dashed border-white/15 p-6 text-center text-xs text-zinc-500">
+                    <div className="bg-white dark:bg-[#0A0A0A] border border-dashed border-zinc-300 dark:border-white/15 p-6 text-center text-xs text-zinc-500">
                       No individual rumour claims added yet.
                     </div>
                   ) : (
                     <div className="space-y-3">
                       {rumoursList.map((item, idx) => (
-                        <div key={idx} className="bg-[#0A0A0A] border border-white/10 p-4 space-y-3">
+                        <div key={idx} className="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 p-4 space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <input
                               type="text"
                               value={item.claim}
                               onChange={(e) => updateRumourRow(idx, 'claim', e.target.value)}
                               placeholder="Claim or industry report..."
-                              className="sm:col-span-2 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                              className="sm:col-span-2 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             />
                             <select
                               value={item.status}
                               onChange={(e) =>
                                 updateRumourRow(idx, 'status', e.target.value as RumourStatus)
                               }
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                             >
                               <option value="Confirmed">Confirmed</option>
                               <option value="Reported">Reported</option>
@@ -1783,7 +1783,7 @@ export default function CreateBlogStudioPage() {
                               value={item.verifiedAt}
                               onChange={(e) => updateRumourRow(idx, 'verifiedAt', e.target.value)}
                               placeholder="Last verified date"
-                              className="bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                              className="bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                             />
                           </div>
                           <div className="flex flex-col sm:flex-row gap-3">
@@ -1792,7 +1792,7 @@ export default function CreateBlogStudioPage() {
                               value={item.sourceNote}
                               onChange={(e) => updateRumourRow(idx, 'sourceNote', e.target.value)}
                               placeholder="Verification note & official source context..."
-                              className="flex-1 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                              className="flex-1 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                             />
                             <button
                               type="button"
@@ -1813,20 +1813,20 @@ export default function CreateBlogStudioPage() {
               {activeModule === 'watch' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
                       List theatrical windows and streaming platforms (Netflix, Prime Video, JioHotstar, Viki) with region &amp; last-verified dates.
                     </p>
                     <button
                       type="button"
                       onClick={addWatchRow}
-                      className="px-4 py-2 border border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-white whitespace-nowrap shrink-0"
+                      className="px-4 py-2 border border-zinc-300 dark:border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
                     >
                       + Add Platform
                     </button>
                   </div>
 
                   {whereToWatch.length === 0 ? (
-                    <div className="bg-[#0A0A0A] border border-dashed border-white/15 p-6 text-center text-xs text-zinc-500">
+                    <div className="bg-white dark:bg-[#0A0A0A] border border-dashed border-zinc-300 dark:border-white/15 p-6 text-center text-xs text-zinc-500">
                       No watch availability rows added yet.
                     </div>
                   ) : (
@@ -1834,35 +1834,35 @@ export default function CreateBlogStudioPage() {
                       {whereToWatch.map((item, idx) => (
                         <div
                           key={idx}
-                          className="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-[#0A0A0A] border border-white/10 p-3 items-center"
+                          className="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 p-3 items-center"
                         >
                           <input
                             type="text"
                             value={item.platform}
                             onChange={(e) => updateWatchRow(idx, 'platform', e.target.value)}
                             placeholder="Netflix / Theatres / Prime Video"
-                            className="sm:col-span-3 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DC2626]"
+                            className="sm:col-span-3 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                           />
                           <input
                             type="text"
                             value={item.region}
                             onChange={(e) => updateWatchRow(idx, 'region', e.target.value)}
                             placeholder="India / Global / US"
-                            className="sm:col-span-2 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                            className="sm:col-span-2 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                           />
                           <input
                             type="text"
                             value={item.availability}
                             onChange={(e) => updateWatchRow(idx, 'availability', e.target.value)}
                             placeholder="Streaming Now / Expected Aug 2026"
-                            className="sm:col-span-4 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-[#DC2626]"
+                            className="sm:col-span-4 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-[#DC2626]"
                           />
                           <input
                             type="text"
                             value={item.lastVerified}
                             onChange={(e) => updateWatchRow(idx, 'lastVerified', e.target.value)}
                             placeholder="Verified Date"
-                            className="sm:col-span-2 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-400 focus:outline-none focus:border-[#DC2626]"
+                            className="sm:col-span-2 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-600 dark:text-zinc-400 focus:outline-none focus:border-[#DC2626]"
                           />
                           <button
                             type="button"
@@ -1882,32 +1882,32 @@ export default function CreateBlogStudioPage() {
               {activeModule === 'faqs' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
                       Add structured reader questions about OTT release dates, post-credit scenes, or cast schedules.
                     </p>
                     <button
                       type="button"
                       onClick={addFaqRow}
-                      className="px-4 py-2 border border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-white whitespace-nowrap shrink-0"
+                      className="px-4 py-2 border border-zinc-300 dark:border-white/20 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
                     >
                       + Add FAQ
                     </button>
                   </div>
 
                   {faqs.length === 0 ? (
-                    <div className="bg-[#0A0A0A] border border-dashed border-white/15 p-6 text-center text-xs text-zinc-500">
+                    <div className="bg-white dark:bg-[#0A0A0A] border border-dashed border-zinc-300 dark:border-white/15 p-6 text-center text-xs text-zinc-500">
                       No FAQ items added yet.
                     </div>
                   ) : (
                     <div className="space-y-3">
                       {faqs.map((item, idx) => (
-                        <div key={idx} className="bg-[#0A0A0A] border border-white/10 p-4 space-y-2">
+                        <div key={idx} className="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 p-4 space-y-2">
                           <input
                             type="text"
                             value={item.question}
                             onChange={(e) => updateFaqRow(idx, 'question', e.target.value)}
                             placeholder="Question"
-                            className="w-full bg-[#141416] border border-white/10 px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-[#DC2626]"
+                            className="w-full bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs font-semibold text-zinc-950 dark:text-white focus:outline-none focus:border-[#DC2626]"
                           />
                           <div className="flex flex-col sm:flex-row gap-3">
                             <textarea
@@ -1915,7 +1915,7 @@ export default function CreateBlogStudioPage() {
                               onChange={(e) => updateFaqRow(idx, 'answer', e.target.value)}
                               rows={2}
                               placeholder="Clear, verified answer..."
-                              className="flex-1 bg-[#141416] border border-white/10 px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#DC2626]"
+                              className="flex-1 bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#DC2626]"
                             />
                             <button
                               type="button"
@@ -1934,16 +1934,16 @@ export default function CreateBlogStudioPage() {
             </section>
 
             {/* Bottom Publish Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8">
-              <div className="text-xs text-zinc-400">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-200 dark:border-white/10 pt-8">
+              <div className="text-xs text-zinc-600 dark:text-zinc-400">
                 Ready to publish? Articles appear immediately on the magazine frontpage and are accessible at{' '}
-                <span className="font-mono text-zinc-200">/blogs/{slug || 'your-story-slug'}</span>.
+                <span className="font-mono text-zinc-800 dark:text-zinc-200">/blogs/{slug || 'your-story-slug'}</span>.
               </div>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setMode('preview')}
-                  className="px-5 py-3 border border-white/20 hover:border-white text-xs uppercase tracking-[0.16em] font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+                  className="px-5 py-3 border border-zinc-300 dark:border-white/20 hover:border-white text-xs uppercase tracking-[0.16em] font-semibold text-zinc-950 dark:text-white transition-colors whitespace-nowrap shrink-0"
                 >
                   Preview Article
                 </button>

@@ -54,6 +54,11 @@ export default function PublicBlogFeed() {
 
   useEffect(() => {
     let active = true;
+    const initialCategory =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('category')
+        : null;
+
     Promise.all([
       fetch('/api/blogs')
         .then((res) => (res.ok ? res.json() : []))
@@ -62,6 +67,9 @@ export default function PublicBlogFeed() {
     ])
       .then(([apiData, firestoreBlogs]) => {
         if (!active) return;
+        if (initialCategory && CATEGORIES.some((c) => c.id === initialCategory)) {
+          setSelectedCategory(initialCategory);
+        }
         const apiList: BlogPost[] = Array.isArray(apiData)
           ? apiData
           : apiData?.data || apiData?.blogs || [];
@@ -135,18 +143,18 @@ export default function PublicBlogFeed() {
   }, [calendarFormat]);
 
   return (
-    <div className="-mx-6 -my-12 px-6 py-12 bg-[#0A0A0A] text-zinc-100 min-h-screen">
+    <div className="bg-white dark:bg-[#0A0A0A] text-zinc-900 dark:text-zinc-100 min-h-screen transition-colors">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Masthead Header */}
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-800 pb-8">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-8">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-red-500">
+            <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#DC2626] dark:text-red-500">
               Cinema · Dramas · Reviews · Industry Desk
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-zinc-50 text-balance leading-[1.05]">
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 text-balance leading-[1.05]">
               The World of Cinema, Beyond the Screen.
             </h1>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed pt-1">
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
               Multi-perspective movie reviews comparing YouTube critics with real audience verdicts, weekly K-Drama &amp; C-Drama episode trackers, box office reports, and verified industry updates.
             </p>
           </div>
@@ -155,13 +163,13 @@ export default function PublicBlogFeed() {
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 href="/admin"
-                className="px-4 py-2.5 border border-white/15 hover:border-white text-zinc-200 text-xs uppercase tracking-[0.14em] font-semibold transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 border border-zinc-300 dark:border-white/15 hover:border-zinc-950 dark:hover:border-white text-zinc-800 dark:text-zinc-200 text-xs uppercase tracking-[0.14em] font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 Admin Dashboard
               </Link>
               <Link
                 href="/blogs/create"
-                className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 bg-[#DC2626] hover:bg-red-700 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 + Create Post
               </Link>
@@ -169,13 +177,13 @@ export default function PublicBlogFeed() {
           )}
         </header>
 
-        {/* Tier 1: Lead Story + Secondary Spotlight (3-Tier Editorial Salience) */}
+        {/* Tier 1: Lead Story + Secondary Spotlight */}
         {!loading && leadStory && selectedCategory === 'all' && !searchQuery && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Dominant Lead Feature */}
+            {/* Dominant Lead Feature (image overlay stays dark gradient + crisp white ink in both themes) */}
             <Link
               href={`/blogs/${leadStory.slug}`}
-              className="lg:col-span-8 group relative rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950 min-h-[380px] md:min-h-[440px] flex flex-col justify-end"
+              className="lg:col-span-8 group relative rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 min-h-[380px] md:min-h-[440px] flex flex-col justify-end"
             >
               <div className="absolute inset-0">
                 <CinematicImage
@@ -225,29 +233,29 @@ export default function PublicBlogFeed() {
                 <Link
                   key={post._id}
                   href={`/blogs/${post.slug}`}
-                  className="group flex-1 flex flex-col justify-between p-5 rounded-xl bg-[#141416] border border-zinc-800/90 hover:border-zinc-700 transition-colors"
+                  className="group flex-1 flex flex-col justify-between p-5 rounded-xl bg-zinc-50 dark:bg-[#141416] border border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors"
                 >
                   <div className="space-y-3">
-                    <div className="w-full aspect-[16/9] rounded-lg overflow-hidden bg-zinc-900">
+                    <div className="w-full aspect-[16/9] rounded-lg overflow-hidden bg-zinc-200 dark:bg-zinc-900">
                       <CinematicImage
                         src={post.coverImage}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                       />
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-zinc-400">
-                      <span className="text-red-400 font-medium">
+                    <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                      <span className="text-[#DC2626] dark:text-red-400 font-medium">
                         {formatCategoryLabel(post.category, post.subCategory)}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{post.readTime}</span>
                     </div>
-                    <h3 className="font-serif text-xl font-semibold text-zinc-50 leading-snug group-hover:text-red-400 transition-colors line-clamp-2">
+                    <h3 className="font-serif text-xl font-semibold text-zinc-950 dark:text-zinc-50 leading-snug group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition-colors line-clamp-2">
                       {post.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-zinc-400 line-clamp-2 mt-2 leading-relaxed">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-2 leading-relaxed">
                     {post.summary}
                   </p>
                 </Link>
@@ -258,7 +266,7 @@ export default function PublicBlogFeed() {
 
         {/* Filter Bar & Search */}
         <section className="space-y-8">
-          <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center border-y border-zinc-800 py-4">
+          <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center border-y border-zinc-200 dark:border-zinc-800 py-4">
             <div className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0">
               {CATEGORIES.map((cat) => (
                 <button
@@ -267,8 +275,8 @@ export default function PublicBlogFeed() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedCategory === cat.id
-                      ? 'bg-red-600 text-white'
-                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
+                      ? 'bg-[#DC2626] text-white'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                   }`}
                 >
                   {cat.label}
@@ -283,7 +291,7 @@ export default function PublicBlogFeed() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search movies, dramas, reviews..."
                 aria-label="Search articles"
-                className="w-full px-4 py-2 text-sm bg-[#141416] border border-zinc-800 rounded-lg text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-red-500 transition-colors"
+                className="w-full px-4 py-2 text-sm bg-zinc-50 dark:bg-[#141416] border border-zinc-300 dark:border-zinc-800 rounded-lg text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#DC2626] transition-colors"
               />
             </div>
           </div>
@@ -294,20 +302,20 @@ export default function PublicBlogFeed() {
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="h-80 rounded-xl bg-zinc-900/60 border border-zinc-800 animate-pulse"
+                  className="h-80 rounded-xl bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 animate-pulse"
                 />
               ))}
             </div>
           ) : error ? (
-            <div className="p-8 rounded-xl border border-zinc-800 bg-[#141416] text-center space-y-2">
-              <p className="text-sm text-red-400">{error}</p>
+            <div className="p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141416] text-center space-y-2">
+              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
             </div>
           ) : filteredBlogs.length === 0 ? (
-            <div className="p-12 rounded-xl border border-zinc-800 bg-[#141416] text-center space-y-3">
-              <p className="font-serif text-xl text-zinc-200">
+            <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141416] text-center space-y-3">
+              <p className="font-serif text-xl text-zinc-900 dark:text-zinc-200">
                 No matching stories found.
               </p>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
                 Try switching categories, clearing &quot;{searchQuery}&quot;, or publish a new review in the studio.
               </p>
               <div className="pt-2">
@@ -317,7 +325,7 @@ export default function PublicBlogFeed() {
                     setSelectedCategory('all');
                     setSearchQuery('');
                   }}
-                  className="px-4 py-2 text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 rounded-lg transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg transition-colors cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -328,11 +336,11 @@ export default function PublicBlogFeed() {
               {filteredBlogs.map((blog) => (
                 <article
                   key={blog._id || blog.slug}
-                  className="group flex flex-col border-b border-zinc-800/80 pb-6"
+                  className="group flex flex-col border-b border-zinc-200 dark:border-zinc-800/80 pb-6"
                 >
                   <Link
                     href={`/blogs/${blog.slug}`}
-                    className="block w-full aspect-[16/10] rounded-lg overflow-hidden bg-zinc-900 border border-zinc-800/80 mb-4"
+                    className="block w-full aspect-[16/10] rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 mb-4"
                   >
                     <CinematicImage
                       src={blog.coverImage}
@@ -341,8 +349,8 @@ export default function PublicBlogFeed() {
                     />
                   </Link>
 
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-2">
-                    <span className="text-red-400 font-medium">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-2">
+                    <span className="text-[#DC2626] dark:text-red-400 font-medium">
                       {formatCategoryLabel(blog.category, blog.subCategory)}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -350,7 +358,7 @@ export default function PublicBlogFeed() {
                     {blog.rating && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-zinc-200 font-semibold tabular-nums">
+                        <span className="text-zinc-900 dark:text-zinc-200 font-semibold tabular-nums">
                           {blog.rating}
                         </span>
                       </>
@@ -358,18 +366,18 @@ export default function PublicBlogFeed() {
                     {blog.rumourStatus && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-amber-400 font-medium">
+                        <span className="text-amber-700 dark:text-amber-400 font-medium">
                           Status: {blog.rumourStatus}
                         </span>
                       </>
                     )}
                   </div>
 
-                  <h3 className="font-serif text-xl font-semibold text-zinc-50 leading-snug group-hover:text-red-400 transition-colors mb-2">
+                  <h3 className="font-serif text-xl font-semibold text-zinc-950 dark:text-zinc-50 leading-snug group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition-colors mb-2">
                     <Link href={`/blogs/${blog.slug}`}>{blog.title}</Link>
                   </h3>
 
-                  <p className="text-sm text-zinc-400 line-clamp-3 leading-relaxed flex-1">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed flex-1">
                     {blog.summary}
                   </p>
 
@@ -385,14 +393,14 @@ export default function PublicBlogFeed() {
                       {authReady && !checkingAdmin && isAdmin && (
                         <Link
                           href={`/blogs/${blog.slug}?quickEdit=1`}
-                          className="text-red-400 hover:text-red-300 font-semibold transition-colors"
+                          className="text-[#DC2626] dark:text-red-400 hover:underline font-semibold transition-colors"
                         >
                           Quick Edit
                         </Link>
                       )}
                       <Link
                         href={`/blogs/${blog.slug}`}
-                        className="text-zinc-200 group-hover:text-red-400 font-medium transition-colors"
+                        className="text-zinc-900 dark:text-zinc-200 group-hover:text-[#DC2626] dark:group-hover:text-red-400 font-medium transition-colors"
                       >
                         Read Story →
                       </Link>
@@ -405,13 +413,13 @@ export default function PublicBlogFeed() {
         </section>
 
         {/* Feature 05: Upcoming Release Calendar */}
-        <section className="space-y-6 pt-12 border-t border-zinc-800">
+        <section className="space-y-6 pt-12 border-t border-zinc-200 dark:border-zinc-800">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-red-500">
+              <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#DC2626] dark:text-red-500">
                 Release Calendar
               </p>
-              <h2 className="font-serif text-3xl font-semibold text-zinc-50 mt-1">
+              <h2 className="font-serif text-3xl font-semibold text-zinc-950 dark:text-zinc-50 mt-1">
                 Upcoming Movies &amp; Dramas
               </h2>
             </div>
@@ -424,8 +432,8 @@ export default function PublicBlogFeed() {
                   onClick={() => setCalendarFormat(fmt)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     calendarFormat === fmt
-                      ? 'bg-zinc-100 text-zinc-950'
-                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
+                      ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                   }`}
                 >
                   {fmt}
@@ -434,10 +442,10 @@ export default function PublicBlogFeed() {
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-zinc-800 rounded-xl bg-[#141416]">
+          <div className="overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-[#141416]">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-zinc-800 text-xs text-zinc-400 uppercase tracking-wider">
+                <tr className="border-b border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                   <th className="py-3.5 px-4 font-medium">Title</th>
                   <th className="py-3.5 px-4 font-medium">Format</th>
                   <th className="py-3.5 px-4 font-medium">Release Date</th>
@@ -446,37 +454,37 @@ export default function PublicBlogFeed() {
                   <th className="py-3.5 px-4 font-medium text-right">Coverage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/70">
+              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
                 {filteredCalendar.map((item) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-zinc-900/60 transition-colors"
+                    className="hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition-colors"
                   >
                     <td className="py-4 px-4">
-                      <div className="font-serif text-base font-semibold text-zinc-100">
+                      <div className="font-serif text-base font-semibold text-zinc-950 dark:text-zinc-100">
                         {item.title}
                       </div>
                       <div className="text-xs text-zinc-500 mt-0.5 line-clamp-1">
                         {item.directorOrCreator} · {item.cast}
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-xs text-zinc-300 whitespace-nowrap">
+                    <td className="py-4 px-4 text-xs text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
                       {item.format}
                     </td>
-                    <td className="py-4 px-4 text-xs text-zinc-200 tabular-nums whitespace-nowrap">
+                    <td className="py-4 px-4 text-xs text-zinc-900 dark:text-zinc-200 tabular-nums whitespace-nowrap">
                       {item.releaseDate}
                     </td>
-                    <td className="py-4 px-4 text-xs text-zinc-400 whitespace-nowrap">
+                    <td className="py-4 px-4 text-xs text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                       {item.platform}
                     </td>
                     <td className="py-4 px-4 text-xs whitespace-nowrap">
                       <span
                         className={
                           item.status === 'Confirmed'
-                            ? 'text-emerald-400 font-medium'
+                            ? 'text-emerald-700 dark:text-emerald-400 font-medium'
                             : item.status === 'Reported'
-                            ? 'text-amber-400 font-medium'
-                            : 'text-zinc-400'
+                            ? 'text-amber-700 dark:text-amber-400 font-medium'
+                            : 'text-zinc-600 dark:text-zinc-400'
                         }
                       >
                         {item.status}
@@ -486,12 +494,12 @@ export default function PublicBlogFeed() {
                       {item.linkedSlug ? (
                         <Link
                           href={`/blogs/${item.linkedSlug}`}
-                          className="text-xs font-semibold text-red-400 hover:text-red-300 transition-colors"
+                          className="text-xs font-semibold text-[#DC2626] dark:text-red-400 hover:underline transition-colors"
                         >
                           Read Dossier →
                         </Link>
                       ) : (
-                        <span className="text-xs text-zinc-600">Tracking</span>
+                        <span className="text-xs text-zinc-400 dark:text-zinc-600">Tracking</span>
                       )}
                     </td>
                   </tr>

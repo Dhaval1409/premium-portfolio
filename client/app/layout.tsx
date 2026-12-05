@@ -65,6 +65,7 @@ import { FirebaseAuthProvider } from "@/src/components/auth/FirebaseAuthProvider
 import { ErrorBoundary } from "@/src/components/auth/ErrorBoundary";
 import { ThemeProvider } from "@/src/components/layout/ThemeProvider";
 import SiteHeader from "@/src/components/layout/SiteHeader";
+import SiteFooter from "@/src/components/layout/SiteFooter";
 
 const sans = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
@@ -77,8 +78,8 @@ const serif = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Portfolio & Entertainment Magazine",
-  description: "Full-stack engineering portfolio and dark cinematic entertainment magazine with reviews, box office analysis, and drama trackers.",
+  title: "Premium Portfolio & Cinema Desk",
+  description: "Full-stack engineering portfolio and independent entertainment publication with original movie reviews, OTT guides, box office analysis, and drama trackers.",
   verification: {
     google: "e7Bzvj6difCXNpUdLwp0ctE4nnzJYPaBCWTPy-o2b-o",
   },
@@ -100,11 +101,7 @@ export default function RootLayout({
               <ErrorBoundary>{children}</ErrorBoundary>
             </main>
 
-            <footer className="border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12 bg-white dark:bg-[#0A0A0A] text-center text-xs text-zinc-500 transition-colors">
-              <div className="max-w-6xl mx-auto px-6">
-                © {new Date().getFullYear()} Premium Portfolio &amp; Cinema Desk
-              </div>
-            </footer>
+            <SiteFooter />
           </FirebaseAuthProvider>
         </ThemeProvider>
       </body>
