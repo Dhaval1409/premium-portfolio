@@ -1,6 +1,8 @@
 import { BlogPost, UpcomingRelease } from '@/src/types';
 import { EDITORIAL_LONGFORM_POSTS } from './editorialArticles';
 import { DOOMSDAY_DECEMBER_POSTS } from './doomsdayArticles';
+import { KDRAMA_100_DAYS_POSTS } from './kdrama100DaysArticles';
+import { KDRAMA_WINTER_2026_POSTS } from './kdramaWinter2026Articles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
   {
@@ -90,6 +92,8 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
   ...DOOMSDAY_DECEMBER_POSTS,
+  ...KDRAMA_100_DAYS_POSTS,
+  ...KDRAMA_WINTER_2026_POSTS,
   {
     _id: 'blog-scene-netflix-ott-review',
     title:
