@@ -22,6 +22,7 @@ export default function robots(): MetadataRoute.Robots {
           '/contact',
           '/privacy-policy',
           '/disclaimer',
+          '/feed.xml',
         ],
         disallow: ['/admin', '/admin/', '/blogs/create', '/api/'],
       },

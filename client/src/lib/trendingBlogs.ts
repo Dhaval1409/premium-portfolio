@@ -1,5 +1,6 @@
 import { BlogPost, UpcomingRelease } from '@/src/types';
 import { EDITORIAL_LONGFORM_POSTS } from './editorialArticles';
+import { DOOMSDAY_DECEMBER_POSTS } from './doomsdayArticles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
   {
@@ -88,6 +89,7 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  ...DOOMSDAY_DECEMBER_POSTS,
   {
     _id: 'blog-scene-netflix-ott-review',
     title:

@@ -11,7 +11,7 @@ interface PortfolioStore {
   messages: ContactMessage[];
 }
 
-const STORE_VERSION = 8;
+const STORE_VERSION = 9;
 
 declare global {
   var __portfolioStore: PortfolioStore | undefined;

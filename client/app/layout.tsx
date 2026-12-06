@@ -66,6 +66,7 @@ import { ErrorBoundary } from "@/src/components/auth/ErrorBoundary";
 import { ThemeProvider } from "@/src/components/layout/ThemeProvider";
 import SiteHeader from "@/src/components/layout/SiteHeader";
 import SiteFooter from "@/src/components/layout/SiteFooter";
+import { getSiteUrl } from "@/src/lib/firestorePublicServer";
 
 const sans = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
@@ -77,9 +78,70 @@ const serif = Playfair_Display({
   variable: "--font-serif" 
 });
 
+const SITE_URL = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Premium Portfolio & Cinema Desk",
-  description: "Full-stack engineering portfolio and independent entertainment publication with original movie reviews, OTT guides, box office analysis, and drama trackers.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Cinema Desk & Portfolio – Movie Reviews, OTT Guides & Box Office",
+    template: "%s | Cinema Desk",
+  },
+  description:
+    "Original movie reviews, OTT streaming guides, box office breakdowns, K-Drama trackers, and full-stack web engineering projects.",
+  keywords: [
+    "movie reviews",
+    "OTT streaming guide",
+    "box office collection",
+    "Bollywood movie reviews",
+    "Hollywood movie news",
+    "K-Drama episode tracker",
+    "C-Drama watch guide",
+    "trailer breakdown",
+  ],
+  authors: [{ name: "Cinema Desk Editorial" }],
+  creator: "Cinema Desk Editorial",
+  publisher: "Premium Portfolio & Cinema Desk",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: SITE_URL,
+    types: {
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "Premium Portfolio & Cinema Desk",
+    title: "Cinema Desk & Portfolio – Movie Reviews, OTT Guides & Box Office",
+    description:
+      "Original movie reviews, OTT streaming guides, box office breakdowns, K-Drama trackers, and full-stack engineering projects.",
+    images: [
+      {
+        url: `${SITE_URL}/images/hero-cinema.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Premium Portfolio & Cinema Desk",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cinema Desk & Portfolio – Movie Reviews, OTT Guides & Box Office",
+    description:
+      "Original movie reviews, OTT streaming guides, box office breakdowns, and K-Drama trackers.",
+    images: [`${SITE_URL}/images/hero-cinema.jpg`],
+  },
   verification: {
     google: "e7Bzvj6difCXNpUdLwp0ctE4nnzJYPaBCWTPy-o2b-o",
   },
@@ -90,9 +152,38 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "Premium Portfolio & Cinema Desk",
+        description:
+          "Independent movie reviews, OTT guides, box office analysis, Asian drama trackers, and full-stack engineering projects.",
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Premium Portfolio & Cinema Desk",
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/hero-cinema.jpg`,
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <body className={`${sans.variable} ${serif.variable} font-sans bg-white text-zinc-950 dark:bg-[#0A0A0A] dark:text-zinc-50 antialiased min-h-screen flex flex-col transition-colors duration-200`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
         <ThemeProvider>
           <FirebaseAuthProvider>
             <SiteHeader />

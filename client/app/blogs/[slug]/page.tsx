@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description =
     firestoreMeta?.summary ||
     staticBlog?.summary ||
-    'Read multi-perspective movie reviews, K-drama trackers, and viral entertainment breakdowns.';
+    'Read original movie reviews, OTT streaming guides, K-drama trackers, and box office breakdowns.';
   const coverImage = toAbsoluteImageUrl(
     firestoreMeta?.coverImage || staticBlog?.coverImage || '/images/hero-cinema.jpg',
     baseUrl
@@ -41,20 +41,37 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : staticBlog?.tags || [];
 
   return {
-    title: `${title} | Cinema Desk`,
+    title,
     description,
     keywords,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       type: 'article',
       url: canonicalUrl,
+      siteName: 'Premium Portfolio & Cinema Desk',
       title,
       description,
-      images: [{ url: coverImage, alt: title }],
+      images: [{ url: coverImage, width: 1200, height: 675, alt: title }],
       publishedTime: firestoreMeta?.publishedAt || staticBlog?.publishedAt,
-      modifiedTime: firestoreMeta?.updatedAt || staticBlog?.updatedAt,
+      modifiedTime:
+        firestoreMeta?.updatedAt ||
+        staticBlog?.updatedAt ||
+        staticBlog?.publishedAt,
+      section: staticBlog?.subCategory || staticBlog?.category || 'Cinema',
+      tags: keywords,
     },
     twitter: {
       card: 'summary_large_image',
@@ -79,21 +96,93 @@ export default async function SingleArticleReader({ params }: PageProps) {
     firestoreMeta?.coverImage || initialBlog?.coverImage || '/images/hero-cinema.jpg',
     baseUrl
   );
-  const jsonLd = seoTitle
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: seoTitle,
-        description: seoSummary,
-        image: [seoImage],
-        datePublished: firestoreMeta?.publishedAt || initialBlog?.publishedAt,
-        dateModified:
-          firestoreMeta?.updatedAt ||
-          initialBlog?.updatedAt ||
-          initialBlog?.publishedAt,
-        mainEntityOfPage: `${baseUrl}/blogs/${resolvedParams.slug}`,
-      }
-    : null;
+  const canonicalUrl = `${baseUrl}/blogs/${resolvedParams.slug}`;
+
+  const schemaGraph: Record<string, unknown>[] = [];
+
+  if (seoTitle) {
+    schemaGraph.push({
+      '@type': 'BlogPosting',
+      '@id': `${canonicalUrl}#article`,
+      headline: seoTitle,
+      description: seoSummary,
+      image: [seoImage],
+      datePublished: firestoreMeta?.publishedAt || initialBlog?.publishedAt,
+      dateModified:
+        firestoreMeta?.updatedAt ||
+        initialBlog?.updatedAt ||
+        initialBlog?.publishedAt,
+      articleSection: initialBlog?.subCategory || initialBlog?.category || 'Cinema',
+      keywords: (firestoreMeta?.tags?.length ? firestoreMeta.tags : initialBlog?.tags || []).join(
+        ', '
+      ),
+      inLanguage: 'en-US',
+      author: {
+        '@type': 'Organization',
+        name: 'Cinema Desk Editorial',
+        url: `${baseUrl}/about`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Premium Portfolio & Cinema Desk',
+        url: baseUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${baseUrl}/images/hero-cinema.jpg`,
+        },
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+    });
+
+    schemaGraph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: baseUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: `${baseUrl}/blogs`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: seoTitle,
+          item: canonicalUrl,
+        },
+      ],
+    });
+  }
+
+  if (initialBlog?.faqs && initialBlog.faqs.length > 0) {
+    schemaGraph.push({
+      '@type': 'FAQPage',
+      mainEntity: initialBlog.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  const jsonLd =
+    schemaGraph.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': schemaGraph,
+        }
+      : null;
 
   return (
     <>
