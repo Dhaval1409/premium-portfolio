@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       type: 'article',
       url: canonicalUrl,
-      siteName: 'Premium Portfolio & Cinema Desk',
+      siteName: 'Cinema Desk',
       title,
       description,
       images: [{ url: coverImage, width: 1200, height: 675, alt: title }],
@@ -124,11 +124,13 @@ export default async function SingleArticleReader({ params }: PageProps) {
       },
       publisher: {
         '@type': 'Organization',
-        name: 'Premium Portfolio & Cinema Desk',
-        url: baseUrl,
+        name: 'Cinema Desk',
+        url: `${baseUrl}/`,
         logo: {
           '@type': 'ImageObject',
-          url: `${baseUrl}/images/hero-cinema.jpg`,
+          url: `${baseUrl}/icons/icon-512.png`,
+          width: 512,
+          height: 512,
         },
       },
       mainEntityOfPage: {

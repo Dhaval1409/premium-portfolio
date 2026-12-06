@@ -82,13 +82,15 @@ const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: "Cinema Desk",
   title: {
-    default: "Cinema Desk & Portfolio – Movie Reviews, OTT Guides & Box Office",
+    default: "Cinema Desk – Movie Reviews, OTT Guides & Box Office",
     template: "%s | Cinema Desk",
   },
   description:
     "Original movie reviews, OTT streaming guides, box office breakdowns, K-Drama trackers, and full-stack web engineering projects.",
   keywords: [
+    "Cinema Desk",
     "movie reviews",
     "OTT streaming guide",
     "box office collection",
@@ -99,8 +101,18 @@ export const metadata: Metadata = {
     "trailer breakdown",
   ],
   authors: [{ name: "Cinema Desk Editorial" }],
-  creator: "Cinema Desk Editorial",
-  publisher: "Premium Portfolio & Cinema Desk",
+  creator: "Cinema Desk",
+  publisher: "Cinema Desk",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -122,8 +134,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Premium Portfolio & Cinema Desk",
-    title: "Cinema Desk & Portfolio – Movie Reviews, OTT Guides & Box Office",
+    siteName: "Cinema Desk",
+    title: "Cinema Desk – Movie Reviews, OTT Guides & Box Office",
     description:
       "Original movie reviews, OTT streaming guides, box office breakdowns, K-Drama trackers, and full-stack engineering projects.",
     images: [
@@ -131,13 +143,13 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/hero-cinema.jpg`,
         width: 1200,
         height: 630,
-        alt: "Premium Portfolio & Cinema Desk",
+        alt: "Cinema Desk – Movie Reviews, OTT Guides & Box Office",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cinema Desk & Portfolio – Movie Reviews, OTT Guides & Box Office",
+    title: "Cinema Desk – Movie Reviews, OTT Guides & Box Office",
     description:
       "Original movie reviews, OTT streaming guides, box office breakdowns, and K-Drama trackers.",
     images: [`${SITE_URL}/images/hero-cinema.jpg`],
@@ -158,20 +170,26 @@ export default function RootLayout({
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "Premium Portfolio & Cinema Desk",
+        url: `${SITE_URL}/`,
+        name: "Cinema Desk",
+        alternateName: ["Cinema Desk India", "Cinema Desk Reviews"],
         description:
           "Independent movie reviews, OTT guides, box office analysis, Asian drama trackers, and full-stack engineering projects.",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
         inLanguage: "en-US",
       },
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        name: "Premium Portfolio & Cinema Desk",
-        url: SITE_URL,
+        name: "Cinema Desk",
+        url: `${SITE_URL}/`,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/images/hero-cinema.jpg`,
+          url: `${SITE_URL}/icons/icon-512.png`,
+          width: 512,
+          height: 512,
         },
       },
     ],

@@ -12,9 +12,12 @@ export default function SiteFooter() {
           <div className="md:col-span-5 space-y-3">
             <Link
               href="/"
-              className="font-serif text-xl font-bold tracking-tight text-zinc-950 dark:text-white inline-block"
+              className="inline-flex items-center gap-2.5 font-serif text-xl font-bold tracking-tight text-zinc-950 dark:text-white"
             >
-              Portfolio &amp; Cinema Desk
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-zinc-950 dark:bg-[#0A0A0A] border-2 border-[#DC2626] text-white text-xs font-serif font-bold tracking-tighter">
+                CD
+              </span>
+              <span>Cinema Desk</span>
             </Link>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-md">
               An independent full-stack engineering portfolio and cinema publication delivering
@@ -118,7 +121,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© {year} Premium Portfolio &amp; Cinema Desk. All rights reserved.</p>
+          <p>© {year} Cinema Desk. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/about" className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">
               About

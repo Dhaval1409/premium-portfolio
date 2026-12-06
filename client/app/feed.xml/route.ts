@@ -69,7 +69,7 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Premium Portfolio &amp; Cinema Desk</title>
+    <title>Cinema Desk</title>
     <link>${escapeXml(baseUrl)}</link>
     <description>Original movie reviews, OTT streaming guides, box office breakdowns, and K-Drama trackers.</description>
     <language>en-us</language>

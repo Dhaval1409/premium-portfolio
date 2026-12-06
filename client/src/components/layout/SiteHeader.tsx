@@ -50,9 +50,12 @@ export default function SiteHeader() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-serif text-xl font-bold tracking-tight text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 font-serif text-xl font-bold tracking-tight text-zinc-950 dark:text-white whitespace-nowrap shrink-0"
         >
-          Portfolio
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-zinc-950 dark:bg-[#0A0A0A] border-2 border-[#DC2626] text-white text-xs font-serif font-bold tracking-tighter">
+            CD
+          </span>
+          <span>Cinema Desk</span>
         </Link>
 
         <nav className="flex items-center gap-4 sm:gap-6 text-sm font-medium overflow-x-auto">
