@@ -1,5 +1,8 @@
 {
   "name": "Premium Portfolio & Blog",
   "description": "A digital space showcasing high-end engineering, full-stack projects, and deep-dive technical and cultural blog articles.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

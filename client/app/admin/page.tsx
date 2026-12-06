@@ -20,8 +20,9 @@ import {
   deleteBlogChatMessage,
 } from '@/src/lib/firestoreData';
 import CinematicImage from '@/src/components/blog/CinematicImage';
+import AutoBlogStudio from '@/src/components/admin/AutoBlogStudio';
 
-type AdminTab = 'blogs' | 'projects' | 'chats' | 'messages' | 'access';
+type AdminTab = 'autoblog' | 'blogs' | 'projects' | 'chats' | 'messages' | 'access';
 
 const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -88,6 +89,7 @@ export default function AdminDashboardPage() {
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get('tab');
     if (
+      tabParam === 'autoblog' ||
       tabParam === 'blogs' ||
       tabParam === 'projects' ||
       tabParam === 'chats' ||
@@ -486,11 +488,18 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('autoblog')}
+            className="px-5 py-3 bg-[#DC2626] hover:bg-red-700 text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            AI Trend &amp; Auto-Blog
+          </button>
           <Link
             href="/blogs/create"
-            className="px-5 py-3 bg-[#DC2626] hover:bg-red-700 text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-3 border border-zinc-300 dark:border-white/15 hover:border-[#DC2626] text-zinc-900 dark:text-zinc-100 text-xs uppercase tracking-[0.16em] font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            + Create Post
+            + Manual Post
           </Link>
           <button
             type="button"
@@ -596,6 +605,7 @@ export default function AdminDashboardPage() {
       {/* Underline Navigation Tabs */}
       <div className="flex items-center gap-6 overflow-x-auto border-b border-zinc-200 dark:border-white/10 pb-3">
         {[
+          { id: 'autoblog', label: 'AI Auto-Blog Studio' },
           { id: 'blogs', label: `Blog Posts (${blogs.length})` },
           { id: 'projects', label: `Projects (${projects.length})` },
           { id: 'chats', label: `Reader Chat (${chats.length})` },
@@ -619,6 +629,15 @@ export default function AdminDashboardPage() {
           </button>
         ))}
       </div>
+
+      {/* TAB 0: AI AUTO-BLOG STUDIO */}
+      {activeTab === 'autoblog' && (
+        <AutoBlogStudio
+          user={user}
+          existingBlogs={blogs}
+          onBlogSaved={loadDashboardData}
+        />
+      )}
 
       {/* TAB 1: BLOG POSTS */}
       {activeTab === 'blogs' && (
