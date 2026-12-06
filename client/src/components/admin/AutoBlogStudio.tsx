@@ -72,6 +72,7 @@ export default function AutoBlogStudio({
     status: 'published' | 'draft';
   } | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [quotaNotice, setQuotaNotice] = useState<string | null>(null);
 
   const existingTitles = useMemo(() => {
     const all = [
@@ -92,6 +93,7 @@ export default function AutoBlogStudio({
   const handleScanTrends = async () => {
     setScanning(true);
     setErrorMessage(null);
+    setQuotaNotice(null);
     setPublishedResult(null);
 
     try {
@@ -116,6 +118,9 @@ export default function AutoBlogStudio({
 
       setTopics(Array.isArray(data.topics) ? data.topics : []);
       setTrendSources(Array.isArray(data.groundingSources) ? data.groundingSources : []);
+      if (typeof data.quotaNotice === 'string' && data.quotaNotice.trim()) {
+        setQuotaNotice(data.quotaNotice);
+      }
     } catch (err: unknown) {
       setErrorMessage(
         err instanceof Error ? err.message : 'Failed to discover live trending topics.'
@@ -339,7 +344,20 @@ export default function AutoBlogStudio({
         </div>
       </section>
 
-      {/* Error & Published Feedback Banners */}
+      {/* Error, Quota & Published Feedback Banners */}
+      {quotaNotice && (
+        <div className="border border-amber-500/40 bg-amber-50 dark:bg-amber-950/25 px-5 py-4 text-sm text-amber-800 dark:text-amber-200 flex items-start justify-between gap-4">
+          <span className="leading-relaxed">{quotaNotice}</span>
+          <button
+            type="button"
+            onClick={() => setQuotaNotice(null)}
+            className="text-xs uppercase tracking-wider shrink-0 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {errorMessage && (
         <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/30 px-5 py-4 text-sm text-red-700 dark:text-red-200 flex items-start justify-between gap-4">
           <span className="leading-relaxed">{errorMessage}</span>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   discoverTrendingTopics,
+  GeminiApiError,
   generateSeoBlogDraft,
   TrendNiche,
   verifyAdminFirebaseToken,
@@ -97,6 +98,9 @@ export async function POST(request: NextRequest) {
     );
   } catch (error: unknown) {
     console.error('AI Auto-Blog API error:', error);
+    if (error instanceof GeminiApiError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     const message =
       error instanceof Error
         ? error.message
