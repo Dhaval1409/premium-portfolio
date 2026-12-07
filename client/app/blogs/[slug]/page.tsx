@@ -1,11 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getBlogBySlug } from '@/src/lib/store';
+import { notFound } from 'next/navigation';
+import { getBlogBySlug, listBlogs } from '@/src/lib/store';
 import {
-  fetchBlogSeoMetaFromFirestoreServer,
+  fetchFullBlogBySlugFromFirestoreServer,
   getSiteUrl,
 } from '@/src/lib/firestorePublicServer';
-import SingleArticleClient from '@/src/components/blog/SingleArticleClient';
+import SingleArticleClient, {
+  RecommendedArticleLink,
+} from '@/src/components/blog/SingleArticleClient';
+import { BlogPost } from '@/src/types';
 
 export const revalidate = 0;
 
@@ -18,27 +22,72 @@ function toAbsoluteImageUrl(imagePath: string, baseUrl: string): string {
   return `${baseUrl}${imagePath.startsWith('/') ? imagePath : `/${imagePath}`}`;
 }
 
+function buildRecommendedArticles(
+  currentBlog: BlogPost,
+  allBlogs: BlogPost[]
+): RecommendedArticleLink[] {
+  const bySlug = new Map(allBlogs.map((b) => [b.slug, b]));
+  const picked: RecommendedArticleLink[] = [];
+  const seen = new Set<string>([currentBlog.slug]);
+
+  const addBlog = (post: BlogPost | undefined) => {
+    if (!post || seen.has(post.slug)) return;
+    seen.add(post.slug);
+    picked.push({
+      slug: post.slug,
+      title: post.title,
+      label: post.subCategory || post.category,
+      readTime: post.readTime || '6 min read',
+    });
+  };
+
+  // 1. Editorial relatedSlugs first
+  for (const relSlug of currentBlog.relatedSlugs || []) {
+    addBlog(bySlug.get(relSlug));
+  }
+
+  // 2. Same-category articles next
+  for (const candidate of allBlogs) {
+    if (picked.length >= 4) break;
+    if (candidate.category === currentBlog.category) {
+      addBlog(candidate);
+    }
+  }
+
+  // 3. Deterministic circular neighbors so EVERY article in the archive gets balanced inbound links
+  const currentIdx = allBlogs.findIndex((b) => b.slug === currentBlog.slug);
+  const startIdx = currentIdx >= 0 ? currentIdx : 0;
+  for (let step = 1; step <= allBlogs.length && picked.length < 6; step++) {
+    const nextPost = allBlogs[(startIdx + step) % allBlogs.length];
+    addBlog(nextPost);
+  }
+
+  return picked.slice(0, 6);
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const baseUrl = getSiteUrl();
-  const [staticBlog, firestoreMeta] = await Promise.all([
+  const [staticBlog, firestoreBlog] = await Promise.all([
     Promise.resolve(getBlogBySlug(slug)),
-    fetchBlogSeoMetaFromFirestoreServer(slug),
+    fetchFullBlogBySlugFromFirestoreServer(slug),
   ]);
 
-  const title = firestoreMeta?.title || staticBlog?.title || 'Editorial Feature';
+  const blog = firestoreBlog || staticBlog;
+  if (!blog) {
+    return {
+      title: 'Article Not Found',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = blog.title;
   const description =
-    firestoreMeta?.summary ||
-    staticBlog?.summary ||
-    'Read original movie reviews, OTT streaming guides, K-drama trackers, and box office breakdowns.';
-  const coverImage = toAbsoluteImageUrl(
-    firestoreMeta?.coverImage || staticBlog?.coverImage || '/images/hero-cinema.jpg',
-    baseUrl
-  );
+    blog.summary ||
+    'Read original movie reviews, OTT streaming guides, K-drama trackers, and box office breakdowns on Cinema Desk.';
+  const coverImage = toAbsoluteImageUrl(blog.coverImage || '/images/hero-cinema.jpg', baseUrl);
   const canonicalUrl = `${baseUrl}/blogs/${slug}`;
-  const keywords = firestoreMeta?.tags?.length
-    ? firestoreMeta.tags
-    : staticBlog?.tags || [];
+  const keywords = blog.tags || [];
 
   return {
     title,
@@ -65,12 +114,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       images: [{ url: coverImage, width: 1200, height: 675, alt: title }],
-      publishedTime: firestoreMeta?.publishedAt || staticBlog?.publishedAt,
-      modifiedTime:
-        firestoreMeta?.updatedAt ||
-        staticBlog?.updatedAt ||
-        staticBlog?.publishedAt,
-      section: staticBlog?.subCategory || staticBlog?.category || 'Cinema',
+      publishedTime: blog.publishedAt,
+      modifiedTime: blog.updatedAt || blog.publishedAt,
+      section: blog.subCategory || blog.category || 'Cinema',
       tags: keywords,
     },
     twitter: {
@@ -85,37 +131,47 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SingleArticleReader({ params }: PageProps) {
   const resolvedParams = await params;
   const baseUrl = getSiteUrl();
-  const [initialBlog, firestoreMeta] = await Promise.all([
+  const [staticBlog, firestoreBlog] = await Promise.all([
     Promise.resolve(getBlogBySlug(resolvedParams.slug) || null),
-    fetchBlogSeoMetaFromFirestoreServer(resolvedParams.slug),
+    fetchFullBlogBySlugFromFirestoreServer(resolvedParams.slug),
   ]);
 
-  const seoTitle = firestoreMeta?.title || initialBlog?.title;
-  const seoSummary = firestoreMeta?.summary || initialBlog?.summary;
+  const initialBlog: BlogPost | null = firestoreBlog
+    ? {
+        ...(staticBlog || {}),
+        ...firestoreBlog,
+        contentBlocks: firestoreBlog.contentBlocks ?? staticBlog?.contentBlocks,
+      }
+    : staticBlog;
+
+  if (!initialBlog) {
+    notFound();
+  }
+
+  const allBlogs = listBlogs();
+  const recommendedArticles = buildRecommendedArticles(initialBlog, allBlogs);
+
+  const seoTitle = initialBlog.title;
+  const seoSummary = initialBlog.summary;
   const seoImage = toAbsoluteImageUrl(
-    firestoreMeta?.coverImage || initialBlog?.coverImage || '/images/hero-cinema.jpg',
+    initialBlog.coverImage || '/images/hero-cinema.jpg',
     baseUrl
   );
   const canonicalUrl = `${baseUrl}/blogs/${resolvedParams.slug}`;
+  const wordCount = initialBlog.content.split(/\s+/).filter(Boolean).length;
 
-  const schemaGraph: Record<string, unknown>[] = [];
-
-  if (seoTitle) {
-    schemaGraph.push({
+  const schemaGraph: Record<string, unknown>[] = [
+    {
       '@type': 'BlogPosting',
       '@id': `${canonicalUrl}#article`,
       headline: seoTitle,
       description: seoSummary,
       image: [seoImage],
-      datePublished: firestoreMeta?.publishedAt || initialBlog?.publishedAt,
-      dateModified:
-        firestoreMeta?.updatedAt ||
-        initialBlog?.updatedAt ||
-        initialBlog?.publishedAt,
-      articleSection: initialBlog?.subCategory || initialBlog?.category || 'Cinema',
-      keywords: (firestoreMeta?.tags?.length ? firestoreMeta.tags : initialBlog?.tags || []).join(
-        ', '
-      ),
+      datePublished: initialBlog.publishedAt,
+      dateModified: initialBlog.updatedAt || initialBlog.publishedAt,
+      wordCount,
+      articleSection: initialBlog.subCategory || initialBlog.category || 'Cinema',
+      keywords: (initialBlog.tags || []).join(', '),
       inLanguage: 'en-US',
       author: {
         '@type': 'Organization',
@@ -137,16 +193,15 @@ export default async function SingleArticleReader({ params }: PageProps) {
         '@type': 'WebPage',
         '@id': canonicalUrl,
       },
-    });
-
-    schemaGraph.push({
+    },
+    {
       '@type': 'BreadcrumbList',
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: baseUrl,
+          item: `${baseUrl}/`,
         },
         {
           '@type': 'ListItem',
@@ -161,10 +216,10 @@ export default async function SingleArticleReader({ params }: PageProps) {
           item: canonicalUrl,
         },
       ],
-    });
-  }
+    },
+  ];
 
-  if (initialBlog?.faqs && initialBlog.faqs.length > 0) {
+  if (initialBlog.faqs && initialBlog.faqs.length > 0) {
     schemaGraph.push({
       '@type': 'FAQPage',
       mainEntity: initialBlog.faqs.map((faq) => ({
@@ -178,23 +233,22 @@ export default async function SingleArticleReader({ params }: PageProps) {
     });
   }
 
-  const jsonLd =
-    schemaGraph.length > 0
-      ? {
-          '@context': 'https://schema.org',
-          '@graph': schemaGraph,
-        }
-      : null;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': schemaGraph,
+  };
 
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
-      <SingleArticleClient slug={resolvedParams.slug} initialBlog={initialBlog} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SingleArticleClient
+        slug={resolvedParams.slug}
+        initialBlog={initialBlog}
+        recommendedArticles={recommendedArticles}
+      />
     </>
   );
 }

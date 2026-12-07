@@ -3,8 +3,21 @@ import { EDITORIAL_LONGFORM_POSTS } from './editorialArticles';
 import { DOOMSDAY_DECEMBER_POSTS } from './doomsdayArticles';
 import { KDRAMA_100_DAYS_POSTS } from './kdrama100DaysArticles';
 import { KDRAMA_WINTER_2026_POSTS } from './kdramaWinter2026Articles';
+import { DECEMBER_7_TRENDING_POSTS } from './december7TrendingArticles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
+  {
+    id: 'rel-00a',
+    title: 'Tantara (22-Episode Period Epic)',
+    format: 'K-Drama',
+    releaseDate: 'Dec 11, 2026',
+    month: 'December 2026',
+    directorOrCreator: 'Netflix Korea Prestige Unit',
+    cast: 'Song Hye-kyo, Gong Yoo',
+    platform: 'Netflix Global',
+    status: 'Confirmed',
+    linkedSlug: 'tantara-netflix-sacred-jewel-prime-video-december-2026-kdrama-guide',
+  },
   {
     id: 'rel-01',
     title: 'Avengers: Doomsday',
@@ -16,6 +29,18 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
     platform: 'Theatres / IMAX 3D',
     status: 'Confirmed',
     linkedSlug: 'avengers-doomsday-advance-booking-collection-reaction',
+  },
+  {
+    id: 'rel-01a',
+    title: 'King',
+    format: 'Bollywood',
+    releaseDate: 'Dec 24, 2026',
+    month: 'December 2026',
+    directorOrCreator: 'Siddharth Anand',
+    cast: 'Shah Rukh Khan, Suhana Khan, Deepika Padukone, Abhishek Bachchan',
+    platform: 'Theatres Worldwide',
+    status: 'Confirmed',
+    linkedSlug: 'king-2026-shah-rukh-khan-christmas-release-cast-budget-box-office-preview',
   },
   {
     id: 'rel-01b',
@@ -91,6 +116,7 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  ...DECEMBER_7_TRENDING_POSTS,
   ...DOOMSDAY_DECEMBER_POSTS,
   ...KDRAMA_100_DAYS_POSTS,
   ...KDRAMA_WINTER_2026_POSTS,

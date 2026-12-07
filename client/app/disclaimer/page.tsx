@@ -1,10 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getSiteUrl } from '@/src/lib/firestorePublicServer';
+
+const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Disclaimer & Terms of Use | Premium Portfolio & Cinema Desk',
+  title: 'Disclaimer & Terms of Use',
   description:
-    'Editorial disclaimer, strict anti-piracy policy, copyright/DMCA notice procedure, affiliate disclosure, and terms of use for Premium Portfolio & Cinema Desk.',
+    'Editorial disclaimer, strict anti-piracy policy, copyright/DMCA notice procedure, affiliate disclosure, and terms of use for Cinema Desk.',
+  alternates: {
+    canonical: `${SITE_URL}/disclaimer`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/disclaimer`,
+    title: 'Disclaimer & Terms of Use | Cinema Desk',
+    description:
+      'Editorial disclaimer, zero-piracy policy, copyright notice procedure, and terms of use for Cinema Desk.',
+  },
 };
 
 export default function DisclaimerPage() {

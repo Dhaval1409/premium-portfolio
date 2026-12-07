@@ -1,10 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getSiteUrl } from '@/src/lib/firestorePublicServer';
+
+const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'About Us | Premium Portfolio & Cinema Desk',
+  title: 'About Us',
   description:
-    'Learn about the independent editorial team, review methodology, engineering background, and strict zero-piracy standards behind Premium Portfolio & Cinema Desk.',
+    'Learn about the independent editorial team, review methodology, full-stack engineering background, and strict zero-piracy standards behind Cinema Desk.',
+  alternates: {
+    canonical: `${SITE_URL}/about`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/about`,
+    title: 'About Us | Cinema Desk',
+    description:
+      'Meet the editorial and full-stack engineering desk behind Cinema Desk movie reviews, OTT guides, and projects.',
+  },
 };
 
 export default function AboutPage() {

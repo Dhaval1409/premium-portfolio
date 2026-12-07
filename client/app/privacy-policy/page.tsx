@@ -1,10 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getSiteUrl } from '@/src/lib/firestorePublicServer';
+
+const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Premium Portfolio & Cinema Desk',
+  title: 'Privacy Policy',
   description:
-    'Privacy Policy explaining how Premium Portfolio & Cinema Desk handles visitor information, cookies, Google AdSense advertising cookies, Firebase authentication, and user privacy rights.',
+    'Privacy Policy explaining how Cinema Desk handles visitor information, cookies, Google AdSense advertising cookies, Firebase authentication, and user privacy rights.',
+  alternates: {
+    canonical: `${SITE_URL}/privacy-policy`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/privacy-policy`,
+    title: 'Privacy Policy | Cinema Desk',
+    description:
+      'How Cinema Desk handles visitor information, cookies, advertising preferences, and privacy rights.',
+  },
 };
 
 export default function PrivacyPolicyPage() {

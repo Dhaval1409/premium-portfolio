@@ -3,10 +3,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { BlogPost } from '@/src/types';
-import { UPCOMING_RELEASES } from '@/src/lib/trendingBlogs';
+import { TRENDING_BLOG_POSTS, UPCOMING_RELEASES } from '@/src/lib/trendingBlogs';
 import CinematicImage from '@/src/components/blog/CinematicImage';
 import { useFirebaseAuth } from '@/src/components/auth/FirebaseAuthProvider';
 import { fetchPublishedBlogsFromFirestore } from '@/src/lib/firestoreData';
+
+const INITIAL_PUBLISHED_BLOGS: BlogPost[] = TRENDING_BLOG_POSTS.filter(
+  (b) => b.status === 'published'
+).sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 const CATEGORIES = [
   { id: 'all', label: 'All Stories' },
@@ -45,11 +49,11 @@ function formatCategoryLabel(category: string, subCategory?: string): string {
 
 export default function PublicBlogFeed() {
   const { isAdmin, authReady, checkingAdmin } = useFirebaseAuth();
-  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [blogs, setBlogs] = useState<BlogPost[]>(INITIAL_PUBLISHED_BLOGS);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [calendarFormat, setCalendarFormat] = useState('All');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {

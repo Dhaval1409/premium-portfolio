@@ -42,12 +42,21 @@ function extractYouTubeVideoId(url?: string): string | null {
   return null;
 }
 
+export interface RecommendedArticleLink {
+  slug: string;
+  title: string;
+  label: string;
+  readTime: string;
+}
+
 export default function SingleArticleClient({
   slug,
   initialBlog,
+  recommendedArticles = [],
 }: {
   slug: string;
   initialBlog: BlogPost | null;
+  recommendedArticles?: RecommendedArticleLink[];
 }) {
   const [blog, setBlog] = useState<BlogPost | null>(initialBlog);
   const [loading, setLoading] = useState(!initialBlog);
@@ -732,34 +741,58 @@ export default function SingleArticleClient({
           </div>
         )}
 
-        {/* Related Articles */}
-        {blog.relatedSlugs && blog.relatedSlugs.length > 0 && (
+        {/* Related Articles (Guaranteed SSR Internal Cross-Linking) */}
+        {(recommendedArticles.length > 0 || (blog.relatedSlugs && blog.relatedSlugs.length > 0)) && (
           <section className="pt-10 border-t border-zinc-200 dark:border-zinc-800 space-y-6">
             <div className="flex items-end justify-between">
               <h2 className="font-serif text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
-                Explore Further
+                Explore Further on Cinema Desk
               </h2>
-              <span className="text-xs text-zinc-500">Recommended Reads</span>
+              <Link
+                href="/blogs"
+                className="text-xs uppercase tracking-[0.14em] font-semibold text-[#DC2626] hover:underline"
+              >
+                All Reviews →
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {blog.relatedSlugs.map((relSlug) => (
-                <Link
-                  key={relSlug}
-                  href={`/blogs/${relSlug}`}
-                  className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141416] hover:border-[#DC2626]/60 transition-colors space-y-2"
-                >
-                  <span className="block text-xs text-[#DC2626] dark:text-red-400 font-medium">
-                    Next Feature
-                  </span>
-                  <span className="block font-serif text-lg font-semibold text-zinc-950 dark:text-zinc-100 group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition-colors leading-snug">
-                    {relSlug
-                      .split('-')
-                      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                      .join(' ')}
-                  </span>
-                </Link>
-              ))}
+              {recommendedArticles.length > 0
+                ? recommendedArticles.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/blogs/${rel.slug}`}
+                      className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141416] hover:border-[#DC2626]/60 transition-colors space-y-2"
+                    >
+                      <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+                        <span className="text-[#DC2626] dark:text-red-400 font-semibold">
+                          {rel.label}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{rel.readTime}</span>
+                      </div>
+                      <span className="block font-serif text-lg font-semibold text-zinc-950 dark:text-zinc-100 group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition-colors leading-snug">
+                        {rel.title}
+                      </span>
+                    </Link>
+                  ))
+                : blog.relatedSlugs?.map((relSlug) => (
+                    <Link
+                      key={relSlug}
+                      href={`/blogs/${relSlug}`}
+                      className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141416] hover:border-[#DC2626]/60 transition-colors space-y-2"
+                    >
+                      <span className="block text-xs text-[#DC2626] dark:text-red-400 font-medium">
+                        Next Feature
+                      </span>
+                      <span className="block font-serif text-lg font-semibold text-zinc-950 dark:text-zinc-100 group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition-colors leading-snug">
+                        {relSlug
+                          .split('-')
+                          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                          .join(' ')}
+                      </span>
+                    </Link>
+                  ))}
             </div>
           </section>
         )}

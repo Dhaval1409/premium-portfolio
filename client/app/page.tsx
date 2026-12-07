@@ -1,12 +1,24 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import FeaturedProjectsSection from '@/src/components/portfolio/FeaturedProjectsSection';
 import { listBlogs } from '@/src/lib/store';
+import { getSiteUrl } from '@/src/lib/firestorePublicServer';
 
 export const revalidate = 0;
 
+const SITE_URL = getSiteUrl();
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+};
+
 export default function HomePage() {
-  const latestBlogs = listBlogs().slice(0, 6);
+  const allBlogs = listBlogs();
+  const latestBlogs = allBlogs.slice(0, 9);
+  const archiveBlogs = allBlogs.slice(9);
 
   return (
     <div className="space-y-20">
@@ -122,6 +134,38 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+
+        {/* Complete Editorial Archive Index (Direct Crawl Paths for Every Guide & Review) */}
+        {archiveBlogs.length > 0 && (
+          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8 space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                More Guides, Reviews &amp; Fact-Checks From the Archive
+              </p>
+              <Link
+                href="/blogs"
+                className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DC2626] hover:underline whitespace-nowrap"
+              >
+                Full Archive ({allBlogs.length}) →
+              </Link>
+            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 text-sm">
+              {archiveBlogs.map((blog) => (
+                <li key={blog._id} className="truncate">
+                  <Link
+                    href={`/blogs/${blog.slug}`}
+                    className="text-zinc-700 dark:text-zinc-300 hover:text-[#DC2626] dark:hover:text-red-400 transition-colors"
+                  >
+                    <span className="text-[#DC2626] mr-1.5" aria-hidden="true">
+                      →
+                    </span>
+                    {blog.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* Featured Engineering Projects */}
