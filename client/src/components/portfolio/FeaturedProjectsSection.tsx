@@ -4,20 +4,27 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Project } from '@/src/types';
 import { fetchPublishedProjectsFromFirestore } from '@/src/lib/firestoreData';
+import {
+  mergeWithPortfolioProjects,
+  PORTFOLIO_PROJECTS,
+} from '@/src/lib/portfolioProjects';
 import { useFirebaseAuth } from '@/src/components/auth/FirebaseAuthProvider';
+import CinematicImage from '@/src/components/blog/CinematicImage';
 
 export default function FeaturedProjectsSection() {
   const { isAdmin, authReady, checkingAdmin } = useFirebaseAuth();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const initialFeatured = PORTFOLIO_PROJECTS.filter((p) => p.featured).slice(0, 4);
+  const [projects, setProjects] = useState<Project[]>(initialFeatured);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
     fetchPublishedProjectsFromFirestore()
       .then((list) => {
         if (!active) return;
-        const featured = list.filter((p) => p.featured);
-        setProjects((featured.length > 0 ? featured : list).slice(0, 4));
+        const merged = mergeWithPortfolioProjects(list);
+        const featured = merged.filter((p) => p.featured);
+        setProjects((featured.length > 0 ? featured : merged).slice(0, 4));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -30,14 +37,19 @@ export default function FeaturedProjectsSection() {
   return (
     <section className="space-y-8">
       <div className="flex justify-between items-end border-b border-zinc-200 dark:border-white/10 pb-4">
-        <h2 className="font-serif text-3xl font-bold text-zinc-950 dark:text-zinc-50">
-          Featured Projects
-        </h2>
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#DC2626]">
+            GitHub &amp; Full-Stack Builds
+          </p>
+          <h2 className="font-serif text-3xl font-bold text-zinc-950 dark:text-zinc-50">
+            Featured Projects
+          </h2>
+        </div>
         <Link
           href="/projects"
-          className="text-xs uppercase tracking-[0.16em] font-semibold text-[#DC2626] hover:text-red-500 transition-colors"
+          className="text-xs uppercase tracking-[0.16em] font-semibold text-[#DC2626] hover:text-red-500 transition-colors whitespace-nowrap"
         >
-          All Projects →
+          All Projects ({PORTFOLIO_PROJECTS.length}) →
         </Link>
       </div>
 
@@ -65,30 +77,42 @@ export default function FeaturedProjectsSection() {
             <Link
               key={project._id}
               href={`/projects/${project.slug}`}
-              className="group block p-6 border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] hover:border-[#DC2626]/60 transition-colors space-y-3"
+              className="group flex flex-col border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] hover:border-[#DC2626]/60 transition-colors overflow-hidden"
             >
-              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                <span className="uppercase tracking-[0.14em] text-[#DC2626] font-semibold">
-                  {project.category || 'Project'}
-                </span>
-                {project.tags.slice(0, 3).map((tech) => (
-                  <React.Fragment key={tech}>
-                    <span aria-hidden="true">·</span>
-                    <span>{tech}</span>
-                  </React.Fragment>
-                ))}
-              </div>
+              {project.thumbnail && (
+                <div className="w-full aspect-[16/9] overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-white/10">
+                  <CinematicImage
+                    src={project.thumbnail}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </div>
+              )}
 
-              <h3 className="font-serif text-xl font-bold text-zinc-950 dark:text-zinc-50 group-hover:text-[#DC2626] transition-colors">
-                {project.title}
-              </h3>
+              <div className="p-6 flex flex-col flex-1 space-y-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="uppercase tracking-[0.14em] text-[#DC2626] font-semibold">
+                    {project.category || 'Project'}
+                  </span>
+                  {project.tags.slice(0, 3).map((tech) => (
+                    <React.Fragment key={tech}>
+                      <span aria-hidden="true">·</span>
+                      <span>{tech}</span>
+                    </React.Fragment>
+                  ))}
+                </div>
 
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2 leading-relaxed">
-                {project.description}
-              </p>
+                <h3 className="font-serif text-xl font-bold text-zinc-950 dark:text-zinc-50 group-hover:text-[#DC2626] transition-colors">
+                  {project.title}
+                </h3>
 
-              <div className="text-xs uppercase tracking-[0.14em] font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-[#DC2626] pt-2 transition-colors">
-                View Project →
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2 leading-relaxed flex-1">
+                  {project.description}
+                </p>
+
+                <div className="text-xs uppercase tracking-[0.14em] font-semibold text-zinc-900 dark:text-zinc-200 group-hover:text-[#DC2626] pt-2 transition-colors">
+                  {project.githubUrl ? 'View Case Study & GitHub →' : 'Play Live & View Details →'}
+                </div>
               </div>
             </Link>
           ))}

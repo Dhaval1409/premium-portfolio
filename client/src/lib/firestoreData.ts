@@ -28,6 +28,7 @@ import {
   OperationType,
 } from '@/src/lib/firebase';
 import { TRENDING_BLOG_POSTS } from '@/src/lib/trendingBlogs';
+import { PORTFOLIO_PROJECTS } from '@/src/lib/portfolioProjects';
 
 const ALLOWED_BLOG_CATEGORIES: BlogCategory[] = [
   'movies',
@@ -468,6 +469,34 @@ export async function deleteProjectFromFirestore(projectId: string): Promise<voi
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);
   }
+}
+
+export async function seedPortfolioProjectsToFirestore(user: User): Promise<number> {
+  let count = 0;
+  for (const proj of PORTFOLIO_PROJECTS) {
+    const cleanSlug = sanitizeId(proj.slug);
+    const ref = doc(db, 'projects', cleanSlug);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) {
+      await saveProjectToFirestore(
+        {
+          title: proj.title,
+          slug: cleanSlug,
+          description: proj.description,
+          content: proj.content,
+          thumbnail: proj.thumbnail,
+          category: proj.category,
+          githubUrl: proj.githubUrl,
+          liveUrl: proj.liveUrl,
+          tags: proj.tags,
+          featured: proj.featured,
+        },
+        user
+      );
+      count += 1;
+    }
+  }
+  return count;
 }
 
 export async function submitContactMessageToFirestore(input: {

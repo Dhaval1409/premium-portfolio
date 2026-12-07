@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Project } from '@/src/types';
 import { fetchProjectBySlugFromFirestore } from '@/src/lib/firestoreData';
+import { findPortfolioProjectBySlug } from '@/src/lib/portfolioProjects';
 import { useFirebaseAuth } from '@/src/components/auth/FirebaseAuthProvider';
 import CinematicImage from '@/src/components/blog/CinematicImage';
 
@@ -12,15 +13,21 @@ export default function ProjectCaseStudyPage() {
   const params = useParams<{ slug: string }>();
   const slug = typeof params?.slug === 'string' ? params.slug : '';
   const { isAdmin, authReady, checkingAdmin } = useFirebaseAuth();
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
+  const fallbackProject = slug ? findPortfolioProjectBySlug(slug) : null;
+  const [project, setProject] = useState<Project | null>(fallbackProject);
+  const [loading, setLoading] = useState(!fallbackProject);
 
   useEffect(() => {
     if (!slug) return;
     let active = true;
     fetchProjectBySlugFromFirestore(slug)
       .then((found) => {
-        if (active) setProject(found);
+        if (!active) return;
+        if (found) {
+          setProject(found);
+        } else {
+          setProject(findPortfolioProjectBySlug(slug));
+        }
       })
       .finally(() => {
         if (active) setLoading(false);

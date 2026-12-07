@@ -4,19 +4,23 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Project } from '@/src/types';
 import { fetchPublishedProjectsFromFirestore } from '@/src/lib/firestoreData';
+import {
+  mergeWithPortfolioProjects,
+  PORTFOLIO_PROJECTS,
+} from '@/src/lib/portfolioProjects';
 import { useFirebaseAuth } from '@/src/components/auth/FirebaseAuthProvider';
 import CinematicImage from '@/src/components/blog/CinematicImage';
 
 export default function AllProjectsPage() {
   const { isAdmin, authReady, checkingAdmin } = useFirebaseAuth();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState<Project[]>(PORTFOLIO_PROJECTS);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
     fetchPublishedProjectsFromFirestore()
       .then((list) => {
-        if (active) setProjects(list);
+        if (active) setProjects(mergeWithPortfolioProjects(list));
       })
       .finally(() => {
         if (active) setLoading(false);

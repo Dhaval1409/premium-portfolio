@@ -1,8 +1,9 @@
 import slugify from 'slugify';
 import { BlogPost, ContactMessage, Project } from '@/src/types';
 import { TRENDING_BLOG_POSTS } from './trendingBlogs';
+import { PORTFOLIO_PROJECTS } from './portfolioProjects';
 
-const INITIAL_PROJECTS: Project[] = [];
+const INITIAL_PROJECTS: Project[] = PORTFOLIO_PROJECTS;
 
 interface PortfolioStore {
   version: number;
@@ -11,7 +12,7 @@ interface PortfolioStore {
   messages: ContactMessage[];
 }
 
-const STORE_VERSION = 10;
+const STORE_VERSION = 12;
 
 declare global {
   var __portfolioStore: PortfolioStore | undefined;

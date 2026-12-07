@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { listBlogs } from '@/src/lib/store';
+import { listBlogs, listProjects } from '@/src/lib/store';
 import {
   fetchPublishedBlogSlugsFromFirestoreServer,
   fetchPublishedProjectSlugsFromFirestoreServer,
@@ -11,6 +11,7 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const staticBlogs = listBlogs();
+  const staticProjects = listProjects();
 
   const [firestoreBlogs, firestoreProjects] = await Promise.all([
     fetchPublishedBlogSlugsFromFirestoreServer(),
@@ -35,12 +36,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  const projectEntries: MetadataRoute.Sitemap = firestoreProjects.map((proj) => ({
-    url: `${baseUrl}/projects/${proj.slug}`,
-    lastModified: new Date(proj.lastModified || new Date()),
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
+  // Merge built-in GitHub portfolio projects + Firestore projects (deduped by slug)
+  const projectMap = new Map<string, Date>();
+  for (const proj of staticProjects) {
+    projectMap.set(proj.slug, new Date(proj.createdAt || new Date()));
+  }
+  for (const proj of firestoreProjects) {
+    projectMap.set(proj.slug, new Date(proj.lastModified || new Date()));
+  }
+
+  const projectEntries: MetadataRoute.Sitemap = Array.from(projectMap.entries()).map(
+    ([slug, lastModified]) => ({
+      url: `${baseUrl}/projects/${slug}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    })
+  );
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

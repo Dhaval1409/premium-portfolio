@@ -14,6 +14,7 @@ import {
   fetchAllProjectsForAdmin,
   saveProjectToFirestore,
   deleteProjectFromFirestore,
+  seedPortfolioProjectsToFirestore,
   fetchMessagesForAdmin,
   deleteMessageFromFirestore,
   fetchAllBlogChatsForAdmin,
@@ -59,6 +60,7 @@ export default function AdminDashboardPage() {
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [seeding, setSeeding] = useState(false);
+  const [seedingProjects, setSeedingProjects] = useState(false);
 
   // Project create/edit form state
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
@@ -206,6 +208,26 @@ export default function AdminDashboardPage() {
       setErrorBanner(err instanceof Error ? err.message : 'Failed to sync flagship articles.');
     } finally {
       setSeeding(false);
+    }
+  };
+
+  const handleSeedProjects = async () => {
+    if (!user) return;
+    setSeedingProjects(true);
+    setErrorBanner(null);
+    setStatusBanner(null);
+    try {
+      const added = await seedPortfolioProjectsToFirestore(user);
+      await loadDashboardData();
+      setStatusBanner(
+        added > 0
+          ? `Synced ${added} portfolio projects into Firestore for live editing.`
+          : 'All 7 portfolio projects are already synced in Firestore.'
+      );
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to sync GitHub projects.');
+    } finally {
+      setSeedingProjects(false);
     }
   };
 
@@ -1018,13 +1040,31 @@ export default function AdminDashboardPage() {
           </form>
 
           <div className="lg:col-span-7 border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141416] divide-y divide-zinc-200 dark:divide-white/10 h-fit">
+            <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-50 dark:bg-[#101012]">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.16em] text-[#DC2626] font-semibold">
+                  Portfolio Showcase
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  Your 7 portfolio projects (including PETALFALL &amp; StoryAgent) are live on /projects. Sync them to Firestore anytime to customize from here.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleSeedProjects}
+                disabled={seedingProjects}
+                className="px-4 py-2 border border-zinc-300 dark:border-white/15 hover:border-[#DC2626] text-xs uppercase tracking-[0.14em] font-semibold text-zinc-800 dark:text-zinc-200 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {seedingProjects ? 'Syncing…' : 'Sync All 7 Projects'}
+              </button>
+            </div>
             {projects.length === 0 ? (
-              <div className="p-12 text-center space-y-2">
+              <div className="p-10 text-center space-y-2">
                 <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                  Your Projects section is clean and empty.
+                  All 7 portfolio projects are live via built-in catalog.
                 </p>
                 <p className="text-xs text-zinc-500 max-w-sm mx-auto">
-                  Use the Create New Project form on the left to upload your own GitHub repositories, screenshots, and live demo URLs.
+                  Click &ldquo;Sync All 7 Projects&rdquo; above to load them into Firestore for editing, or add a brand-new project on the left.
                 </p>
               </div>
             ) : (
