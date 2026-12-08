@@ -4,6 +4,7 @@ import { DOOMSDAY_DECEMBER_POSTS } from './doomsdayArticles';
 import { KDRAMA_100_DAYS_POSTS } from './kdrama100DaysArticles';
 import { KDRAMA_WINTER_2026_POSTS } from './kdramaWinter2026Articles';
 import { DECEMBER_7_TRENDING_POSTS } from './december7TrendingArticles';
+import { DECEMBER_8_TRENDING_POSTS } from './december8TrendingArticles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
   {
@@ -31,6 +32,18 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
     linkedSlug: 'avengers-doomsday-advance-booking-collection-reaction',
   },
   {
+    id: 'rel-01d',
+    title: 'Dune: Part Three',
+    format: 'Hollywood',
+    releaseDate: 'Dec 18, 2026',
+    month: 'December 2026',
+    directorOrCreator: 'Denis Villeneuve',
+    cast: 'Timothée Chalamet, Zendaya',
+    platform: 'IMAX Exclusive (3 Weeks) & Theatres',
+    status: 'Confirmed',
+    linkedSlug: 'dune-part-three-box-office-tracking-imax-exclusivity-2026-record',
+  },
+  {
     id: 'rel-01a',
     title: 'King',
     format: 'Bollywood',
@@ -41,6 +54,30 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
     platform: 'Theatres Worldwide',
     status: 'Confirmed',
     linkedSlug: 'king-2026-shah-rukh-khan-christmas-release-cast-budget-box-office-preview',
+  },
+  {
+    id: 'rel-01e',
+    title: 'Dada & King 100 (Tollywood Clash)',
+    format: 'South Indian',
+    releaseDate: 'Dec 24, 2026',
+    month: 'December 2026',
+    directorOrCreator: 'Gopichand Malineni / Ra Karthik',
+    cast: 'Nandamuri Balakrishna · Nagarjuna & Tabu',
+    platform: 'Theatres Worldwide',
+    status: 'Confirmed',
+    linkedSlug: 'king-100-nagarjuna-tabu-dada-balakrishna-december-2026-tollywood-clash',
+  },
+  {
+    id: 'rel-01f',
+    title: 'Jumanji: Open World',
+    format: 'Hollywood',
+    releaseDate: 'Dec 25, 2026',
+    month: 'December 2026',
+    directorOrCreator: 'Sony Pictures',
+    cast: 'Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan',
+    platform: 'Theatres Worldwide',
+    status: 'Confirmed',
+    linkedSlug: 'jumanji-open-world-christmas-2026-box-office-projection-cast-preview',
   },
   {
     id: 'rel-01b',
@@ -116,6 +153,7 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  ...DECEMBER_8_TRENDING_POSTS,
   ...DECEMBER_7_TRENDING_POSTS,
   ...DOOMSDAY_DECEMBER_POSTS,
   ...KDRAMA_100_DAYS_POSTS,
