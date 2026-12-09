@@ -5,6 +5,7 @@ import { KDRAMA_100_DAYS_POSTS } from './kdrama100DaysArticles';
 import { KDRAMA_WINTER_2026_POSTS } from './kdramaWinter2026Articles';
 import { DECEMBER_7_TRENDING_POSTS } from './december7TrendingArticles';
 import { DECEMBER_8_TRENDING_POSTS } from './december8TrendingArticles';
+import { LOW_COMPETITION_SEO_POSTS } from './lowCompetitionSeoArticles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
   {
@@ -153,6 +154,7 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  ...LOW_COMPETITION_SEO_POSTS,
   ...DECEMBER_8_TRENDING_POSTS,
   ...DECEMBER_7_TRENDING_POSTS,
   ...DOOMSDAY_DECEMBER_POSTS,
