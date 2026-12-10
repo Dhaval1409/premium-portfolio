@@ -78,6 +78,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Interactive Tools & Polls Callout */}
+      <section className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#121214] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-1.5 max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DC2626]">
+            Interactive Cinema Hub · Free Tools
+          </p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            Box Office Verdict Calculator, Live Release Countdowns &amp; Watch Picker
+          </h2>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Crunch Gross-to-Nett Hit verdicts, check exact IST/EST timers for The Game Awards 2026,
+            Tantara, and Avengers: Doomsday, pick tonight’s movie in 3 clicks, or vote in Dunesday polls.
+          </p>
+        </div>
+        <Link
+          href="/tools"
+          className="px-5 py-3 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity text-xs uppercase tracking-[0.16em] font-semibold whitespace-nowrap shrink-0 w-fit"
+        >
+          Open Interactive Tools →
+        </Link>
+      </section>
+
       {/* Latest Original Articles from Cinema Desk */}
       <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
