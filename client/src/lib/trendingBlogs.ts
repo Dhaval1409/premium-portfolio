@@ -7,6 +7,7 @@ import { DECEMBER_7_TRENDING_POSTS } from './december7TrendingArticles';
 import { DECEMBER_8_TRENDING_POSTS } from './december8TrendingArticles';
 import { LOW_COMPETITION_SEO_POSTS } from './lowCompetitionSeoArticles';
 import { DECEMBER_10_TRENDING_POSTS } from './december10TrendingArticles';
+import { TRAILER_HYPE_DEC10_POSTS } from './trailerHypeAndDoomsdayDec10Articles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
   {
@@ -152,9 +153,58 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
     platform: 'Netflix Global',
     status: 'Anticipated',
   },
+  {
+    id: 'rel-07',
+    title: 'Love & War',
+    format: 'Bollywood',
+    releaseDate: 'Jan 21, 2027',
+    month: 'January 2027',
+    directorOrCreator: 'Sanjay Leela Bhansali',
+    cast: 'Ranbir Kapoor, Alia Bhatt, Vicky Kaushal',
+    platform: 'Theatres Worldwide',
+    status: 'Confirmed',
+    linkedSlug: 'love-and-war-trailer-reaction-ranbir-kapoor-alia-bhatt-vicky-kaushal-bhansali-vfx-debate',
+  },
+  {
+    id: 'rel-08',
+    title: 'Sonic the Hedgehog 4',
+    format: 'Hollywood',
+    releaseDate: 'Mar 19, 2027',
+    month: 'March 2027',
+    directorOrCreator: 'Jeff Fowler',
+    cast: 'Ben Schwartz, Kristen Bell, Keanu Reeves, Jim Carrey',
+    platform: 'Theatres · IMAX · Dolby',
+    status: 'Confirmed',
+    linkedSlug: 'sonic-the-hedgehog-4-trailer-kristen-bell-amy-rose-metal-sonic-time-travel-release-date',
+  },
+  {
+    id: 'rel-09',
+    title: 'Godzilla x Kong: Supernova',
+    format: 'Hollywood',
+    releaseDate: 'Mar 26, 2027',
+    month: 'March 2027',
+    directorOrCreator: 'Grant Sputore',
+    cast: 'Dan Stevens, Kaitlyn Dever, Jack O’Connell, Sam Neill',
+    platform: 'Theatres · IMAX Worldwide',
+    status: 'Confirmed',
+    linkedSlug: 'godzilla-x-kong-supernova-teaser-trailer-spacegodzilla-infected-kong-release-date-reaction',
+  },
+  {
+    id: 'rel-10',
+    title: 'How to Train Your Dragon 2',
+    format: 'Hollywood',
+    releaseDate: 'Jun 11, 2027',
+    month: 'June 2027',
+    directorOrCreator: 'Dean DeBlois',
+    cast: 'Mason Thames, Cate Blanchett, Nico Parker, Gerard Butler',
+    platform: 'Theatres · IMAX Worldwide',
+    status: 'Confirmed',
+    linkedSlug: 'how-to-train-your-dragon-2-live-action-trailer-cate-blanchett-valka-release-date-reaction',
+  },
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  ...TRAILER_HYPE_DEC10_POSTS,
   ...DECEMBER_10_TRENDING_POSTS,
   ...LOW_COMPETITION_SEO_POSTS,
   ...DECEMBER_8_TRENDING_POSTS,
