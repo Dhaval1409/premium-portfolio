@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090910"/>
+      <stop offset="55%" stop-color="#111022"/>
+      <stop offset="100%" stop-color="#170E1F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#090910" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#C084FC" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <rect x="56" y="56" width="1168" height="608" fill="none" stroke="#A855F7" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <text x="104" y="132" fill="#C084FC" font-family="ui-monospace, monospace" font-size="18" font-weight="700" letter-spacing="4">OPEN WEIGHTS &amp; LIVE INTELLIGENCE · LATE 2026</text>
+  <text x="104" y="232" fill="#FAFAFA" font-family="Georgia, Cambria, serif" font-size="68" font-weight="700">DeepSeek-V4,</text>
+  <text x="104" y="312" fill="#C084FC" font-family="Georgia, Cambria, serif" font-size="68" font-weight="700">Llama 4 &amp; Grok 4.7</text>
+  <text x="104" y="374" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="24">Open-Weight MoE Economics, Self-Hosting &amp; Real-Time X Search</text>
+
+  <g transform="translate(104, 438)">
+    <rect x="0" y="0" width="332" height="142" fill="#161428" stroke="#6366F1" stroke-width="1.5"/>
+    <text x="24" y="38" fill="#818CF8" font-family="ui-monospace, monospace" font-size="14" font-weight="700">DEEPSEEK-V4 / V4.1-FLASH</text>
+    <text x="24" y="82" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">OpenRouter Coding Leader</text>
+    <text x="24" y="114" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="14">MoE + Native Thinking Mode</text>
+
+    <rect x="358" y="0" width="332" height="142" fill="#161428" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="382" y="38" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="14" font-weight="700">META LLAMA 4 &amp; MUSE</text>
+    <text x="382" y="82" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Enterprise Self-Hosting</text>
+    <text x="382" y="114" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="14">Custom Fine-Tuning + Scale</text>
+
+    <rect x="716" y="0" width="356" height="142" fill="#161428" stroke="#F472B6" stroke-width="1.5"/>
+    <text x="740" y="38" fill="#F472B6" font-family="ui-monospace, monospace" font-size="14" font-weight="700">xAI GROK 4.5 / 4.7</text>
+    <text x="740" y="82" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Live Social &amp; News Desk</text>
+    <text x="740" y="114" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="14">Real-Time X Stream Synthesis</text>
+  </g>
+</svg>

@@ -65,6 +65,9 @@ export default function SiteHeader() {
           <Link href="/blogs" className={navLinkClass('/blogs')}>
             Blog
           </Link>
+          <Link href="/tech" className={navLinkClass('/tech')}>
+            Tech &amp; AI
+          </Link>
           <Link href="/tools" className={navLinkClass('/tools')}>
             Tools
           </Link>

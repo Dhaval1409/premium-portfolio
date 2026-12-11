@@ -25,6 +25,9 @@ import { TRENDING_BLOG_POSTS } from '@/src/lib/trendingBlogs';
 
 const COVER_PRESETS = [
   { label: 'Cinema Editorial', url: '/images/hero-cinema.jpg' },
+  { label: 'AI Model Arena', url: '/images/tech-model-arena.svg' },
+  { label: 'Gemini 4 Neon', url: '/images/tech-gemini-4-neon.svg' },
+  { label: 'Claude Sonnet 5.5', url: '/images/tech-sonnet-55.svg' },
   { label: 'Bollywood Feature', url: '/images/matrubhumi-banner.jpg' },
   { label: 'Hollywood Tentpole', url: '/images/doomsday-banner.jpg' },
   { label: 'K-Drama Autumn', url: '/images/kdrama-banner.jpg' },
@@ -938,7 +941,7 @@ export default function CreateBlogStudioPage() {
                         <option value="drama">K-Drama / C-Drama / J-Drama</option>
                         <option value="news">Entertainment News &amp; Cast</option>
                         <option value="rumours">Rumours &amp; Reports</option>
-                        <option value="tech">Tech &amp; Streaming</option>
+                        <option value="tech">Tech &amp; AI Models</option>
                         <option value="study">Guides &amp; Lists</option>
                       </select>
                     </div>

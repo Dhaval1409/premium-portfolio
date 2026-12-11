@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#141838"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#60A5FA" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <rect x="56" y="56" width="1168" height="608" fill="none" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <text x="104" y="132" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="18" font-weight="700" letter-spacing="4">DECEMBER 2026 LAUNCH &amp; ROADMAP BRIEF</text>
+  <text x="104" y="230" fill="#F8FAFC" font-family="Georgia, Cambria, serif" font-size="68" font-weight="700">Gemini 4 Audio Live</text>
+  <text x="104" y="306" fill="#38BDF8" font-family="Georgia, Cambria, serif" font-size="60" font-weight="700">&amp; Cobalt Reasoning Leaks</text>
+  <text x="104" y="366" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="24">70+ Language Live Translate · Smart Eyewear · 131K Reasoning Spec</text>
+
+  <g transform="translate(104, 434)" fill="#38BDF8">
+    <rect x="0" y="64" width="14" height="52" rx="7" fill-opacity="0.5"/>
+    <rect x="28" y="38" width="14" height="104" rx="7" fill-opacity="0.75"/>
+    <rect x="56" y="16" width="14" height="148" rx="7"/>
+    <rect x="84" y="48" width="14" height="84" rx="7" fill-opacity="0.8"/>
+    <rect x="112" y="26" width="14" height="128" rx="7"/>
+    <rect x="140" y="6" width="14" height="168" rx="7" fill="#60A5FA"/>
+    <rect x="168" y="34" width="14" height="112" rx="7" fill-opacity="0.85"/>
+    <rect x="196" y="54" width="14" height="72" rx="7" fill-opacity="0.65"/>
+    <rect x="224" y="20" width="14" height="140" rx="7"/>
+    <rect x="252" y="42" width="14" height="96" rx="7" fill-opacity="0.8"/>
+    <rect x="280" y="62" width="14" height="56" rx="7" fill-opacity="0.55"/>
+
+    <rect x="356" y="22" width="340" height="136" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="380" y="60" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="14" font-weight="700">GEMINI 4 AUDIO LIVE</text>
+    <text x="380" y="102" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="30" font-weight="700">70+ Languages</text>
+    <text x="380" y="132" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">Zero-lag speech + visual grounding</text>
+
+    <rect x="724" y="22" width="348" height="136" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.5"/>
+    <text x="748" y="60" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="14" font-weight="700">RUMORED: GEMINI 4 COBALT</text>
+    <text x="748" y="102" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="30" font-weight="700">131K Thinking</text>
+    <text x="748" y="132" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">Scientific &amp; deep video reasoning</text>
+  </g>
+</svg>

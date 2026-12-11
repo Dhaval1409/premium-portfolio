@@ -63,6 +63,24 @@ function clampStringList(list: unknown, maxItems: number, maxItemLen = 160): str
     .map((item) => item.trim().slice(0, maxItemLen));
 }
 
+function stripUndefined<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value
+      .filter((item) => item !== undefined)
+      .map((item) => stripUndefined(item)) as unknown as T;
+  }
+  if (value && typeof value === 'object' && !(value instanceof Timestamp)) {
+    const cleaned: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) {
+        cleaned[k] = stripUndefined(v);
+      }
+    }
+    return cleaned as T;
+  }
+  return value;
+}
+
 function timestampToIso(value: unknown): string {
   if (value instanceof Timestamp) {
     return value.toDate().toISOString();
@@ -220,7 +238,7 @@ function buildBlogPayload(input: SaveBlogInput, slug: string): Record<string, un
     summary: clampString(input.summary, 1000),
     content,
     category: ALLOWED_BLOG_CATEGORIES.includes(input.category) ? input.category : 'movies',
-    coverImage: clampString(input.coverImage || '/images/hero-cinema.jpg', 500) || '/images/hero-cinema.jpg',
+    coverImage: clampString(input.coverImage || '/images/hero-cinema.jpg', 2000) || '/images/hero-cinema.jpg',
     tags: clampStringList(input.tags, 15),
     readTime: clampString(input.readTime || computedReadTime, 40) || computedReadTime,
     featured: Boolean(input.featured),
@@ -234,7 +252,7 @@ function buildBlogPayload(input: SaveBlogInput, slug: string): Record<string, un
     ['releaseDate', 80],
     ['director', 160],
     ['production', 160],
-    ['trailerUrl', 500],
+    ['trailerUrl', 2000],
     ['audienceReaction', 2000],
     ['finalVerdict', 2000],
   ];
@@ -261,28 +279,28 @@ function buildBlogPayload(input: SaveBlogInput, slug: string): Record<string, un
   if (cons.length > 0) payload.cons = cons;
 
   if (Array.isArray(input.galleryImages)) {
-    payload.galleryImages = input.galleryImages.slice(0, 20);
+    payload.galleryImages = stripUndefined(input.galleryImages.slice(0, 20));
   }
   if (Array.isArray(input.castMembers)) {
-    payload.castMembers = input.castMembers.slice(0, 20);
+    payload.castMembers = stripUndefined(input.castMembers.slice(0, 20));
   }
   if (Array.isArray(input.reviewerComparisons) && input.reviewerComparisons.length > 0) {
-    payload.reviewerComparisons = input.reviewerComparisons.slice(0, 15);
+    payload.reviewerComparisons = stripUndefined(input.reviewerComparisons.slice(0, 15));
   }
   if (Array.isArray(input.episodes) && input.episodes.length > 0) {
-    payload.episodes = input.episodes.slice(0, 30);
+    payload.episodes = stripUndefined(input.episodes.slice(0, 30));
   }
   if (Array.isArray(input.rumoursList) && input.rumoursList.length > 0) {
-    payload.rumoursList = input.rumoursList.slice(0, 15);
+    payload.rumoursList = stripUndefined(input.rumoursList.slice(0, 15));
   }
   if (Array.isArray(input.whereToWatch) && input.whereToWatch.length > 0) {
-    payload.whereToWatch = input.whereToWatch.slice(0, 10);
+    payload.whereToWatch = stripUndefined(input.whereToWatch.slice(0, 10));
   }
   if (Array.isArray(input.faqs) && input.faqs.length > 0) {
-    payload.faqs = input.faqs.slice(0, 12);
+    payload.faqs = stripUndefined(input.faqs.slice(0, 12));
   }
   if (input.boxOffice && typeof input.boxOffice === 'object') {
-    payload.boxOffice = input.boxOffice;
+    payload.boxOffice = stripUndefined(input.boxOffice);
   }
 
   return payload;
@@ -298,15 +316,18 @@ export async function saveBlogToFirestore(
   const path = `blogs/${docId}`;
   const docRef = doc(db, 'blogs', docId);
   const basePayload = buildBlogPayload(input, cleanSlug);
+  let activeOperation: OperationType = OperationType.GET;
 
   try {
     const existingSnap = await getDoc(docRef);
     if (existingSnap.exists()) {
+      activeOperation = OperationType.UPDATE;
       await updateDoc(docRef, {
         ...basePayload,
         updatedAt: serverTimestamp(),
       });
     } else {
+      activeOperation = OperationType.CREATE;
       await setDoc(docRef, {
         ...basePayload,
         authorUid: user.uid,
@@ -317,11 +338,7 @@ export async function saveBlogToFirestore(
     }
     return cleanSlug;
   } catch (error) {
-    handleFirestoreError(
-      error,
-      existingId ? OperationType.UPDATE : OperationType.CREATE,
-      path
-    );
+    handleFirestoreError(error, activeOperation, path);
   }
 }
 
@@ -423,7 +440,7 @@ export async function saveProjectToFirestore(
     slug: cleanSlug,
     description: clampString(input.description, 1000),
     content: clampString(input.content, 20000),
-    thumbnail: clampString(input.thumbnail || '/images/hero-cinema.jpg', 500) || '/images/hero-cinema.jpg',
+    thumbnail: clampString(input.thumbnail || '/images/hero-cinema.jpg', 2000) || '/images/hero-cinema.jpg',
     tags: clampStringList(input.tags, 15),
     featured: Boolean(input.featured ?? true),
     published: true,
@@ -431,19 +448,23 @@ export async function saveProjectToFirestore(
 
   const cat = clampString(input.category, 80);
   if (cat) basePayload.category = cat;
-  const gh = clampString(input.githubUrl, 500);
+  const gh = clampString(input.githubUrl, 2000);
   if (gh) basePayload.githubUrl = gh;
-  const live = clampString(input.liveUrl, 500);
+  const live = clampString(input.liveUrl, 2000);
   if (live) basePayload.liveUrl = live;
+
+  let activeOperation: OperationType = OperationType.GET;
 
   try {
     const existingSnap = await getDoc(docRef);
     if (existingSnap.exists()) {
+      activeOperation = OperationType.UPDATE;
       await updateDoc(docRef, {
         ...basePayload,
         updatedAt: serverTimestamp(),
       });
     } else {
+      activeOperation = OperationType.CREATE;
       await setDoc(docRef, {
         ...basePayload,
         authorUid: user.uid,
@@ -453,11 +474,7 @@ export async function saveProjectToFirestore(
     }
     return cleanSlug;
   } catch (error) {
-    handleFirestoreError(
-      error,
-      existingId ? OperationType.UPDATE : OperationType.CREATE,
-      path
-    );
+    handleFirestoreError(error, activeOperation, path);
   }
 }
 

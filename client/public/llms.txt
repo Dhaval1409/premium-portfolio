@@ -1,0 +1,19 @@
+# Cinema Desk
+
+> Cinema Desk is an independent digital publication founded and engineered by Dhaval, publishing original movie reviews, verified Indian and worldwide box office trackers, OTT and K-Drama episode guides, interactive cinema utilities, and 2026 AI model benchmarks.
+
+## Official Brand Identity
+- Brand Name: Cinema Desk
+- Founder & Editor-in-Chief: Dhaval (Full-Stack Software Engineer, https://github.com/Dhaval1409)
+- Official Website: https://premium-portfolio-d9z7.vercel.app
+- Editorial Policy: 100% original analysis, strict zero-piracy policy, official studio trailers only, timestamped rumour verification (Confirmed / Reported / Unverified / Debunked).
+
+## Key Hubs & Tools
+- [Homepage](https://premium-portfolio-d9z7.vercel.app/): Latest verified cinema reviews, box office reports, and Tech & AI model coverage.
+- [All Blog Articles](https://premium-portfolio-d9z7.vercel.app/blogs): Searchable editorial archive covering Movies, K-Dramas, Entertainment News, Rumours, and Tech & AI.
+- [Tech & AI Model Release Radar](https://premium-portfolio-d9z7.vercel.app/tech): Interactive 2026 AI model tracker comparing Google Gemini 4 (Neon, Carbon, Hydrogen, Audio Live), Anthropic Claude Sonnet 5.5 & Opus 5.5, OpenAI GPT-6.2 (Astra & Sol), DeepSeek-V4, Meta Llama 4, and xAI Grok 4.7 by release date, API pricing, and benchmarks.
+- [Interactive Cinema Tools Hub](https://premium-portfolio-d9z7.vercel.app/tools): Free Indian Box Office Verdict Calculator (Gross-to-Nett & ROI), Live Release Countdowns (IST/EST/PT/GMT/KST), 3-Click Watch Tonight Picker, and Live Fan Polls.
+- [Engineering Projects](https://premium-portfolio-d9z7.vercel.app/projects): Full-stack web and AI applications built by Dhaval.
+- [About & Editorial Standards](https://premium-portfolio-d9z7.vercel.app/about): Founder credentials, fact-checking workflow, corrections policy, and zero-piracy pledge.
+- [XML Sitemap](https://premium-portfolio-d9z7.vercel.app/sitemap.xml): Complete real-time index of all published articles and pages.
+- [RSS Feed](https://premium-portfolio-d9z7.vercel.app/feed.xml): Syndicated feed of the latest published reviews and trackers.

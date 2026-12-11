@@ -8,6 +8,7 @@ import { DECEMBER_8_TRENDING_POSTS } from './december8TrendingArticles';
 import { LOW_COMPETITION_SEO_POSTS } from './lowCompetitionSeoArticles';
 import { DECEMBER_10_TRENDING_POSTS } from './december10TrendingArticles';
 import { TRAILER_HYPE_DEC10_POSTS } from './trailerHypeAndDoomsdayDec10Articles';
+import { DECEMBER_11_TECH_AND_TRENDING_POSTS } from './december11TechAndTrendingArticles';
 
 export const UPCOMING_RELEASES: UpcomingRelease[] = [
   {
@@ -204,6 +205,7 @@ export const UPCOMING_RELEASES: UpcomingRelease[] = [
 ];
 
 export const TRENDING_BLOG_POSTS: BlogPost[] = [
+  ...DECEMBER_11_TECH_AND_TRENDING_POSTS,
   ...TRAILER_HYPE_DEC10_POSTS,
   ...DECEMBER_10_TRENDING_POSTS,
   ...LOW_COMPETITION_SEO_POSTS,

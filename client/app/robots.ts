@@ -9,20 +9,31 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: 'Mediapartners-Google',
+        userAgent: [
+          'Googlebot',
+          'Google-Extended',
+          'Mediapartners-Google',
+          'OAI-SearchBot',
+          'PerplexityBot',
+          'ClaudeBot',
+        ],
         allow: ['/'],
+        disallow: ['/admin', '/admin/', '/blogs/create', '/api/'],
       },
       {
         userAgent: '*',
         allow: [
           '/',
           '/blogs/',
+          '/tech',
+          '/tools',
           '/projects/',
           '/about',
           '/contact',
           '/privacy-policy',
           '/disclaimer',
           '/feed.xml',
+          '/llms.txt',
         ],
         disallow: ['/admin', '/admin/', '/blogs/create', '/api/'],
       },

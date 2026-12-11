@@ -20,12 +20,12 @@ export default function SiteFooter() {
               <span>Cinema Desk</span>
             </Link>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-md">
-              An independent full-stack engineering portfolio and cinema publication delivering
-              original movie reviews, OTT guides, box office breakdowns, and drama coverage.
+              An independent publication founded by Dhaval delivering original movie reviews, live
+              box office trackers, K-Drama episode guides, and 2026 AI model benchmarks.
             </p>
             <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-500 max-w-md">
-              Editorial Policy: All reviews and guides are independently written. We embed official
-              studio trailers only and do not host, index, or link to pirated content.
+              Editorial Policy: All reviews and AI audits are independently written with zero piracy
+              links and timestamped fact-checks.
             </p>
           </div>
 
@@ -45,10 +45,18 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/blogs?category=movies"
+                  href="/tech"
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
-                  Movie &amp; OTT Reviews
+                  Tech &amp; AI Model Radar
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tools"
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
+                  Box Office &amp; Cinema Tools
                 </Link>
               </li>
               <li>
@@ -57,14 +65,6 @@ export default function SiteFooter() {
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
                   K-Drama &amp; C-Drama Guides
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blogs?category=news"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-                >
-                  Entertainment News &amp; Trailers
                 </Link>
               </li>
               <li>
@@ -81,7 +81,7 @@ export default function SiteFooter() {
           {/* Mandatory Publisher & Legal Pages */}
           <div className="md:col-span-4 space-y-3">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-950 dark:text-zinc-100">
-              Publication &amp; Policies
+              Publication &amp; Trust
             </h2>
             <ul className="space-y-2 text-sm">
               <li>
@@ -89,7 +89,7 @@ export default function SiteFooter() {
                   href="/about"
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
-                  About Us
+                  About Cinema Desk &amp; Standards
                 </Link>
               </li>
               <li>
@@ -97,7 +97,7 @@ export default function SiteFooter() {
                   href="/contact"
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
-                  Contact Us
+                  Contact Editorial Desk
                 </Link>
               </li>
               <li>
@@ -115,6 +115,16 @@ export default function SiteFooter() {
                 >
                   Disclaimer &amp; Terms of Use
                 </Link>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Dhaval1409"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
+                  Founder GitHub (@Dhaval1409)
+                </a>
               </li>
             </ul>
           </div>

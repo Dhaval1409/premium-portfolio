@@ -10,6 +10,9 @@ export const revalidate = 0;
 const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
+  title: 'Cinema Desk – Movie Reviews, Box Office, OTT & Tech AI Radar',
+  description:
+    'Cinema Desk is an independent publication for verified movie reviews, Indian & global box office trackers, OTT & K-Drama guides, free cinema tools, and 2026 AI model benchmarks.',
   alternates: {
     canonical: `${SITE_URL}/`,
   },
@@ -20,36 +23,77 @@ export default function HomePage() {
   const latestBlogs = allBlogs.slice(0, 9);
   const archiveBlogs = allBlogs.slice(9);
 
+  const brandFaqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is Cinema Desk?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Cinema Desk is an independent digital publication founded by Full-Stack Engineer Dhaval covering original movie reviews, Indian and global box office trackers, OTT and K-Drama episode guides, interactive box office tools, and 2026 AI model reviews.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What tools and topics does Cinema Desk publish?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Cinema Desk publishes multi-perspective film reviews, verified box office Gross-to-Nett reports, a free Box Office Verdict Calculator and Live Release Countdown Hub (/tools), and a Tech & AI Model Release Radar (/tech) comparing Google Gemini 4, Anthropic Claude Sonnet 5.5, OpenAI GPT-6.2, DeepSeek-V4, Meta Llama 4, and xAI Grok 4.7.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is Cinema Desk a legal and independent review site?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Cinema Desk follows a strict zero-piracy and transparent fact-checking policy: all articles are written independently, official studio trailers and legal OTT links are used exclusively, and every rumour is labeled Confirmed, Reported, Unverified, or Debunked.',
+        },
+      },
+    ],
+  };
+
   return (
     <div className="space-y-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(brandFaqJsonLd) }}
+      />
+
       {/* Hero Section */}
       <section className="relative min-h-[420px] md:min-h-[600px] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white shadow-sm">
         {/* Desktop Background */}
         <img
           src="/bg/bg-2.png"
-          alt="Full-Stack Engineering Portfolio and Cinema Desk Hero"
+          alt="Cinema Desk — Independent Movie Reviews, Box Office & Tech AI Publication"
           className="absolute inset-0 w-full h-full object-cover hidden md:block"
         />
 
         {/* Mobile Background */}
         <img
           src="/bg/bg-4.jpg"
-          alt="Full-Stack Engineering Portfolio and Cinema Desk Hero"
+          alt="Cinema Desk — Independent Movie Reviews, Box Office & Tech AI Publication"
           className="absolute inset-0 w-full h-full object-cover block md:hidden"
         />
 
         {/* Content */}
         <div className="relative z-10 flex items-center h-full">
-          <div className="px-6 md:px-12 lg:px-20 py-12 max-w-xl">
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl font-medium leading-[0.98] tracking-tight text-zinc-950">
-              Crafting high-performance
-              <br />
-              web experiences.
+          <div className="px-6 md:px-12 lg:px-20 py-12 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#DC2626] mb-3">
+              Independent Publication · Founded by Dhaval
+            </p>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl font-medium leading-[1.02] tracking-tight text-zinc-950">
+              Cinema Desk
+              <span className="block text-2xl sm:text-3xl md:text-4xl text-zinc-800 mt-2">
+                Movie Reviews, Box Office &amp; Tech AI Radar.
+              </span>
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-zinc-700 max-w-xs sm:max-w-md">
-              Full-Stack Engineer building clean React and Next.js architectures—paired with our
-              independent Cinema Desk for original movie reviews, OTT guides, and box office analysis.
+            <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-zinc-700 max-w-lg">
+              <strong>Cinema Desk</strong> delivers verified movie reviews, live Indian &amp; global
+              box office trackers, OTT &amp; K-Drama episode guides, 2026 AI model benchmarks, and
+              full-stack engineering projects.
             </p>
 
             <div className="flex flex-wrap gap-3 mt-6 items-start">
@@ -57,47 +101,70 @@ export default function HomePage() {
                 href="/blogs"
                 className="px-4 py-2.5 bg-[#DC2626] text-white hover:bg-red-700 transition-colors rounded-lg text-sm font-semibold w-fit shadow-md"
               >
-                Explore Cinema Desk
+                Read Cinema Desk
+              </Link>
+
+              <Link
+                href="/tech"
+                className="px-4 py-2.5 bg-zinc-950 text-white hover:bg-zinc-800 transition-colors rounded-lg text-sm font-semibold w-fit shadow-md"
+              >
+                Tech &amp; AI Radar
               </Link>
 
               <Link
                 href="/projects"
-                className="px-4 py-2.5 bg-zinc-950 text-white hover:bg-zinc-800 transition-colors rounded-lg text-sm font-semibold w-fit shadow-md"
-              >
-                View My Work
-              </Link>
-
-              <Link
-                href="/contact"
                 className="px-4 py-2.5 border border-zinc-300 bg-white/90 text-zinc-900 hover:bg-zinc-100 transition-colors rounded-lg text-sm font-semibold w-fit backdrop-blur-sm"
               >
-                Get In Touch
+                Engineering Projects
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Tools & Polls Callout */}
-      <section className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#121214] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-1.5 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DC2626]">
-            Interactive Cinema Hub · Free Tools
-          </p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
-            Box Office Verdict Calculator, Live Release Countdowns &amp; Watch Picker
-          </h2>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Crunch Gross-to-Nett Hit verdicts, check exact IST/EST timers for The Game Awards 2026,
-            Tantara, and Avengers: Doomsday, pick tonight’s movie in 3 clicks, or vote in Dunesday polls.
-          </p>
+      {/* Dual Editorial Hubs: Tech & AI Model Radar + Interactive Cinema Tools */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#121214] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DC2626]">
+              New · Tech &amp; AI Model Desk
+            </p>
+            <h2 className="font-serif text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              2026 AI Model Releases, Pricing &amp; Reviews
+            </h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Track who shipped what—hands-on reviews and token pricing for Claude Sonnet 5.5,
+              Google Gemini 4 Neon &amp; Carbon, OpenAI GPT-6.2 Astra, DeepSeek-V4, Llama 4, and Grok 4.7.
+            </p>
+          </div>
+          <Link
+            href="/tech"
+            className="px-5 py-3 bg-[#DC2626] hover:bg-red-700 text-white transition-colors text-xs uppercase tracking-[0.16em] font-semibold whitespace-nowrap shrink-0 w-fit"
+          >
+            Explore Tech &amp; AI Radar →
+          </Link>
         </div>
-        <Link
-          href="/tools"
-          className="px-5 py-3 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity text-xs uppercase tracking-[0.16em] font-semibold whitespace-nowrap shrink-0 w-fit"
-        >
-          Open Interactive Tools →
-        </Link>
+
+        <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#121214] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DC2626]">
+              Interactive Cinema Hub · Free Tools
+            </p>
+            <h2 className="font-serif text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Box Office Calculator, Countdowns &amp; Fan Polls
+            </h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Crunch Gross-to-Nett Hit verdicts, check live IST/EST release timers for Tantara and
+              Avengers: Doomsday, pick tonight’s watch in 3 clicks, or vote in live fan polls.
+            </p>
+          </div>
+          <Link
+            href="/tools"
+            className="px-5 py-3 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:opacity-90 transition-opacity text-xs uppercase tracking-[0.16em] font-semibold whitespace-nowrap shrink-0 w-fit"
+          >
+            Open Interactive Tools →
+          </Link>
+        </div>
       </section>
 
       {/* Latest Original Articles from Cinema Desk */}

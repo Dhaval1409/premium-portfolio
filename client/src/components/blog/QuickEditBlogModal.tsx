@@ -95,6 +95,20 @@ export default function QuickEditBlogModal({
       return;
     }
 
+    const trimmedCover = coverImage.trim();
+    if (trimmedCover.startsWith('data:')) {
+      setError(
+        'Base64 data links cannot be saved directly. Paste a normal image URL (https://... or /images/...) or click "Upload New Cover".'
+      );
+      return;
+    }
+    if (trimmedCover.length > 2000) {
+      setError(
+        'That image link is over 2,000 characters long. Use a shorter direct image URL or click "Upload New Cover".'
+      );
+      return;
+    }
+
     setSaving(true);
     setError(null);
 
@@ -104,22 +118,27 @@ export default function QuickEditBlogModal({
         .map((t) => t.trim())
         .filter(Boolean);
 
-      const cleanedGallery = galleryImages
-        .map((img) => ({
-          url: img.url.trim(),
-          caption: img.caption?.trim() || undefined,
-        }))
-        .filter((img) => img.url.length > 0);
+      const cleanedGallery: GalleryImage[] = galleryImages
+        .filter((img) => img.url.trim().length > 0)
+        .map((img) => {
+          const item: GalleryImage = { url: img.url.trim() };
+          const caption = img.caption?.trim();
+          if (caption) item.caption = caption;
+          return item;
+        });
 
-      const cleanedCast = castMembers
-        .map((member) => ({
-          ...member,
-          name: member.name.trim(),
-          characterName: member.characterName.trim(),
-          description: member.description.trim(),
-          actorImage: member.actorImage?.trim() || undefined,
-        }))
-        .filter((member) => member.name.length > 0);
+      const cleanedCast: CastMember[] = castMembers
+        .filter((member) => member.name.trim().length > 0)
+        .map((member) => {
+          const item: CastMember = {
+            name: member.name.trim(),
+            characterName: member.characterName.trim(),
+            description: member.description.trim(),
+          };
+          const actorImage = member.actorImage?.trim();
+          if (actorImage) item.actorImage = actorImage;
+          return item;
+        });
 
       const words = content.trim().split(/\s+/).filter(Boolean).length;
       const computedReadTime = `${Math.max(1, Math.ceil(words / 200))} min read`;
@@ -131,7 +150,7 @@ export default function QuickEditBlogModal({
         content: content.trim(),
         category: blog.category,
         subCategory: blog.subCategory,
-        coverImage: coverImage.trim() || '/images/hero-cinema.jpg',
+        coverImage: trimmedCover || '/images/hero-cinema.jpg',
         galleryImages: cleanedGallery,
         castMembers: cleanedCast,
         tags: parsedTags,

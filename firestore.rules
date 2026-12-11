@@ -112,7 +112,7 @@ service cloud.firestore {
         data.content is string && data.content.size() >= 10 && data.content.size() <= 50000 &&
         data.category is string && data.category in ['movies', 'drama', 'news', 'rumours', 'tech', 'study'] &&
         isOptionalString(data, 'subCategory', 80) &&
-        data.coverImage is string && data.coverImage.size() >= 1 && data.coverImage.size() <= 500 &&
+        data.coverImage is string && data.coverImage.size() >= 1 && data.coverImage.size() <= 2000 &&
         isValidStringArray(data.tags, 15) &&
         isOptionalStringArray(data, 'relatedSlugs', 10) &&
         isOptionalStringArray(data, 'pros', 10) &&
@@ -129,7 +129,7 @@ service cloud.firestore {
         isOptionalString(data, 'releaseDate', 80) &&
         isOptionalString(data, 'director', 160) &&
         isOptionalString(data, 'production', 160) &&
-        isOptionalString(data, 'trailerUrl', 500) &&
+        isOptionalString(data, 'trailerUrl', 2000) &&
         isOptionalString(data, 'audienceReaction', 2000) &&
         isOptionalString(data, 'finalVerdict', 2000) &&
         (!('rumourStatus' in data) || (data.rumourStatus is string && data.rumourStatus in ['Confirmed', 'Reported', 'Unverified', 'Debunked'])) &&
@@ -157,10 +157,10 @@ service cloud.firestore {
         data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 128 && data.slug.matches('^[a-z0-9\\-]+$') &&
         data.description is string && data.description.size() >= 5 && data.description.size() <= 1000 &&
         data.content is string && data.content.size() >= 10 && data.content.size() <= 20000 &&
-        data.thumbnail is string && data.thumbnail.size() >= 1 && data.thumbnail.size() <= 500 &&
+        data.thumbnail is string && data.thumbnail.size() >= 1 && data.thumbnail.size() <= 2000 &&
         isOptionalString(data, 'category', 80) &&
-        isOptionalString(data, 'githubUrl', 500) &&
-        isOptionalString(data, 'liveUrl', 500) &&
+        isOptionalString(data, 'githubUrl', 2000) &&
+        isOptionalString(data, 'liveUrl', 2000) &&
         isValidStringArray(data.tags, 15) &&
         data.featured is bool &&
         data.published is bool &&
@@ -226,7 +226,7 @@ service cloud.firestore {
 
     // Editorial Blog Posts (Published public read; Admin full CRUD)
     match /blogs/{blogId} {
-      allow get: if isValidId(blogId) && (existing().status == 'published' || isAdmin());
+      allow get: if isValidId(blogId) && (resource == null || existing().status == 'published' || isAdmin());
       allow list: if existing().status == 'published' || isAdmin();
       allow create: if isVerifiedUser() &&
         isValidId(blogId) &&
@@ -257,7 +257,7 @@ service cloud.firestore {
 
     // Portfolio Projects (Published public read; Admin full CRUD)
     match /projects/{projectId} {
-      allow get: if isValidId(projectId) && (existing().published == true || isAdmin());
+      allow get: if isValidId(projectId) && (resource == null || existing().published == true || isAdmin());
       allow list: if existing().published == true || isAdmin();
       allow create: if isVerifiedUser() &&
         isValidId(projectId) &&
@@ -310,7 +310,7 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isVerifiedUser() &&
         isValidId(chatId) &&
-        (existing().authorUid == request.auth.uid || isAdmin());
+        ((resource != null && existing().authorUid == request.auth.uid) || isAdmin());
     }
   }
 }

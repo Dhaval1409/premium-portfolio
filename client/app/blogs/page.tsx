@@ -14,6 +14,7 @@ const INITIAL_PUBLISHED_BLOGS: BlogPost[] = TRENDING_BLOG_POSTS.filter(
 
 const CATEGORIES = [
   { id: 'all', label: 'All Stories' },
+  { id: 'tech', label: 'Tech & AI Models' },
   { id: 'movies', label: 'Movies & Box Office' },
   { id: 'drama', label: 'K / C / J-Dramas' },
   { id: 'news', label: 'Entertainment News' },
@@ -40,6 +41,8 @@ function formatCategoryLabel(category: string, subCategory?: string): string {
       return 'Entertainment News';
     case 'rumours':
       return 'Rumours & Verification';
+    case 'tech':
+      return 'Tech & AI Models';
     case 'study':
       return 'Study Guide';
     default:
@@ -293,7 +296,7 @@ export default function PublicBlogFeed() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search movies, dramas, reviews..."
+                placeholder="Search AI models, movies, dramas..."
                 aria-label="Search articles"
                 className="w-full px-4 py-2 text-sm bg-zinc-50 dark:bg-[#141416] border border-zinc-300 dark:border-zinc-800 rounded-lg text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#DC2626] transition-colors"
               />

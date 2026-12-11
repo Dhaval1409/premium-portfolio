@@ -78,8 +78,8 @@
         },
         "coverImage": {
           "type": "string",
-          "maxLength": 500,
-          "description": "Local or uploaded cover banner URL."
+          "maxLength": 2000,
+          "description": "Local, uploaded, or external cover banner URL."
         },
         "tags": {
           "type": "array",
@@ -151,7 +151,7 @@
         },
         "trailerUrl": {
           "type": "string",
-          "maxLength": 500,
+          "maxLength": 2000,
           "description": "Optional official trailer URL."
         },
         "audienceReaction": {
@@ -259,7 +259,7 @@
         },
         "thumbnail": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 2000
         },
         "category": {
           "type": "string",
@@ -267,11 +267,11 @@
         },
         "githubUrl": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 2000
         },
         "liveUrl": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 2000
         },
         "tags": {
           "type": "array",
