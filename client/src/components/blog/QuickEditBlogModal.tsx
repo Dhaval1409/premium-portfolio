@@ -271,7 +271,7 @@ export default function QuickEditBlogModal({
         {/* Form Body */}
         <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 space-y-5">
           {error && (
-            <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-xs text-red-700 dark:text-red-200">
+            <div className="border border-red-500/40 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-xs text-red-700 dark:text-red-200 break-all whitespace-pre-wrap overflow-x-auto">
               {error}
             </div>
           )}

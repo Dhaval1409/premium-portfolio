@@ -81,6 +81,24 @@ function stripUndefined<T>(value: T): T {
   return value;
 }
 
+function buildChangedFields(
+  nextPayload: Record<string, unknown>,
+  existingData: Record<string, unknown>
+): Record<string, unknown> {
+  const diff: Record<string, unknown> = {};
+  for (const [key, nextVal] of Object.entries(nextPayload)) {
+    const prevVal = existingData[key];
+    // Avoid adding brand-new empty arrays when the field didn't exist before
+    if (prevVal === undefined && Array.isArray(nextVal) && nextVal.length === 0) {
+      continue;
+    }
+    if (JSON.stringify(prevVal) !== JSON.stringify(nextVal)) {
+      diff[key] = nextVal;
+    }
+  }
+  return diff;
+}
+
 function timestampToIso(value: unknown): string {
   if (value instanceof Timestamp) {
     return value.toDate().toISOString();
@@ -322,8 +340,10 @@ export async function saveBlogToFirestore(
     const existingSnap = await getDoc(docRef);
     if (existingSnap.exists()) {
       activeOperation = OperationType.UPDATE;
+      const existingData = existingSnap.data() as Record<string, unknown>;
+      const changedFields = buildChangedFields(basePayload, existingData);
       await updateDoc(docRef, {
-        ...basePayload,
+        ...changedFields,
         updatedAt: serverTimestamp(),
       });
     } else {
@@ -459,8 +479,10 @@ export async function saveProjectToFirestore(
     const existingSnap = await getDoc(docRef);
     if (existingSnap.exists()) {
       activeOperation = OperationType.UPDATE;
+      const existingData = existingSnap.data() as Record<string, unknown>;
+      const changedFields = buildChangedFields(basePayload, existingData);
       await updateDoc(docRef, {
-        ...basePayload,
+        ...changedFields,
         updatedAt: serverTimestamp(),
       });
     } else {

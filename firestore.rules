@@ -91,13 +91,14 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
-    function isValidBlog(data) {
-      return data.keys().hasAll([
+    function isValidBlogCreateKeys(data) {
+      let keys = data.keys().toSet();
+      return keys.hasAll([
           'title', 'slug', 'summary', 'content', 'category', 'coverImage',
           'tags', 'readTime', 'featured', 'status', 'authorUid', 'authorEmail',
           'publishedAt', 'createdAt', 'updatedAt'
         ]) &&
-        data.keys().hasOnly([
+        keys.hasOnly([
           'title', 'slug', 'summary', 'content', 'category', 'subCategory',
           'coverImage', 'galleryImages', 'castMembers', 'tags', 'relatedSlugs',
           'rating', 'releaseDate', 'director', 'production', 'trailerUrl',
@@ -105,8 +106,11 @@ service cloud.firestore {
           'reviewerComparisons', 'episodes', 'rumoursList', 'whereToWatch',
           'boxOffice', 'faqs', 'featured', 'status', 'authorUid', 'authorEmail',
           'publishedAt', 'readTime', 'createdAt', 'updatedAt'
-        ]) &&
-        data.title is string && data.title.size() >= 2 && data.title.size() <= 240 &&
+        ]);
+    }
+
+    function isValidBlog(data) {
+      return data.title is string && data.title.size() >= 2 && data.title.size() <= 240 &&
         data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 128 && data.slug.matches('^[a-z0-9\\-]+$') &&
         data.summary is string && data.summary.size() >= 5 && data.summary.size() <= 1000 &&
         data.content is string && data.content.size() >= 10 && data.content.size() <= 50000 &&
@@ -143,17 +147,21 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
-    function isValidProject(data) {
-      return data.keys().hasAll([
+    function isValidProjectCreateKeys(data) {
+      let keys = data.keys().toSet();
+      return keys.hasAll([
           'title', 'slug', 'description', 'content', 'thumbnail',
           'tags', 'featured', 'published', 'authorUid', 'createdAt', 'updatedAt'
         ]) &&
-        data.keys().hasOnly([
+        keys.hasOnly([
           'title', 'slug', 'description', 'content', 'thumbnail', 'category',
           'githubUrl', 'liveUrl', 'tags', 'featured', 'published',
           'authorUid', 'createdAt', 'updatedAt'
-        ]) &&
-        data.title is string && data.title.size() >= 2 && data.title.size() <= 200 &&
+        ]);
+    }
+
+    function isValidProject(data) {
+      return data.title is string && data.title.size() >= 2 && data.title.size() <= 200 &&
         data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 128 && data.slug.matches('^[a-z0-9\\-]+$') &&
         data.description is string && data.description.size() >= 5 && data.description.size() <= 1000 &&
         data.content is string && data.content.size() >= 10 && data.content.size() <= 20000 &&
@@ -230,6 +238,7 @@ service cloud.firestore {
       allow list: if existing().status == 'published' || isAdmin();
       allow create: if isVerifiedUser() &&
         isValidId(blogId) &&
+        isValidBlogCreateKeys(incoming()) &&
         isValidBlog(incoming()) &&
         incoming().authorUid == request.auth.uid &&
         incoming().authorEmail.lower() == request.auth.token.email.lower() &&
@@ -261,6 +270,7 @@ service cloud.firestore {
       allow list: if existing().published == true || isAdmin();
       allow create: if isVerifiedUser() &&
         isValidId(projectId) &&
+        isValidProjectCreateKeys(incoming()) &&
         isValidProject(incoming()) &&
         incoming().authorUid == request.auth.uid &&
         incoming().createdAt == request.time &&
