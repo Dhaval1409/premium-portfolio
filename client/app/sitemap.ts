@@ -62,6 +62,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/doomsday-tracker`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.96,
+    },
+    {
+      url: `${baseUrl}/cinema-desk`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/blogs`,
       lastModified: new Date(),
       changeFrequency: 'daily',

@@ -3,30 +3,30 @@ import { BlogPost } from '@/src/types';
 export const DOOMSDAY_DECEMBER_POSTS: BlogPost[] = [
   {
     _id: 'blog-doomsday-worldwide-ticket-sales',
-    title: 'Avengers: Doomsday Collection Till Now (Dec 10 Live): ₹160 Cr India Pre-Sales & 3.1M+ Tickets Sold',
+    title: 'Avengers: Doomsday Collection Till Now (Dec 12 Live): ₹169 Cr All-Time India Record & 3.5M+ Tickets',
     slug: 'avengers-doomsday-worldwide-collection-till-now-ticket-sales-tracker',
     summary:
-      'Updated December 10, 2026 Live Tracker: Avengers: Doomsday crosses ₹150–160 Crore Gross and 3.1 Million+ advance tickets in India (7 days before Dec 17 release!), U/A 13+ no cuts, and $300M–$400M+ US debut projections.',
+      'Updated December 12, 2026 Live Tracker: Avengers: Doomsday smashes the all-time India advance booking record with ₹167–169 Crore Gross (beating Dhurandhar: The Revenge), 3.3M–3.5M+ tickets across 43,000+ shows, and $350M–$400M+ global pre-sales.',
     category: 'movies',
     subCategory: 'Box Office & Ticket Tracker',
     coverImage: '/images/doomsday-collection-banner.jpg',
     galleryImages: [
       {
         url: '/images/doomsday-collection-banner.jpg',
-        caption: 'Fig. 1 — Record IMAX and multiplex pre-sales surpass 3.1M+ India tickets ahead of Avengers: Doomsday’s Dec 17 debut.',
+        caption: 'Fig. 1 — December 12 record update: Avengers: Doomsday passes ₹167–169 Cr Gross and 3.5M+ India tickets across 43,000+ shows.',
       },
       {
         url: '/images/doomsday-banner.jpg',
-        caption: 'Fig. 2 — Global ticket velocity rivals peak Avengers: Endgame advance booking windows.',
+        caption: 'Fig. 2 — Global pre-sales accelerate toward $350M–$400M+ ahead of the Dec 14 LA premiere and Dec 17–18 theatrical launch.',
       },
     ],
     tags: [
       'Avengers Doomsday Worldwide Collection',
-      'Avengers Doomsday Ticket Sales',
+      'Avengers Doomsday Collection Till Now',
       'Avengers Doomsday Advance Booking India',
+      'Avengers Doomsday Ticket Sales Dec 12',
       'Doomsday Earning Till Now',
       'Box Office Tracker 2026',
-      'Marvel Box Office',
     ],
     relatedSlugs: [
       'avengers-doomsday-runtime-censor-ua-13-post-credit-scenes-kerala-feuok-update',
@@ -34,161 +34,160 @@ export const DOOMSDAY_DECEMBER_POSTS: BlogPost[] = [
       'how-indian-box-office-collections-work-gross-nett-share-explained',
     ],
     featured: true,
-    rating: 'Live Tracker · Updated Dec 10',
+    rating: 'Live Tracker · Updated Dec 12',
     releaseDate: 'Dec 17, 2026 (India) · Dec 18, 2026 (US & Worldwide)',
     director: 'Anthony & Joe Russo',
     production: 'Marvel Studios · Walt Disney Studios Motion Pictures',
     pros: [
-      'As of December 10, 2026, India advance bookings have surged past ₹150–160 Crore Gross with over 3.1 Million tickets sold—an all-time milestone a full week before release.',
-      'Officially cleared censors with U/A 13+ and ZERO cuts while running nearly 30 minutes leaner than Endgame for maximum daily IMAX/4DX show count.',
-      'Early India release on Thursday, December 17 gives Indian cinemas a full 4-day opening frame ahead of US Friday premieres on December 18.',
-      'North American tracking has climbed to an astonishing $300M–$400M+ domestic debut projection.',
+      'December 12 All-Time Record: India advance bookings hit ₹167–169 Crore Gross (including blocked seats), officially surpassing Dhurandhar: The Revenge for the highest India pre-sales ever.',
+      'Between 3.3 Million and 3.5 Million+ advance tickets have already been booked across 41,000–43,000+ shows nationwide—5 days before the Thursday, Dec 17 premiere.',
+      'Language split shows massive metro dominance and growing mass reach: English ~71%, Hindi ~22%, and Tamil & Telugu ~7%, putting a ₹200 Cr+ India opening weekend squarely in sight.',
+      'Worldwide pre-sales are pushing toward $350M–$400M+ globally with CBFC U/A 13+ clearance (zero cuts) maximizing daily IMAX 3D, 4DX, and Dolby Atmos screen capacity.',
     ],
     cons: [
-      'Final official theatrical worldwide collections remain $0 until public screenings start on December 17–18, 2026 (LA World Premiere: Dec 14).',
-      'A temporary revenue-sharing dispute with Kerala’s FEUOK exhibitor body and Dune: Part Three’s 3-week IMAX lockout remain key watchpoints.',
+      'Official theatrical worldwide box office receipts remain $0 until public screenings start on Thursday, Dec 17 (India) and Friday, Dec 18 (US & Worldwide)—LA World Premiere is Dec 14.',
+      'Dune: Part Three’s competing IMAX window ("Dunesday" clash) and regional Kerala FEUOK exhibitor terms remain closely watched by trade analysts.',
     ],
     audienceReaction:
-      'Premium formats (IMAX, 4DX, ICE) and even ₹10,000 midnight fan shows across major Indian metros have sold out rapidly 7 days ahead of launch—making Doomsday the hottest cinema ticket of 2026.',
+      'Crossing ₹169 Crore Gross and 3.5M+ tickets five days ahead of release has turned every major Indian metro multiplex into a sell-out festival, with fans tracking hourly if Doomsday breaks Avengers: Endgame and Jawan Day-1 India records on Dec 17.',
     finalVerdict:
-      'Crossing ₹160 Crore Gross and 3.1 Million+ India tickets a full week before release confirms Avengers: Doomsday is pacing for historic worldwide box office territory starting December 17.',
+      'By overtaking Dhurandhar: The Revenge to claim India’s all-time pre-sales crown at ₹167–169 Crore Gross on December 12, Avengers: Doomsday is locked for a ₹200 Cr+ India opening weekend and a historic $350M–$400M+ global launch.',
     boxOffice: {
-      advanceBooking: 'India (Dec 10): ₹150–160 Cr+ Gross · 3.1 Million+ Advance Tickets Sold',
-      openingDay: 'Theatrical Run Starts Dec 17 (India) / Dec 18 (US) · Live Tally Pending',
-      worldwideTotal: 'Current Live Tally: Pre-Sales Only · Projected US Debut: $300M–$400M+',
-      audienceScore: 'All-Time Record Pre-Sale Velocity Across India & Global Markets',
-      verdict: 'Historic Pre-Sales Phenomenon (Updated Dec 10)',
+      advanceBooking: 'India (Dec 12 Record): ₹167–169 Cr Gross · 3.3M–3.5M+ Tickets · 43,000+ Shows',
+      openingDay: 'India Opens Dec 17 · Global Opens Dec 18 · India Weekend Projected ₹200 Cr+',
+      worldwideTotal: 'Theatrical Tally Starts Dec 17 · Global Pre-Sales Tracking $350M–$400M+',
+      audienceScore: 'All-Time #1 India Pre-Sales (Surpassed Dhurandhar: The Revenge)',
+      verdict: 'All-Time India Pre-Sales Record (Dec 12 Live)',
     },
     reviewerComparisons: [
       {
-        reviewerName: 'India Box Office Trade Desks (Dec 10 Update)',
-        channel: 'Domestic Pre-Sale Tracking',
+        reviewerName: 'India Box Office Trade Desks (Dec 12 Record)',
+        channel: 'Domestic Advance Tracking',
         opinion:
-          'Crossing ₹150–160 Crore Gross and 3.1 Million+ advance tickets sold a full week before December 17 puts Doomsday in uncharted territory alongside Avengers: Endgame in India.',
-        verdict: 'Historic India Pre-Sales',
-        rating: '3.1M+ Tickets',
+          'Surpassing Dhurandhar: The Revenge to hit ₹167–169 Crore Gross and 3.3M–3.5M+ tickets across 41,000–43,000+ shows five days out puts Avengers: Doomsday on track for a ₹200 Cr+ India opening weekend.',
+        verdict: 'All-Time #1 India Pre-Sales',
+        rating: '₹169 Cr / 3.5M+',
       },
       {
-        reviewerName: 'North America & Global Analysts (Dec 10)',
-        channel: 'Domestic & Worldwide Tracking',
+        reviewerName: 'North America & Global Analysts (Dec 12)',
+        channel: 'Global Box Office Desk',
         opinion:
-          'Updated Fandango and exhibition tracking has surged to $300M–$400M+ for the North American opening weekend, making it the undisputed holiday tentpole even alongside Dune: Part Three.',
-        verdict: '$300M–$400M+ US Tracking',
-        rating: 'All-Time Contender',
+          'Global pre-sales are climbing toward $350M–$400M+ across North America, India, UK, Europe, and Asia ahead of the Dec 14 Los Angeles World Premiere and Dec 18 global wide launch.',
+        verdict: '$350M–$400M+ Global Tracking',
+        rating: 'Historic Global Launch',
       },
       {
-        reviewerName: 'Our Cinema Desk',
-        channel: 'Editorial Box Office Audit',
+        reviewerName: 'Cinema Desk Editorial Audit',
+        channel: 'Cinema Desk Box Office Desk',
         opinion:
-          'With U/A 13+ clearance, zero cuts, and a leaner runtime than Endgame, Indian multiplexes can schedule more daily IMAX/4DX shows—test the Gross-to-Nett & ROI math yourself in our Cinema Desk Box Office Calculator (/tools).',
-        verdict: 'Live Daily Updates Starting Dec 17',
+          'With English driving ~71% of Indian advance gross and Hindi (22%) plus Tamil & Telugu (7%) accelerating fast as show counts top 43,000+, test Day 1 Gross-to-Nett math live in our Interactive Doomsday Hub (/doomsday-tracker) and Calculator (/tools).',
+        verdict: 'Live Daily Nett Updates Starting Dec 17',
       },
     ],
     rumoursList: [
       {
-        claim: 'India 4-day opening weekend advance bookings have surged past ₹150–160 Crore Gross with 3.1 Million+ tickets sold as of Dec 10.',
+        claim: 'Avengers: Doomsday broke the all-time India advance booking record on Dec 12, reaching ₹167–169 Cr Gross and 3.3M–3.5M+ tickets across 43,000+ shows.',
         status: 'Reported',
-        sourceNote: 'Reported across leading Indian theatrical box office trackers 7 days ahead of the Dec 17 launch.',
-        verifiedAt: 'Dec 10, 2026',
+        sourceNote: 'Reported across leading Indian theatrical trackers on December 12, 2026 (including blocked seats), overtaking Dhurandhar: The Revenge.',
+        verifiedAt: 'Dec 12, 2026',
       },
       {
         claim: 'Avengers: Doomsday cleared India CBFC censors with a U/A 13+ certificate and zero cuts.',
         status: 'Confirmed',
-        sourceNote: 'Confirmed via official December 10 censor filings ahead of the Thursday, Dec 17 India debut.',
-        verifiedAt: 'Dec 10, 2026',
+        sourceNote: 'Confirmed via official CBFC censor filings ahead of the Thursday, Dec 17 India debut.',
+        verifiedAt: 'Dec 12, 2026',
       },
       {
-        claim: 'The Los Angeles world premiere takes place on December 14, 2026 at the Intuit Dome.',
+        claim: 'The Los Angeles World Premiere takes place on December 14, 2026 ahead of Dec 17 India and Dec 18 US openings.',
         status: 'Confirmed',
-        sourceNote: 'Confirmed on official studio event schedules ahead of the global December 18 theatrical rollout.',
-        verifiedAt: 'Dec 10, 2026',
+        sourceNote: 'Confirmed on official studio event schedules; first verified critic social reactions drop late Dec 14.',
+        verifiedAt: 'Dec 12, 2026',
       },
       {
         claim: 'Viral posts claiming Doomsday has already grossed "$500M worldwide at the box office" before Dec 17.',
         status: 'Debunked',
-        sourceNote: 'False—public theatrical screenings begin Dec 17 (India) and Dec 18 (US/Global). All verified figures through Dec 10 are advance pre-sales and opening projections.',
-        verifiedAt: 'Dec 10, 2026',
+        sourceNote: 'False—public theatrical screenings begin Dec 17 (India) and Dec 18 (US/Global). All verified numbers through Dec 16 are advance pre-sales and opening projections.',
+        verifiedAt: 'Dec 12, 2026',
       },
     ],
     whereToWatch: [
       {
         platform: 'Indian Theatres (IMAX 3D / 4DX / Dolby / 2D)',
-        region: 'India (English, Hindi, Tamil, Telugu)',
-        availability: 'Advance Booking Open (3.1M+ Sold) · Releases Thursday, Dec 17, 2026',
-        lastVerified: 'Dec 10, 2026',
+        region: 'India (English 71% · Hindi 22% · Tamil & Telugu 7%)',
+        availability: 'All-Time Record Pre-Sales Open (3.5M+ Sold) · Releases Thursday, Dec 17, 2026',
+        lastVerified: 'Dec 12, 2026',
       },
       {
         platform: 'US & Worldwide Theatres (IMAX / Dolby / PLF)',
         region: 'United States, UK, Europe & Global',
         availability: 'Pre-Sales Live via Fandango & Chains · Releases Friday, Dec 18, 2026',
-        lastVerified: 'Dec 10, 2026',
+        lastVerified: 'Dec 12, 2026',
       },
       {
         platform: 'JioHotstar / Disney+',
         region: 'India & Worldwide',
         availability: 'Expected Post-Theatrical OTT Window: Spring 2027 (90+ Days After Release)',
-        lastVerified: 'Dec 10, 2026',
+        lastVerified: 'Dec 12, 2026',
       },
     ],
     faqs: [
       {
-        question: 'What is Avengers: Doomsday worldwide box office collection till now (Dec 10, 2026)?',
+        question: 'What is Avengers: Doomsday worldwide box office collection till now (Dec 12, 2026)?',
         answer:
-          'As of December 10, 2026, Avengers: Doomsday has not yet started public screenings—so its official theatrical worldwide collection stands at $0 until opening day (Dec 17 in India, Dec 18 worldwide). However, advance ticket pre-sales have already shattered records, crossing ₹150–160 Crore Gross and 3.1 Million+ tickets sold in India alone.',
+          'As of December 12, 2026, Avengers: Doomsday has not yet begun public screenings, so its official theatrical box office tally remains $0 until Thursday, Dec 17 (India) and Friday, Dec 18 (US & Worldwide). However, global advance ticket pre-sales are pacing toward $350M–$400M+, and India pre-sales alone have smashed the all-time record at ₹167–169 Crore Gross.',
       },
       {
-        question: 'How many tickets of Avengers: Doomsday have been sold so far in India?',
+        question: 'Did Avengers: Doomsday break Dhurandhar: The Revenge’s India advance booking record?',
         answer:
-          'As of December 10, 2026 (7 days before release), Indian box office trade trackers report over 3.1 Million (31 Lakh+) advance tickets sold across India for the 4-day opening frame, generating ₹150–160 Crore in gross advance bookings.',
+          'Yes. As of December 12, 2026, trade tracking confirms Avengers: Doomsday crossed ₹167–169 Crore Gross (including blocked seats) with 3.3 Million to 3.5 Million+ tickets sold across 41,000–43,000+ shows, overtaking Dhurandhar: The Revenge to claim the all-time India pre-sales crown.',
       },
       {
-        question: 'When does Avengers: Doomsday release in India and the US?',
+        question: 'What is the language-wise advance booking split for Avengers: Doomsday in India?',
         answer:
-          'Avengers: Doomsday releases in Indian theatres on Thursday, December 17, 2026 (English, Hindi, Tamil, Telugu) with a U/A 13+ rating and zero cuts, followed by its United States and wide global release on Friday, December 18, 2026. The LA world premiere happens December 14.',
+          'As of December 12, English leads with approximately 71% of India advance booking revenue (driven by IMAX 3D, 4DX, and Dolby Atmos metro sell-outs), followed by Hindi at ~22%, and Tamil & Telugu combined at ~7% as dubbed show counts expand rapidly.',
       },
       {
-        question: 'How much is Avengers: Doomsday projected to earn in its opening weekend?',
+        question: 'When does Avengers: Doomsday Day 1 box office collection start counting?',
         answer:
-          'Updated December 10 tracking projects an extraordinary $300 million to $400+ million North American opening weekend alongside historic launches in India, Europe, and Asia—putting it in all-time global record territory.',
+          'Official Day 1 box office receipts begin counting on Thursday, December 17, 2026 in India (giving Indian cinemas a 4-day extended opening weekend projected at ₹200 Cr+), followed by North America and worldwide markets on Friday, December 18, 2026. The LA World Premiere is on December 14.',
       },
     ],
     status: 'published',
     readTime: '8 min read',
-    publishedAt: '2026-12-10T09:15:00.000Z',
-    content: `If you searched **"Avengers: Doomsday collection till now"**, **"Doomsday earning till now"**, or **"Avengers: Doomsday ticket sales"** on **December 10, 2026**, here is the clean, verified answer right up front:
+    publishedAt: '2026-12-12T04:00:00.000Z',
+    updatedAt: '2026-12-12T04:00:00.000Z',
+    content: `If you searched **"Avengers: Doomsday collection till now"**, **"Doomsday earning till now"**, or **"Avengers: Doomsday ticket sales"** on **December 12, 2026**, here is today’s verified box office flash right up front:
 
-As of **December 10, 2026** (exactly 7 days before India’s opening day), *Avengers: Doomsday* has **not yet opened in public cinemas**. Its Los Angeles world premiere takes place on **December 14, 2026** at the Intuit Dome, followed by its **India theatrical release on Thursday, December 17, 2026**, and its **United States & wide global release on Friday, December 18, 2026**. Official theatrical receipts begin counting on December 17—**yet its advance ticket sales have already blown past ₹150–160 Crore Gross in India alone.**
+As of **December 12, 2026** (five days before India’s premiere), *Avengers: Doomsday* has **not yet opened in public theatres**—so its official theatrical worldwide gross stands at **$0** until public shows begin on **Thursday, December 17 (India)** and **Friday, December 18 (US & Worldwide)** (following the **Dec 14 LA World Premiere**). **However, today it officially made box office history in India: advance bookings surged to ₹167–169 Crore Gross, overtaking *Dhurandhar: The Revenge* to set the all-time India pre-sales record.**
 
-### 1. Dec 10 Live India Advance Booking: 3.1 Million+ Tickets & ₹150–160 Crore Gross
+### 1. Dec 12 Record Milestone: ₹167–169 Cr Gross & 3.5M+ Tickets Across 43,000+ Shows
 
-No Hollywood release since *Avengers: Endgame* has triggered an advance ticket rush in India like *Avengers: Doomsday*. Between December 6 and December 10 alone, pre-sales more than doubled across PVR INOX, Cinepolis, and major regional chains.
+Between December 10 (₹160 Cr / 3.1M tickets) and December 12, nationwide momentum pushed *Avengers: Doomsday* past every Indian pre-sale benchmark ever recorded—domestic or Hollywood.
 
-Verified domestic trade milestones as of **December 10, 2026**:
-- **Total Tickets Sold (India 4-Day Opening Frame):** Over **3.1 Million (31 Lakh+) tickets sold** across India a full week prior to release.
-- **Advance Booking Gross Collection:** Surged past **₹150–160 Crore Gross** across its 4-day opening weekend (Thursday Dec 17 through Sunday Dec 20), with metro midnight fan shows fetching premium IMAX/4DX pricing.
-- **Censor & Show Capacity Boost:** Newly cleared with a **U/A 13+ certificate and zero cuts**, running nearly 30 minutes leaner than *Endgame*—allowing exhibitors to pack extra daily IMAX 3D, 4DX, and Dolby Atmos shows per screen.
-- **Language Breakdown:** **English** continues to lead gross revenue via metro IMAX/4DX sell-outs, while dubbed versions in **Hindi, Tamil, and Telugu** are accelerating sharply across mass circuits (with a temporary Kerala FEUOK revenue-sharing dispute being the only regional watchpoint).
+Verified December 12, 2026 Indian advance booking snapshot:
+- **All-Time India Pre-Sales Record:** **₹167–169 Crore Gross** (including blocked seats), officially beating *Dhurandhar: The Revenge* to become India’s #1 advance booking earner of all time.
+- **Total Tickets Booked:** **3.3 Million to 3.5 Million+ tickets** already sold across **41,000–43,000+ scheduled shows** nationwide.
+- **Language-Wise Revenue Split:** **English (~71%)** dominates through IMAX 3D, 4DX, ICE, and Dolby Atmos metro sell-outs; **Hindi (~22%)** is climbing steeply as mass multiplexes open additional screens; **Tamil & Telugu (~7%)** are surging across Chennai, Hyderabad, and Bengaluru ahead of Thursday morning fan shows.
+- **India Opening Projection:** Trade analysts now forecast a **₹200 Crore+ India opening weekend**, with Thursday Day 1 directly challenging the all-time opening-day benchmarks of *Jawan* and *Avengers: Endgame*.
 
-Want to convert *Doomsday*’s **₹160 Cr+ Gross** into **India Nett**, **Distributor Share**, and **ROI Verdict** instantly? Try our free interactive **[Box Office Verdict Calculator & Live Countdown Hub](/tools)** right here on Cinema Desk.
+Explore the full interactive record race, live IST/EST release countdown, and fan prediction poll on our dedicated **[Doomsday Live Box Office Command Center](/doomsday-tracker)**, or convert Gross to Nett & Distributor Share in our **[Box Office Verdict Calculator](/tools)**.
 
-### 2. Why India’s Thursday Dec 17 Release Matters for Worldwide Totals
+### 2. Why India’s Thursday Dec 17 Release Gives Doomsday a Historic Edge
 
-Releasing *Avengers: Doomsday* in India on **Thursday, December 17**—a full 24 hours ahead of the North American December 18 rollout—gives Indian distributors a four-day extended opening weekend instead of three. Spoiler-sensitive Marvel fans are packing Thursday dawn and morning shows across Mumbai, Delhi-NCR, Bengaluru, Hyderabad, and Chennai to experience major Doctor Doom twists unspoiled before global social feeds erupt overnight.
+Releasing *Avengers: Doomsday* in India on **Thursday, December 17**—a full 24 hours ahead of the North American December 18 rollout—gives Indian exhibitors a 4-day extended opening weekend. Combined with its confirmed **CBFC U/A 13+ rating (zero cuts)** and leaner **150-minute runtime** (nearly 30 minutes shorter than *Endgame*), chains like PVR INOX and Cinepolis are fitting more peak daily IMAX and 4DX screenings per auditorium than any Marvel film before it.
 
-### 3. US & Worldwide Pre-Sales and $300M–$400M+ Opening Projections
+### 3. Worldwide Pre-Sales Push Toward $350M–$400M+ Ahead of Dec 14 Premiere
 
-Across North America, ticket rollouts via Fandango and major chains (AMC, Regal, Cinemark) show the same Premium Large Format frenzy even with Denis Villeneuve’s *Dune: Part Three* sharing the December 18 "Dunesday" corridor.
+Outside India, pre-sales across North America (Fandango, AMC, Regal, Cinemark), the UK, Europe, South Korea, and Latin America are pacing in all-time holiday tentpole territory even alongside Denis Villeneuve’s *Dune: Part Three* ("Dunesday" on Dec 18):
+- **Global Pre-Sales Momentum:** Tracking toward **$350 Million – $400 Million+** worldwide ahead of premiere week.
+- **Dec 14 LA World Premiere:** First verified critic and social reactions drop immediately after the Los Angeles premiere on Monday, December 14—potentially triggering a final 72-hour walk-up ticket surge.
+- **Holiday Legs:** Opening directly into Christmas week and New Year’s Eve vacations gives *Doomsday* a rare two-week global holiday runway toward the $1.5B–$2.0B worldwide tier.
 
-Current December 10 global tracking indicates:
-- **North America (Domestic US + Canada) Projected Debut:** Upgraded to **$300 Million to $400+ Million** for the opening weekend.
-- **Worldwide Opening Trajectory:** Analysts project *Avengers: Doomsday* to challenge the upper echelon of all-time global launches as India, UK, Europe, South Korea, and Latin America fire simultaneously.
-- **The Holiday Multiplier:** Opening right before Christmas week and New Year’s Eve vacations gives *Doomsday* massive weekday holds toward the $1.5B–$2.0B global club.
+### 4. Don’t Fall for Fake "Already Earned $500M" Posters
 
-### 4. Watch Out for Fake "Already Earned $500M" Posts Online
+With search interest for **"Avengers: Doomsday collection till now"** surging hourly on December 12, fake viral posters claiming "$500M already grossed" are circulating on social feeds. Cinema Desk’s verification rule is simple: **official worldwide theatrical collections begin counting on Thursday, Dec 17 (India) and Friday, Dec 18 (Global)**—every legitimate number through Dec 16 is **advance booking pre-sales**.
 
-Because search volume around **"Doomsday earning till now"** is peaking today, clickbait pages are circulating fabricated worldwide box office posters before a single public screening has happened. Remember our golden box office rule: real theatrical collections only begin counting once public ticket stubs are scanned on **December 17 (India)** and **December 18 (Global)**—everything through December 16 is **advance pre-sales**.
-
-Bookmark this tracker page and check our **[Live Release Countdown](/tools)**: we will update this page live with verified **India Nett**, **India Gross**, **Overseas**, and **Worldwide Collection** figures daily starting Thursday, December 17, 2026!`,
+Bookmark this page or our **[Live Doomsday Command Center](/doomsday-tracker)**—starting Thursday, December 17, we will update verified **India Nett**, **India Gross**, **Overseas**, and **Worldwide Collection** figures daily!`,
   },
   {
     _id: 'blog-doomsday-cast-runtime-dunesday',

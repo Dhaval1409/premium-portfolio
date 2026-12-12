@@ -135,8 +135,9 @@ export default function RootLayout({
         "@type": ["NewsMediaOrganization", "Organization"],
         "@id": `${SITE_URL}/#organization`,
         name: "Cinema Desk",
-        alternateName: "Cinema Desk Editorial",
+        alternateName: ["CinemaDesk", "Cinema Desk Editorial", "Cinema Desk Publication"],
         url: `${SITE_URL}/`,
+        mainEntityOfPage: `${SITE_URL}/cinema-desk`,
         description:
           "Independent movie review, box office analysis, OTT streaming guide, and AI model review publication founded by Full-Stack Engineer Dhaval.",
         founder: {
@@ -150,7 +151,7 @@ export default function RootLayout({
         },
         publishingPrinciples: `${SITE_URL}/about#editorial-standards`,
         correctionsPolicy: `${SITE_URL}/about#editorial-standards`,
-        sameAs: ["https://github.com/Dhaval1409"],
+        sameAs: ["https://github.com/Dhaval1409", `${SITE_URL}/cinema-desk`],
         knowsAbout: [
           "Movie Reviews",
           "Indian Box Office Collections",

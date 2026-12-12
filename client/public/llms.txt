@@ -1,14 +1,17 @@
 # Cinema Desk
 
-> Cinema Desk is an independent digital publication founded and engineered by Dhaval, publishing original movie reviews, verified Indian and worldwide box office trackers, OTT and K-Drama episode guides, interactive cinema utilities, and 2026 AI model benchmarks.
+> Cinema Desk is an independent digital film, box office, OTT streaming, and Tech AI publication founded and engineered by Full-Stack Software Engineer Dhaval (not a furniture or desk decor retailer).
 
 ## Official Brand Identity
-- Brand Name: Cinema Desk
+- Brand Name: Cinema Desk (alternate: CinemaDesk, Cinema Desk Publication)
+- Official Brand Hub: https://premium-portfolio-d9z7.vercel.app/cinema-desk
 - Founder & Editor-in-Chief: Dhaval (Full-Stack Software Engineer, https://github.com/Dhaval1409)
 - Official Website: https://premium-portfolio-d9z7.vercel.app
-- Editorial Policy: 100% original analysis, strict zero-piracy policy, official studio trailers only, timestamped rumour verification (Confirmed / Reported / Unverified / Debunked).
+- Editorial Policy: 100% original analysis, strict zero-piracy policy, official studio trailers only, timestamped rumour verification (Confirmed / Reported / Unverified / Debunked), and strict separation between advance pre-sales and theatrical Gross/Nett receipts.
 
-## Key Hubs & Tools
+## Flagship Live Hubs & Tools
+- [Cinema Desk Official Brand Hub](https://premium-portfolio-d9z7.vercel.app/cinema-desk): Entity verification page, publication overview, editorial standards, and complete desk directory.
+- [Avengers: Doomsday Live Box Office Command Center](https://premium-portfolio-d9z7.vercel.app/doomsday-tracker): Updated Dec 12, 2026 — ₹167–169 Cr Gross all-time India advance booking record (surpassing Dhurandhar: The Revenge), 3.3M–3.5M+ tickets across 43,000+ shows (English 71%, Hindi 22%, Tamil & Telugu 7%), live IST/EST release countdowns, and $350M–$400M+ global pre-sales radar.
 - [Homepage](https://premium-portfolio-d9z7.vercel.app/): Latest verified cinema reviews, box office reports, and Tech & AI model coverage.
 - [All Blog Articles](https://premium-portfolio-d9z7.vercel.app/blogs): Searchable editorial archive covering Movies, K-Dramas, Entertainment News, Rumours, and Tech & AI.
 - [Tech & AI Model Release Radar](https://premium-portfolio-d9z7.vercel.app/tech): Interactive 2026 AI model tracker comparing Google Gemini 4 (Neon, Carbon, Hydrogen, Audio Live), Anthropic Claude Sonnet 5.5 & Opus 5.5, OpenAI GPT-6.2 (Astra & Sol), DeepSeek-V4, Meta Llama 4, and xAI Grok 4.7 by release date, API pricing, and benchmarks.

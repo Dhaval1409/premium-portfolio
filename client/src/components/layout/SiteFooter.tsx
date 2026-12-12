@@ -37,6 +37,14 @@ export default function SiteFooter() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
+                  href="/doomsday-tracker"
+                  className="font-medium text-[#DC2626] dark:text-red-400 hover:underline transition-colors"
+                >
+                  Avengers: Doomsday Live Tracker
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/blogs"
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
@@ -84,6 +92,14 @@ export default function SiteFooter() {
               Publication &amp; Trust
             </h2>
             <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/cinema-desk"
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
+                  Cinema Desk — Official Brand Hub
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/about"

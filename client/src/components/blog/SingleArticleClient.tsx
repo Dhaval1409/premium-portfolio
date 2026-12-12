@@ -8,6 +8,7 @@ import CinematicImage from '@/src/components/blog/CinematicImage';
 import ArticleAdminActions from '@/src/components/blog/ArticleAdminActions';
 import QuickEditBlogModal from '@/src/components/blog/QuickEditBlogModal';
 import BlogDiscussionChat from '@/src/components/blog/BlogDiscussionChat';
+import DoomsdayLiveTracker from '@/src/components/blog/DoomsdayLiveTracker';
 import {
   EpisodeTracker,
   GalleryLightbox,
@@ -258,6 +259,12 @@ export default function SingleArticleClient({
             className="w-full h-full object-cover"
           />
         </div>
+
+        {/* Interactive Live Box Office Command Center for Avengers: Doomsday Collection Trackers */}
+        {(blog.slug === 'avengers-doomsday-worldwide-collection-till-now-ticket-sales-tracker' ||
+          blog.slug === 'avengers-doomsday-collection-till-now-december-10-day-by-day-india-worldwide-report') && (
+          <DoomsdayLiveTracker compact />
+        )}
 
         {/* Embedded YouTube Video / Official Trailer */}
         {blog.trailerUrl && (() => {
